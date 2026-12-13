@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>FastDownload app icon</title>
+  <defs>
+    <linearGradient id="fd-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1D4ED8"/>
+      <stop offset="0.55" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="fd-shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="64" y="64" width="896" height="896" rx="208" fill="url(#fd-bg)"/>
+  <rect x="64" y="64" width="896" height="896" rx="208" fill="url(#fd-shine)"/>
+  <g fill="#FFFFFF">
+    <rect x="452" y="200" width="120" height="360" rx="60"/>
+    <path d="M326 486 H698 Q742 486 716 522 L546 742 Q512 786 478 742 L308 522 Q282 486 326 486 Z"/>
+    <rect x="292" y="796" width="440" height="72" rx="36"/>
+    <rect x="320" y="232" width="56" height="180" rx="28" opacity="0.72"/>
+    <rect x="648" y="232" width="56" height="180" rx="28" opacity="0.72"/>
+  </g>
+</svg>

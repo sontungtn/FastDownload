@@ -35,11 +35,11 @@ export const SIGNING_ARCHIVE_LIMITS = Object.freeze({
 
 const TRUSTED_INPUT_SHA256 = Object.freeze({
   'signing-build-resources/Motrix.icon/icon.json':
-    'd50dd058b74140104544837c4da56e501f6a4c3b948cd99e4f33f8d9ca95e095',
+    '22b97c780fd2d982479ae58512cf7719e6a016f9ef245ec60e521bab5a6dfc76',
   'signing-build-resources/Motrix.icon/Assets/Glass-WhiteRim-1024.png':
-    '7607c10d1b5e2182bba242093bd5e38778b52a0940d801970bd9b96ddb18305e',
+    '59ead763aeac3a020248fe1b7c17c665b4f69f1dc40be1a26198861eec802859',
   'signing-build-resources/Motrix.icon/Assets/MO-solid-1024.png':
-    '5ce1623839f29dac26c6b35e1aab727ba3bf29e2fa268869ed7b320b6b42fcfb',
+    '0507913a1cd50d75930e923cf162892e48e509d16225c6a60fdb5653a9cfdbc0',
   'signing-build-resources/app.motrix.safari.bootstrap.plist':
     '27ad50100646b2696fd7a0cab8d5ce1f391730069350f6e3d76ace376e0ef696',
   'signing-build-resources/entitlements.safari.plist':
@@ -49,23 +49,23 @@ const TRUSTED_INPUT_SHA256 = Object.freeze({
   'electron-builder.signing.json':
     'd70df62b97a88b5660d40820d3216d9f9cad17707fbdf974f4019504dad9b76e',
   'signing-build-resources/256x256.png':
-    'dcc14074b89edd296147ccd427e204e592c873cb2710eef539fabf2184ad0031',
+    '070a846ba9a9e4d2b1aaaa2092518b5be6dffd6b12badfde2cc5d1f701df88c2',
   'signing-build-resources/background.tiff':
     'f15290fe1a059a6b262466445fd24a63eabf0e2a4f734f9812dfe8ac0b9609c1',
   'signing-build-resources/entitlements.mac.plist':
     '7520c54bdda9880a65e607a1539269ec69d60d97e54da36879d6ea089fb219dd',
   'signing-build-resources/icon.icns':
-    '5d12f60c65a21eb6195272f372d4b01959c06ec47569d386c11e8edf151a5545',
+    '8a3bcd639139d5c15889653ef0e53309ba3ed321ae593500394eff343cc51b23',
   'signing-build-resources/icon.ico':
-    '1e046608b5510e8c8f4f9168a29dd6a4ec36630639ab92eeee7a145c9dbe0f83',
+    '13b76ed3506dc3ace02b1e4875cc2c8df1f389d5c41b7f31f25da0b42eda4c5b',
   'signing-build-resources/installerHeader.bmp':
-    '9f03d5ceb770c60b7734f5653c3d06fec97d1fce4ea5a29f0910008c965566a1',
+    '6abc8d53d88c292bcb80d7adea0223c6857ca049ba7b08de52aa607fc3842731',
   'signing-build-resources/installerSidebar.bmp':
-    '464685dbb9c5bf1e6f83773028ca11c56d1a5d9b7038acf29f2ffc0c6d07c8d0',
+    '9c9f4d976234dda806a21c1154fd19a4b071378f8fa4e61e94e00f577ebced59',
   'signing-build-resources/torrent.icns':
-    '1c8e042a7d4391fa241b4411badbe4a7393a8ad8429679838bf43b25ab29425f',
+    'f52d32e74a1f767260cf712227ee80537d5b359402d9464bc3b41321397c36a0',
   'signing-build-resources/torrent.ico':
-    '7743ad382011e30236e91322164f0ebd20c283e634db44c36f314aa2abf2f5a8',
+    '76255fa2ec265ad1a577b9996c936ce2667c7063e5008a67824a9510d730841c',
   'signing-policy/installer.nsh':
     '9f6bf18838897f864b99d219f97038bb99cf7a11764dbb19a4499ca5ae6bdac9',
   'signing-tool/package.json':
