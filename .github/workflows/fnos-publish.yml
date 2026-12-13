@@ -1,9 +1,6 @@
 name: Publish fnOS FPK
 
 on:
-  workflow_run:
-    workflows: ['Build/Release']
-    types: [completed]
   workflow_dispatch:
     inputs:
       release_tag:

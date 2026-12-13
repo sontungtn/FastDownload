@@ -44,7 +44,7 @@ describe('Flatpak release gate', () => {
     })
   })
 
-  it('builds within the release run, after version preflight, and blocks assembly on failure', () => {
+  it('stays callable but outside the Windows-only release run', () => {
     expect(flatpak.on.workflow_call).toEqual({
       inputs: {
         'release-version': {
@@ -55,15 +55,15 @@ describe('Flatpak release gate', () => {
         },
       },
     })
-    expect(release.jobs.flatpak).toMatchObject({
-      needs: 'preflight',
-      uses: './.github/workflows/flatpak.yml',
-      with: { 'release-version': `\${{ needs.preflight.outputs.version }}` },
-    })
-    expect(release.jobs.assemble?.needs).toContain('flatpak')
-    expect(release.jobs.assemble?.if).toContain(
-      "needs.flatpak.result == 'success'"
-    )
+    // FastDownload publishes Windows only, so Flatpak never gates assembly.
+    expect(release.jobs.flatpak).toBeUndefined()
+    expect(release.jobs.assemble?.needs).not.toContain('flatpak')
+    expect(release.jobs.assemble?.if).not.toContain('needs.flatpak')
+    expect(
+      (release.jobs.assemble?.steps ?? []).some((step) =>
+        String(step.with?.name ?? '').startsWith('flatpak-release-')
+      )
+    ).toBe(false)
     expect(flatpak.concurrency['cancel-in-progress']).toBe(
       `\${{ inputs.release-version == '' }}`
     )
@@ -113,20 +113,5 @@ describe('Flatpak release gate', () => {
     expect(steps[install]?.run).toContain(
       "root.find('releases/release').get('version') == sys.argv[2]"
     )
-  })
-
-  it('downloads both verified bundles into their matching Linux release inputs', () => {
-    const steps = release.jobs.assemble?.steps ?? []
-    for (const arch of ['x64', 'arm64']) {
-      const download = steps.find(
-        (step) => step.with?.name === `flatpak-release-${arch}`
-      )
-      expect(download?.uses).toMatch(/^actions\/download-artifact@/)
-      expect(download?.with?.path).toBe(
-        `release-input/release-input-linux-${arch}/flatpak`
-      )
-    }
-    expect(release.jobs.publish?.needs).toContain('assemble')
-    expect(release.jobs.publish?.if).toContain("github.event_name == 'push'")
   })
 })

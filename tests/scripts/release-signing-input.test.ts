@@ -315,7 +315,7 @@ describe('isolated release signing input', () => {
         await readFile(path.join(contents, 'Resources/Assets.car'))
       ).toEqual(catalog)
       expect(appPlist.NSAppleEventsUsageDescription).toBe(
-        'Motrix requests permission to shut down your Mac when all downloads finish, only when you enable this action.'
+        'FastDownload requests permission to shut down your Mac when all downloads finish, only when you enable this action.'
       )
       const { parse } = require('plist')
       for (const key of ['entitlements', 'entitlementsInherit']) {

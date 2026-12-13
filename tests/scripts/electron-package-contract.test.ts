@@ -381,10 +381,15 @@ describe('Electron package contracts', () => {
   })
 
   it('resolves packaged layouts and detects startup dependency failures', () => {
-    expect(resolvePackagedLayout('/tmp/Motrix.app', 'darwin')).toEqual({
-      appDir: '/tmp/Motrix.app',
-      executable: '/tmp/Motrix.app/Contents/MacOS/Motrix',
-      resources: '/tmp/Motrix.app/Contents/Resources',
+    expect(resolvePackagedLayout('/tmp/FastDownload.app', 'darwin')).toEqual({
+      appDir: '/tmp/FastDownload.app',
+      executable: '/tmp/FastDownload.app/Contents/MacOS/FastDownload',
+      resources: '/tmp/FastDownload.app/Contents/Resources',
+    })
+    expect(resolvePackagedLayout('/tmp/win-unpacked', 'win32')).toEqual({
+      appDir: '/tmp/win-unpacked',
+      executable: '/tmp/win-unpacked/FastDownload.exe',
+      resources: '/tmp/win-unpacked/resources',
     })
     expect(resolvePackagedLayout('/tmp/motrix-unpacked', 'linux')).toEqual({
       appDir: '/tmp/motrix-unpacked',

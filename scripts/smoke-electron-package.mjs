@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import { execFile, spawn } from 'node:child_process'
+import { readFileSync } from 'node:fs'
 import {
   access,
   mkdir,
@@ -27,6 +28,10 @@ const REPOSITORY_ROOT = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   '..'
 )
+// electron-builder names the packaged executable after the product name.
+const PRODUCT_NAME = JSON.parse(
+  readFileSync(path.join(REPOSITORY_ROOT, 'package.json'), 'utf8')
+).productName
 const RUNTIME_HELPER = path.join(
   REPOSITORY_ROOT,
   'scripts/electron-package-runtime-helper.cjs'
@@ -82,14 +87,14 @@ export function resolvePackagedLayout(appDir, platform) {
   if (platform === 'darwin') {
     return {
       appDir: absoluteAppDir,
-      executable: path.join(absoluteAppDir, 'Contents/MacOS/Motrix'),
+      executable: path.join(absoluteAppDir, 'Contents/MacOS', PRODUCT_NAME),
       resources: path.join(absoluteAppDir, 'Contents/Resources'),
     }
   }
   if (platform === 'win32') {
     return {
       appDir: absoluteAppDir,
-      executable: path.join(absoluteAppDir, 'Motrix.exe'),
+      executable: path.join(absoluteAppDir, `${PRODUCT_NAME}.exe`),
       resources: path.join(absoluteAppDir, 'resources'),
     }
   }

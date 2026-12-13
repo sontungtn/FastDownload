@@ -15,63 +15,18 @@ afterEach(async () => {
 })
 
 describe('verifyUpdateArtifacts', () => {
-  it('accepts a matching manifest and referenced macOS ZIP', async () => {
+  it('accepts a matching manifest and referenced Windows installer', async () => {
     const fixture = await createFixture()
 
     await expect(
       verifyUpdateArtifacts({ directory: fixture, version: '2.0.0' })
     ).resolves.toEqual({
-      manifests: ['latest-mac.yml'],
-      assets: ['Motrix-2.0.0-arm64.zip'],
+      manifests: ['latest.yml'],
+      assets: ['FastDownload-Setup-2.0.0.exe'],
     })
   })
 
-  it('accepts the architecture-specific Linux arm64 manifest', async () => {
-    const fixture = await makeTempDir()
-    const deb = Buffer.from('signed Linux arm64 deb')
-    const rpm = Buffer.from('signed Linux arm64 rpm')
-    const appImage = Buffer.from('signed Linux arm64 AppImage')
-    const pacman = Buffer.from('Linux arm64 pacman')
-    const pacmanName = 'Motrix-2.0.0-aarch64.pacman'
-    await writeFile(path.join(fixture, pacmanName), pacman)
-    const debName = 'Motrix_2.0.0_arm64.deb'
-    const rpmName = 'Motrix-2.0.0.aarch64.rpm'
-    const appImageName = 'Motrix-2.0.0-arm64.AppImage'
-    await writeFile(path.join(fixture, debName), deb)
-    await writeFile(path.join(fixture, rpmName), rpm)
-    await writeFile(path.join(fixture, appImageName), appImage)
-    await writeFile(
-      path.join(fixture, `${appImageName}.zsync`),
-      zsync(appImageName, appImage)
-    )
-    await writeFile(
-      path.join(fixture, 'latest-linux-arm64.yml'),
-      manifest(
-        [
-          { name: debName, content: deb },
-          { name: rpmName, content: rpm },
-          { name: appImageName, content: appImage },
-          { name: pacmanName, content: pacman },
-        ],
-        debName
-      )
-    )
-
-    await expect(
-      verifyUpdateArtifacts({ directory: fixture, version: '2.0.0' })
-    ).resolves.toEqual({
-      manifests: ['latest-linux-arm64.yml'],
-      assets: [
-        debName,
-        rpmName,
-        appImageName,
-        pacmanName,
-        `${appImageName}.zsync`,
-      ],
-    })
-  })
-
-  it('can require the complete multi-platform manifest set', async () => {
+  it('can require the complete Windows manifest set', async () => {
     const fixture = await createFixture()
 
     await expect(
@@ -80,16 +35,64 @@ describe('verifyUpdateArtifacts', () => {
         version: '2.0.0',
         requireAll: true,
       })
+    ).rejects.toThrow('Missing required update manifests: beta.yml')
+  })
+
+  it('requires x64 then arm64 installers in a complete stable feed', async () => {
+    const fixture = await makeTempDir()
+    const x64 = Buffer.from('Windows x64 installer')
+    const arm64 = Buffer.from('Windows arm64 installer')
+    const x64Name = 'FastDownload-Setup-2.0.0.exe'
+    const arm64Name = 'FastDownload-Setup-2.0.0-arm64.exe'
+    await writeFile(path.join(fixture, x64Name), x64)
+    await writeFile(path.join(fixture, arm64Name), arm64)
+    const complete = manifest(
+      [
+        { name: x64Name, content: x64 },
+        { name: arm64Name, content: arm64 },
+      ],
+      x64Name
+    )
+    await writeFile(path.join(fixture, 'latest.yml'), complete)
+    await writeFile(path.join(fixture, 'beta.yml'), complete)
+
+    await expect(
+      verifyUpdateArtifacts({
+        directory: fixture,
+        version: '2.0.0',
+        requireAll: true,
+      })
+    ).resolves.toEqual({
+      manifests: ['latest.yml', 'beta.yml'],
+      assets: [x64Name, arm64Name],
+    })
+
+    await writeFile(
+      path.join(fixture, 'beta.yml'),
+      manifest(
+        [
+          { name: arm64Name, content: arm64 },
+          { name: x64Name, content: x64 },
+        ],
+        x64Name
+      )
+    )
+    await expect(
+      verifyUpdateArtifacts({
+        directory: fixture,
+        version: '2.0.0',
+        requireAll: true,
+      })
     ).rejects.toThrow(
-      'Missing required update manifests: latest.yml, latest-linux.yml, latest-linux-arm64.yml, beta.yml, beta-mac.yml, beta-linux.yml, beta-linux-arm64.yml'
+      'beta.yml: Windows updates must list x64 then arm64 installers and retain the x64 legacy path'
     )
   })
 
   it('accepts a complete beta-only channel and rejects stable pollution', async () => {
     const fixture = await makeTempDir()
     const version = '2.1.0-beta.1'
-    const asset = Buffer.from('signed beta macOS zip')
-    const name = `Motrix-${version}-arm64.zip`
+    const asset = Buffer.from('beta Windows installer')
+    const name = `FastDownload-Setup-${version}.exe`
     await writeFile(path.join(fixture, name), asset)
     const content = manifest(
       [{ name, content: asset }],
@@ -97,19 +100,28 @@ describe('verifyUpdateArtifacts', () => {
       undefined,
       version
     )
-    await writeFile(path.join(fixture, 'beta-mac.yml'), content)
+    await writeFile(path.join(fixture, 'beta.yml'), content)
 
     await expect(
       verifyUpdateArtifacts({ directory: fixture, version, channel: 'beta' })
     ).resolves.toEqual({
-      manifests: ['beta-mac.yml'],
+      manifests: ['beta.yml'],
       assets: [name],
     })
 
-    await writeFile(path.join(fixture, 'latest-mac.yml'), content)
+    await writeFile(path.join(fixture, 'latest.yml'), content)
     await expect(
       verifyUpdateArtifacts({ directory: fixture, version, channel: 'beta' })
-    ).rejects.toThrow('Unexpected update manifests for beta: latest-mac.yml')
+    ).rejects.toThrow('Unexpected update manifests for beta: latest.yml')
+  })
+
+  it('rejects macOS and Linux manifests in the Windows-only feed', async () => {
+    const fixture = await createFixture()
+    await writeFile(path.join(fixture, 'latest-mac.yml'), 'version: 2.0.0\n')
+
+    await expect(
+      verifyUpdateArtifacts({ directory: fixture, version: '2.0.0' })
+    ).rejects.toThrow('Unexpected update manifests for stable: latest-mac.yml')
   })
 
   it('rejects malformed prerelease versions outside workflow preflight', async () => {
@@ -155,12 +167,12 @@ describe('verifyUpdateArtifacts', () => {
   it('rejects size and checksum mismatches', async () => {
     const fixture = await makeTempDir()
     const asset = Buffer.from('asset')
-    await writeFile(path.join(fixture, 'Motrix.exe'), asset)
+    await writeFile(path.join(fixture, 'FastDownload.exe'), asset)
     await writeFile(
       path.join(fixture, 'latest.yml'),
       manifest(
-        [{ name: 'Motrix.exe', content: asset, size: asset.length + 1 }],
-        'Motrix.exe'
+        [{ name: 'FastDownload.exe', content: asset, size: asset.length + 1 }],
+        'FastDownload.exe'
       )
     )
     await expect(
@@ -172,12 +184,12 @@ describe('verifyUpdateArtifacts', () => {
       manifest(
         [
           {
-            name: 'Motrix.exe',
+            name: 'FastDownload.exe',
             content: Buffer.from('different'),
             size: asset.length,
           },
         ],
-        'Motrix.exe'
+        'FastDownload.exe'
       )
     )
     await expect(
@@ -185,37 +197,34 @@ describe('verifyUpdateArtifacts', () => {
     ).rejects.toThrow('sha512 does not match')
   })
 
-  it('rejects legacy metadata that does not select the target updater', async () => {
+  it('rejects legacy metadata that does not select the Windows installer', async () => {
     const fixture = await makeTempDir()
-    const deb = Buffer.from('deb')
-    const rpm = Buffer.from('rpm')
-    const debName = 'Motrix_2.0.0_amd64.deb'
-    const rpmName = 'Motrix-2.0.0.x86_64.rpm'
-    await writeFile(path.join(fixture, debName), deb)
-    await writeFile(path.join(fixture, rpmName), rpm)
+    const exe = Buffer.from('installer')
+    const zip = Buffer.from('archive')
+    const exeName = 'FastDownload-Setup-2.0.0.exe'
+    const zipName = 'FastDownload-2.0.0-win.zip'
+    await writeFile(path.join(fixture, exeName), exe)
+    await writeFile(path.join(fixture, zipName), zip)
     await writeFile(
-      path.join(fixture, 'latest-linux.yml'),
+      path.join(fixture, 'latest.yml'),
       manifest(
         [
-          { name: debName, content: deb },
-          { name: rpmName, content: rpm },
+          { name: exeName, content: exe },
+          { name: zipName, content: zip },
         ],
-        rpmName
+        zipName
       )
     )
 
     await expect(
       verifyUpdateArtifacts({ directory: fixture, version: '2.0.0' })
-    ).rejects.toThrow('legacy path must reference a .deb asset')
+    ).rejects.toThrow('legacy path must reference a .exe asset')
 
     await writeFile(
-      path.join(fixture, 'latest-linux.yml'),
+      path.join(fixture, 'latest.yml'),
       manifest(
-        [
-          { name: debName, content: deb },
-          { name: rpmName, content: rpm },
-        ],
-        debName,
+        [{ name: exeName, content: exe }],
+        exeName,
         sha512(Buffer.from('wrong legacy checksum'))
       )
     )
@@ -223,48 +232,15 @@ describe('verifyUpdateArtifacts', () => {
       verifyUpdateArtifacts({ directory: fixture, version: '2.0.0' })
     ).rejects.toThrow('legacy path/sha512 does not match files[]')
   })
-
-  it('requires deb, rpm, and AppImage entries in Linux update manifests', async () => {
-    const fixture = await makeTempDir()
-    const deb = Buffer.from('deb only')
-    const debName = 'Motrix_2.0.0_amd64.deb'
-    await writeFile(path.join(fixture, debName), deb)
-    await writeFile(
-      path.join(fixture, 'latest-linux.yml'),
-      manifest([{ name: debName, content: deb }], debName)
-    )
-
-    await expect(
-      verifyUpdateArtifacts({ directory: fixture, version: '2.0.0' })
-    ).rejects.toThrow('a .rpm asset is required for auto-update')
-
-    // With deb + rpm but no AppImage, the AppImage requirement is what fails.
-    const rpm = Buffer.from('rpm')
-    const rpmName = 'Motrix-2.0.0.x86_64.rpm'
-    await writeFile(path.join(fixture, rpmName), rpm)
-    await writeFile(
-      path.join(fixture, 'latest-linux.yml'),
-      manifest(
-        [
-          { name: debName, content: deb },
-          { name: rpmName, content: rpm },
-        ],
-        debName
-      )
-    )
-    await expect(
-      verifyUpdateArtifacts({ directory: fixture, version: '2.0.0' })
-    ).rejects.toThrow('a .AppImage asset is required for auto-update')
-  })
 })
 
 async function createFixture() {
   const fixture = await makeTempDir()
-  const asset = Buffer.from('signed macOS zip')
-  const name = 'Motrix-2.0.0-arm64.zip'
+  const asset = Buffer.from('Windows x64 installer')
+  const name = 'FastDownload-Setup-2.0.0.exe'
   await writeFile(path.join(fixture, name), asset)
   await writeFile(
-    path.join(fixture, 'latest-mac.yml'),
+    path.join(fixture, 'latest.yml'),
     manifest([{ name, content: asset }], name)
   )
   return fixture
@@ -296,19 +272,6 @@ function manifest(
     `version: ${version}\nfiles:\n${files}` +
     `path: ${legacyName}\n` +
     `sha512: ${legacySha512 ?? sha512(legacy.content)}\n`
-  )
-}
-
-function zsync(name: string, content: Buffer) {
-  return (
-    'zsync: 0.6.2\n' +
-    `Filename: ${name}\n` +
-    'Blocksize: 2048\n' +
-    `Length: ${content.length}\n` +
-    'Hash-Lengths: 1,2,4\n' +
-    `URL: ${name}\n` +
-    `SHA-1: ${createHash('sha1').update(content).digest('hex')}\n\n` +
-    'checksum-payload'
   )
 }
 

@@ -12,103 +12,32 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { dump, load } from 'js-yaml'
 
-import { flatpakCompanionArchiveName } from '../packages/native-host/package-flatpak-companion.mjs'
 import { parseStrictSemVer } from './release-metadata.mjs'
 
 export const RELEASE_TARGETS = [
-  {
-    name: 'darwin-arm64',
-    manifestName: 'latest-mac.yml',
-    betaManifestName: 'beta-mac.yml',
-    assetNames: (version) => [
-      `Motrix-${version}-arm64.dmg`,
-      `Motrix-${version}-arm64.zip`,
-    ],
-    sourceManifestAssetNames: (version) => [
-      `Motrix-${version}-arm64.zip`,
-      `Motrix-${version}-arm64.dmg`,
-    ],
-    manifestAssetNames: (version) => [`Motrix-${version}-arm64.zip`],
-    legacyAssetName: (version) => `Motrix-${version}-arm64.zip`,
-  },
-  {
-    name: 'darwin-x64',
-    manifestName: 'latest-mac.yml',
-    betaManifestName: 'beta-mac.yml',
-    assetNames: (version) => [
-      `Motrix-${version}-x64.dmg`,
-      `Motrix-${version}-x64.zip`,
-    ],
-    sourceManifestAssetNames: (version) => [
-      `Motrix-${version}-x64.zip`,
-      `Motrix-${version}-x64.dmg`,
-    ],
-    manifestAssetNames: (version) => [`Motrix-${version}-x64.zip`],
-    legacyAssetName: (version) => `Motrix-${version}-x64.zip`,
-  },
-  {
-    name: 'linux-x64',
-    manifestName: 'latest-linux.yml',
-    betaManifestName: 'beta-linux.yml',
-    assetNames: (version) => [
-      `Motrix_${version}_amd64.deb`,
-      `Motrix-${version}.x86_64.rpm`,
-      `Motrix-${version}-x64.pacman`,
-      `Motrix-${version}-x86_64.AppImage`,
-      `Motrix-${version}-x86_64.AppImage.zsync`,
-      `Motrix-${version}-x86_64.flatpak`,
-      flatpakCompanionArchiveName(version, 'x64'),
-    ],
-    manifestAssetNames: (version) => [
-      `Motrix_${version}_amd64.deb`,
-      `Motrix-${version}.x86_64.rpm`,
-      `Motrix-${version}-x64.pacman`,
-      `Motrix-${version}-x86_64.AppImage`,
-    ],
-    legacyAssetName: (version) => `Motrix_${version}_amd64.deb`,
-  },
-  {
-    name: 'linux-arm64',
-    manifestName: 'latest-linux-arm64.yml',
-    betaManifestName: 'beta-linux-arm64.yml',
-    assetNames: (version) => [
-      `Motrix_${version}_arm64.deb`,
-      `Motrix-${version}.aarch64.rpm`,
-      `Motrix-${version}-aarch64.pacman`,
-      `Motrix-${version}-arm64.AppImage`,
-      `Motrix-${version}-arm64.AppImage.zsync`,
-      `Motrix-${version}-aarch64.flatpak`,
-      flatpakCompanionArchiveName(version, 'arm64'),
-    ],
-    manifestAssetNames: (version) => [
-      `Motrix_${version}_arm64.deb`,
-      `Motrix-${version}.aarch64.rpm`,
-      `Motrix-${version}-aarch64.pacman`,
-      `Motrix-${version}-arm64.AppImage`,
-    ],
-    legacyAssetName: (version) => `Motrix_${version}_arm64.deb`,
-  },
   {
     name: 'win32-x64',
     manifestName: 'latest.yml',
     betaManifestName: 'beta.yml',
     assetNames: (version) => [
-      `Motrix-Setup-${version}.exe`,
-      `Motrix-${version}-win.zip`,
+      `FastDownload-Setup-${version}.exe`,
+      `FastDownload-${version}-win.zip`,
     ],
-    manifestAssetNames: (version) => [`Motrix-Setup-${version}.exe`],
-    legacyAssetName: (version) => `Motrix-Setup-${version}.exe`,
+    manifestAssetNames: (version) => [`FastDownload-Setup-${version}.exe`],
+    legacyAssetName: (version) => `FastDownload-Setup-${version}.exe`,
   },
   {
     name: 'win32-arm64',
     manifestName: 'latest.yml',
     betaManifestName: 'beta.yml',
     assetNames: (version) => [
-      `Motrix-Setup-${version}-arm64.exe`,
-      `Motrix-${version}-win-arm64.zip`,
+      `FastDownload-Setup-${version}-arm64.exe`,
+      `FastDownload-${version}-win-arm64.zip`,
     ],
-    manifestAssetNames: (version) => [`Motrix-Setup-${version}-arm64.exe`],
-    legacyAssetName: (version) => `Motrix-Setup-${version}-arm64.exe`,
+    manifestAssetNames: (version) => [
+      `FastDownload-Setup-${version}-arm64.exe`,
+    ],
+    legacyAssetName: (version) => `FastDownload-Setup-${version}-arm64.exe`,
   },
 ]
 
@@ -213,6 +142,10 @@ export async function assembleReleaseArtifacts({
     const x64 = targetResults.find(
       (target) => target.name === `${platform}-x64`
     )
+    if (!x64 && !arm64) continue
+    if (!x64 || !arm64) {
+      throw new Error(`${platform}: release assembly needs x64 and arm64`)
+    }
     for (const manifestName of targetManifestNames(x64, channel)) {
       const manifest = mergeArchitectureManifests(
         x64.manifests.get(manifestName),
