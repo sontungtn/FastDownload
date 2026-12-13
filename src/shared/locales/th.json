@@ -1655,19 +1655,18 @@
       "appIconAlt": "ไอคอนแอป FastDownload",
       "details": {
         "createdBy": "สร้างโดย",
+        "basedOn": "Based on the work of",
         "license": "สัญญาอนุญาต",
         "licenseValue": "สัญญาอนุญาต {{license}}"
       },
       "resources": {
         "acknowledgments": "ขอขอบคุณ",
         "changelog": "ประวัติการเปลี่ยนแปลง",
-        "manual": "คู่มือ",
         "plugins": "ปลั๊กอิน",
         "repository": "คลังซอร์สโค้ด",
-        "title": "แหล่งข้อมูล",
-        "website": "เว็บไซต์ทางการ"
+        "title": "แหล่งข้อมูล"
       },
-      "tagline": "ก่อนเนื้อหาจะเลือนหาย เก็บสิ่งที่มีความหมายอย่างแท้จริง และให้ความงามเป็นส่วนหนึ่งของสิ่งที่คุณรักษาไว้",
+      "tagline": "Fast, simple, free downloads.",
       "update": {
         "automaticChecks": "ตรวจสอบอัตโนมัติ",
         "automaticChecksDescription": "เมื่อเปิด FastDownload",

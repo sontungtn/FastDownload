@@ -18,7 +18,8 @@ export const EXTERNAL_URLS = {
   },
   github: {
     repository: 'https://github.com/sontungtn/FastDownload/',
-    author: 'https://github.com/agalwood/',
+    author: 'https://github.com/sontungtn/',
+    originalAuthor: 'https://github.com/agalwood/',
     issues: 'https://github.com/sontungtn/FastDownload/issues/',
     releases: 'https://github.com/sontungtn/FastDownload/releases',
     ffmpegStaticReleases:

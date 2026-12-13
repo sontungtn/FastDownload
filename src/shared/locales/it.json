@@ -1398,7 +1398,7 @@
     "about": {
       "appIconAlt": "Icona dell’app FastDownload",
       "version": "Versione {{version}}",
-      "tagline": "Prima che i contenuti scompaiano, conserva ciò che conta davvero e lascia spazio alla bellezza nella tua raccolta.",
+      "tagline": "Fast, simple, free downloads.",
       "webVersionNote": "Questa edizione web viene aggiornata dall’amministratore che la gestisce.",
       "update": {
         "title": "Aggiornamenti dell’app",
@@ -1448,16 +1448,15 @@
       },
       "details": {
         "createdBy": "Creato da",
+        "basedOn": "Based on the work of",
         "license": "Licenza",
         "licenseValue": "Licenza {{license}}"
       },
       "resources": {
         "title": "Risorse",
         "repository": "Repository del codice sorgente",
-        "manual": "Manuale",
         "plugins": "Plugin",
         "changelog": "Registro delle modifiche",
-        "website": "Sito ufficiale",
         "acknowledgments": "Ringraziamenti"
       }
     },

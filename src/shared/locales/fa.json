@@ -1672,19 +1672,18 @@
       "appIconAlt": "آیکون برنامهٔ FastDownload",
       "details": {
         "createdBy": "ساخته‌شده توسط",
+        "basedOn": "Based on the work of",
         "license": "مجوز",
         "licenseValue": "مجوز {{license}}"
       },
       "resources": {
         "acknowledgments": "سپاسگزاری",
         "changelog": "فهرست تغییرات",
-        "manual": "راهنما",
         "plugins": "افزونه‌ها",
         "repository": "مخزن کد منبع",
-        "title": "منابع",
-        "website": "وب‌سایت رسمی"
+        "title": "منابع"
       },
-      "tagline": "پیش از آنکه محتوا ناپدید شود، آنچه واقعاً مهم است حفظ کنید و برای زیبایی در مجموعهٔ خود جایی بسازید.",
+      "tagline": "Fast, simple, free downloads.",
       "update": {
         "automaticChecks": "بررسی خودکار",
         "automaticChecksDescription": "هنگام باز شدن FastDownload",

@@ -1706,19 +1706,18 @@
       "appIconAlt": "Іконка програми FastDownload",
       "details": {
         "createdBy": "Розробник",
+        "basedOn": "Based on the work of",
         "license": "Ліцензія",
         "licenseValue": "Ліцензія {{license}}"
       },
       "resources": {
         "acknowledgments": "Подяки",
         "changelog": "Історія змін",
-        "manual": "Посібник",
         "plugins": "Плагіни",
         "repository": "Репозиторій коду",
-        "title": "Ресурси",
-        "website": "Офіційний сайт"
+        "title": "Ресурси"
       },
-      "tagline": "Збережіть те, що справді важливе, перш ніж воно зникне. Нехай краса стане частиною вашої колекції.",
+      "tagline": "Fast, simple, free downloads.",
       "update": {
         "automaticChecks": "Перевіряти автоматично",
         "automaticChecksDescription": "Під час запуску FastDownload",

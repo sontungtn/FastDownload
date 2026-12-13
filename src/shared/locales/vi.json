@@ -1374,7 +1374,7 @@
     "about": {
       "appIconAlt": "Biểu tượng ứng dụng FastDownload",
       "version": "Phiên bản {{version}}",
-      "tagline": "Trước khi nội dung biến mất, hãy giữ lại những điều thực sự có ý nghĩa và dành một chỗ cho cái đẹp trong bộ sưu tập của bạn.",
+      "tagline": "Tải nhanh, gọn, miễn phí.",
       "webVersionNote": "Phiên bản web này do quản trị viên triển khai cập nhật.",
       "update": {
         "title": "Cập nhật ứng dụng",
@@ -1423,17 +1423,16 @@
         "manualCrossVolume": "Hiện chưa hỗ trợ cài đặt tự động giữa các ổ đĩa. Hãy tải phiên bản mới và thay thế FastDownload theo cách thủ công."
       },
       "details": {
-        "createdBy": "Tạo bởi",
+        "createdBy": "Phát triển bởi",
+        "basedOn": "Dựa trên mã nguồn của",
         "license": "Giấy phép",
         "licenseValue": "Giấy phép {{license}}"
       },
       "resources": {
         "title": "Tài nguyên",
         "repository": "Kho mã nguồn",
-        "manual": "Hướng dẫn sử dụng",
         "plugins": "Tiện ích",
         "changelog": "Nhật ký thay đổi",
-        "website": "Trang web chính thức",
         "acknowledgments": "Lời cảm ơn"
       }
     },

@@ -1672,19 +1672,18 @@
       "appIconAlt": "FastDownload-appikon",
       "details": {
         "createdBy": "Laget av",
+        "basedOn": "Based on the work of",
         "license": "Lisens",
         "licenseValue": "{{license}}-lisens"
       },
       "resources": {
         "acknowledgments": "Takk til",
         "changelog": "Endringslogg",
-        "manual": "Brukerhåndbok",
         "plugins": "Programtillegg",
         "repository": "Kildekodelager",
-        "title": "Ressurser",
-        "website": "Offisielt nettsted"
+        "title": "Ressurser"
       },
-      "tagline": "Før innhold går tapt, ta vare på det som virkelig betyr noe, og gi skjønnheten en plass i samlingen din.",
+      "tagline": "Fast, simple, free downloads.",
       "update": {
         "automaticChecks": "Se etter oppdateringer automatisk",
         "automaticChecksDescription": "Når FastDownload åpnes",

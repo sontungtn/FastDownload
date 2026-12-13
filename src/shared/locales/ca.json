@@ -1689,19 +1689,18 @@
       "appIconAlt": "Icona de l'aplicació FastDownload",
       "details": {
         "createdBy": "Creat per",
+        "basedOn": "Based on the work of",
         "license": "Llicència",
         "licenseValue": "Llicència {{license}}"
       },
       "resources": {
         "acknowledgments": "Agraïments",
         "changelog": "Historial de canvis",
-        "manual": "Manual",
         "plugins": "Connectors",
         "repository": "Repositori de codi font",
-        "title": "Recursos",
-        "website": "Lloc web oficial"
+        "title": "Recursos"
       },
-      "tagline": "Abans que el contingut desaparegui, preserveu allò que realment importa i feu lloc a la bellesa entre les coses que conserveu.",
+      "tagline": "Fast, simple, free downloads.",
       "update": {
         "automaticChecks": "Comprovar automàticament",
         "automaticChecksDescription": "En obrir el FastDownload",

@@ -1410,7 +1410,7 @@
     "about": {
       "appIconAlt": "Ikona aplikacji FastDownload",
       "version": "Wersja {{version}}",
-      "tagline": "Zanim treści znikną, zachowaj to, co naprawdę ważne, i daj pięknu miejsce w swojej kolekcji.",
+      "tagline": "Fast, simple, free downloads.",
       "webVersionNote": "Tę wersję internetową aktualizuje administrator wdrożenia.",
       "update": {
         "title": "Aktualizacje aplikacji",
@@ -1460,16 +1460,15 @@
       },
       "details": {
         "createdBy": "Twórca",
+        "basedOn": "Based on the work of",
         "license": "Licencja",
         "licenseValue": "Licencja {{license}}"
       },
       "resources": {
         "title": "Materiały",
         "repository": "Repozytorium kodu źródłowego",
-        "manual": "Podręcznik",
         "plugins": "Wtyczki",
         "changelog": "Historia zmian",
-        "website": "Oficjalna witryna",
         "acknowledgments": "Podziękowania"
       }
     },

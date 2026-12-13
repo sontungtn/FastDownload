@@ -1386,7 +1386,7 @@
     "about": {
       "appIconAlt": "FastDownload-App-Symbol",
       "version": "Version {{version}}",
-      "tagline": "Bewahren Sie, was wirklich zählt, bevor Inhalte verschwinden. Geben Sie dem Schönen einen Platz in Ihrer Sammlung.",
+      "tagline": "Fast, simple, free downloads.",
       "webVersionNote": "Diese Webversion wird von der für die Bereitstellung zuständigen Administration aktualisiert.",
       "update": {
         "title": "App-Updates",
@@ -1436,16 +1436,15 @@
       },
       "details": {
         "createdBy": "Entwickelt von",
+        "basedOn": "Based on the work of",
         "license": "Lizenz",
         "licenseValue": "{{license}}-Lizenz"
       },
       "resources": {
         "title": "Ressourcen",
         "repository": "Quellcode-Repository",
-        "manual": "Handbuch",
         "plugins": "Plugins",
         "changelog": "Änderungsprotokoll",
-        "website": "Offizielle Website",
         "acknowledgments": "Danksagungen"
       }
     },

@@ -9,7 +9,8 @@ declare const __MOTRIX_APP_METADATA__: {
   readonly version: string
   readonly author: {
     readonly name: string
-    readonly email: string
+    readonly email?: string
+    readonly url?: string
   }
   readonly license: string
 }

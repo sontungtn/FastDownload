@@ -8,8 +8,8 @@
   "description": "A full-featured download manager",
   "keywords": [],
   "author": {
-    "name": "Dr_rOot",
-    "email": "agalwood.net@gmail.com"
+    "name": "sontungtn",
+    "url": "https://github.com/sontungtn"
   },
   "license": "MIT",
   "main": "dist/main/index.cjs",

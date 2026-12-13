@@ -1386,7 +1386,7 @@
     "about": {
       "appIconAlt": "FastDownload app icon",
       "version": "Version {{version}}",
-      "tagline": "Before content collapses, preserve what truly matters, let beauty enter your orbit of preservation.",
+      "tagline": "Fast, simple, free downloads.",
       "webVersionNote": "This web edition is updated by its deployment administrator.",
       "update": {
         "title": "App updates",
@@ -1435,17 +1435,16 @@
         "manualCrossVolume": "Automatic installation across disks is currently unavailable. Download the new version and replace FastDownload manually."
       },
       "details": {
-        "createdBy": "Created by",
+        "createdBy": "Developed by",
+        "basedOn": "Based on the work of",
         "license": "License",
         "licenseValue": "{{license}} License"
       },
       "resources": {
         "title": "Resources",
         "repository": "Source repository",
-        "manual": "Manual",
         "plugins": "Plugins",
         "changelog": "Changelog",
-        "website": "Official website",
         "acknowledgments": "Acknowledgments"
       }
     },

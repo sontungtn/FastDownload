@@ -1386,7 +1386,7 @@
     "about": {
       "appIconAlt": "FastDownload uygulama simgesi",
       "version": "Sürüm {{version}}",
-      "tagline": "İçerik yok olmadan önce gerçekten önemli olanı koruyun; güzelliği koruma yörüngenize alın.",
+      "tagline": "Fast, simple, free downloads.",
       "webVersionNote": "Bu web sürümü, dağıtım yöneticisi tarafından güncellenir.",
       "update": {
         "title": "Uygulama güncellemeleri",
@@ -1436,16 +1436,15 @@
       },
       "details": {
         "createdBy": "Geliştiren",
+        "basedOn": "Based on the work of",
         "license": "Lisans",
         "licenseValue": "{{license}} Lisansı"
       },
       "resources": {
         "title": "Kaynaklar",
         "repository": "Kaynak kodu deposu",
-        "manual": "Kılavuz",
         "plugins": "Eklentiler",
         "changelog": "Değişiklik günlüğü",
-        "website": "Resmî web sitesi",
         "acknowledgments": "Teşekkürler"
       }
     },
