@@ -340,6 +340,6 @@
   "publish": {
     "provider": "github",
     "owner": "sontungtn",
-    "repo": "Motrix"
+    "repo": "FastDownload"
   }
 }

@@ -50,6 +50,9 @@ export interface WindowManagerDeps {
   /** Live policy so a settings change affects the next window dismissal
    * without rebuilding the manager or restarting the application. */
   retentionPolicy?: WindowRetentionPolicy
+  /** Window icon for unpackaged runs, where the taskbar would otherwise
+   * show the Electron executable's icon instead of the app icon. */
+  windowIcon?: string
 }
 
 export interface WindowRetentionPolicy {
@@ -527,6 +530,7 @@ export class WindowManager {
       resizable: config.resizable,
       maximizable: config.maximizable,
       show: false,
+      ...(this.deps.windowIcon ? { icon: this.deps.windowIcon } : {}),
       ...platformOpts,
       webPreferences: {
         preload: this.deps.preloadPath,

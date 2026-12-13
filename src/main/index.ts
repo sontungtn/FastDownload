@@ -1553,6 +1553,10 @@ async function initializeMainProcess(): Promise<void> {
     },
     settingsManager,
     preloadPath: path.join(__dirname, '../preload/preload.cjs'),
+    windowIcon:
+      !app.isPackaged && process.platform !== 'darwin'
+        ? path.join(app.getAppPath(), 'build', '256x256.png')
+        : undefined,
     loadUrl: loadWindowUrl,
     liquidGlass,
     rendererUrlPolicy,
@@ -2331,7 +2335,7 @@ async function initializeMainProcess(): Promise<void> {
         updater.setFeedURL({
           provider: 'github',
           owner: 'sontungtn',
-          repo: 'Motrix',
+          repo: 'FastDownload',
         })
       return updater
     },
