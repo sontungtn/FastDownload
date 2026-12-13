@@ -80,7 +80,7 @@ export function setupCompletionShutdown(deps: Dependencies): () => void {
           deps.showMainWindow()
           return dialog.showMessageBox(parent, {
             type: 'warning',
-            title: 'Motrix',
+            title: 'FastDownload',
             message: deps.translate(
               'panel.downloads.completionShutdown.countdown',
               { seconds: 60 }
@@ -106,7 +106,7 @@ export function setupCompletionShutdown(deps: Dependencies): () => void {
         ['preparing', 'requested'].includes(previousPhase)
       ) {
         dialog.showErrorBox(
-          'Motrix',
+          'FastDownload',
           deps.translate('panel.downloads.completionShutdown.failed')
         )
       }

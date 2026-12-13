@@ -193,7 +193,7 @@ describe('CliToolSection', () => {
   it('places status after the title and the action in the card header', () => {
     const { container } = renderStatus(BASE_STATUS)
     const status = screen.getByRole('status')
-    const title = screen.getByText('Motrix command-line tool')
+    const title = screen.getByText('FastDownload command-line tool')
     const action = screen.getByRole('button', { name: 'Install' })
 
     expect(

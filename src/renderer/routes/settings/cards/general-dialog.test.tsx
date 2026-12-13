@@ -157,7 +157,7 @@ describe('General settings', () => {
     expect(guide).toHaveAttribute('rel', 'noopener noreferrer')
     const user = userEvent.setup()
     await user.click(
-      screen.getByRole('combobox', { name: 'When opening Motrix' })
+      screen.getByRole('combobox', { name: 'When opening FastDownload' })
     )
     await user.click(
       await screen.findByRole('option', { name: 'Start in System Tray' })
@@ -195,7 +195,7 @@ describe('General settings', () => {
       await openGeneral()
       const user = userEvent.setup()
       await user.click(
-        screen.getByRole('combobox', { name: 'When opening Motrix' })
+        screen.getByRole('combobox', { name: 'When opening FastDownload' })
       )
       await user.click(
         await screen.findByRole('option', { name: 'Start in System Tray' })

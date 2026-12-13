@@ -171,7 +171,7 @@ describe('toast', () => {
       })
 
       expect(
-        await screen.findByText('Motrix CLI wants to pair with Motrix')
+        await screen.findByText('Motrix CLI wants to pair with FastDownload')
       ).toBeInTheDocument()
       expect(
         screen.getByText('Verification code: WXYZ-2345')
@@ -280,7 +280,7 @@ describe('toast', () => {
           // exactly once, in the mono description line. The browser rides in
           // the title instead of a separate "From …" row.
           await screen.findByText(
-            'A Chrome / Edge extension wants to connect to Motrix'
+            'A Chrome / Edge extension wants to connect to FastDownload'
           )
         ).toBeInTheDocument()
         expect(screen.getByText('ID: ext-1')).toBeInTheDocument()

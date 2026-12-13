@@ -144,12 +144,12 @@ describe('EngineDiagnosticsDialogHost', () => {
       screen.getByText('Async DNS, BitTorrent, SQLite3-Persistence')
     ).toBeVisible()
     expect(
-      screen.getByText(/Verified Motrix leftover; safe to stop/)
+      screen.getByText(/Verified FastDownload leftover; safe to stop/)
     ).toBeVisible()
     expect(screen.getByRole('dialog')).not.toHaveClass('h-[min(84vh,760px)]')
     expect(
       screen.queryByRole('button', {
-        name: 'Restore Motrix default port 16800',
+        name: 'Restore FastDownload default port 16800',
       })
     ).not.toBeInTheDocument()
   })
@@ -439,7 +439,9 @@ describe('EngineDiagnosticsDialogHost', () => {
     expect(
       await screen.findByText('Force stop the leftover aria2 process?')
     ).toBeVisible()
-    expect(screen.getByText(/matches Motrix’s bundled binary/i)).toBeVisible()
+    expect(
+      screen.getByText(/matches FastDownload’s bundled binary/i)
+    ).toBeVisible()
     const actions = screen.getAllByRole('button', {
       name: 'Force stop & recover',
     })
@@ -484,7 +486,7 @@ describe('EngineDiagnosticsDialogHost', () => {
     act(() => requestEngineDiagnostics())
 
     const restoreButton = await screen.findByRole('button', {
-      name: 'Restore Motrix default port 16800',
+      name: 'Restore FastDownload default port 16800',
     })
     expect(screen.getByTestId('engine-check-rpc')).toContainElement(
       restoreButton
@@ -540,7 +542,7 @@ describe('EngineDiagnosticsDialogHost', () => {
 
     await user.click(
       await screen.findByRole('button', {
-        name: 'Restore Motrix default port 16800',
+        name: 'Restore FastDownload default port 16800',
       })
     )
     expect(
@@ -589,7 +591,7 @@ describe('EngineDiagnosticsDialogHost', () => {
     act(() => requestEngineDiagnostics())
 
     const restoreButton = await screen.findByRole('button', {
-      name: 'Restore Motrix default port 16800',
+      name: 'Restore FastDownload default port 16800',
     })
     expect(restoreButton).toBeDisabled()
     expect(screen.getByTestId('engine-check-rpc')).toContainElement(

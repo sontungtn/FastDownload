@@ -92,13 +92,13 @@ describe('Windows Default Apps registration', () => {
       WINDOWS_REGISTERED_APP_NAME
     )
     expect(nsisDefine(installer, 'MOTRIX_CAPABILITIES_KEY')).toBe(
-      'Software\\Motrix\\Capabilities'
+      'Software\\FastDownload\\Capabilities'
     )
     expect(nsisDefine(installer, 'MOTRIX_TORRENT_PROGID')).toBe(
-      'Motrix.File.Torrent'
+      'FastDownload.File.Torrent'
     )
     expect(nsisDefine(installer, 'MOTRIX_MAGNET_PROGID')).toBe(
-      'Motrix.Url.Magnet'
+      'FastDownload.Url.Magnet'
     )
     expect(nsisDefine(installer, 'MOTRIX_PROTOCOL')).toBe('motrix')
 

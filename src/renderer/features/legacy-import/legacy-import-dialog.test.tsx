@@ -193,7 +193,7 @@ describe('legacy import dialog', () => {
     ).toBeVisible()
     expect(screen.getByText('Unsupported download options')).toBeVisible()
     expect(
-      screen.getByText('Motrix will compare all downloaded ranges', {
+      screen.getByText('FastDownload will compare all downloaded ranges', {
         exact: false,
       })
     ).toBeVisible()

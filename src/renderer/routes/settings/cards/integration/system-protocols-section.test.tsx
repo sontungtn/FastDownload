@@ -109,13 +109,13 @@ describe('<SystemProtocolsSection>', () => {
     renderSection('win32')
 
     expect(
-      screen.queryByText('Open magnet links with Motrix')
+      screen.queryByText('Open magnet links with FastDownload')
     ).not.toBeInTheDocument()
     expect(
       screen.getByText('Default app for torrents and magnet links')
     ).toBeInTheDocument()
     expect(
-      screen.getByText(/Requires an installed copy of Motrix/u)
+      screen.getByText(/Requires an installed copy of FastDownload/u)
     ).toBeInTheDocument()
     expect(await screen.findByText('Default')).toBeInTheDocument()
     expect(screen.getByText('Not default')).toBeInTheDocument()
@@ -154,7 +154,7 @@ describe('<SystemProtocolsSection>', () => {
     renderSection('linux')
 
     expect(
-      screen.getByText('Open magnet links with Motrix')
+      screen.getByText('Open magnet links with FastDownload')
     ).toBeInTheDocument()
     expect(
       screen.getByText('Linux file and link associations')
@@ -172,7 +172,9 @@ describe('<SystemProtocolsSection>', () => {
       )
     )
     expect(
-      await screen.findByText('Motrix is now the default for .torrent files.')
+      await screen.findByText(
+        'FastDownload is now the default for .torrent files.'
+      )
     ).toBeVisible()
   })
 

@@ -95,7 +95,7 @@ describe('BuiltinUpdateDialog', () => {
 
     expect(
       await screen.findByText(
-        'Update installed. Restart Motrix to finish applying it.'
+        'Update installed. Restart FastDownload to finish applying it.'
       )
     ).toBeInTheDocument()
   })

@@ -154,7 +154,7 @@ describe('MotrixMenuButton', () => {
     const user = userEvent.setup()
     render(<MotrixMenuButton />)
 
-    const trigger = screen.getByRole('button', { name: 'Motrix' })
+    const trigger = screen.getByRole('button', { name: 'FastDownload' })
     expect(trigger).toHaveAttribute('data-slot', 'motrix-menu-trigger')
     expect(trigger).toHaveClass(
       'app-no-drag',
@@ -180,7 +180,7 @@ describe('MotrixMenuButton', () => {
   it('renders visibility, checkbox, radio, separator, and submenu state', async () => {
     const user = userEvent.setup()
     const { container } = render(<MotrixMenuButton />)
-    await user.click(screen.getByRole('button', { name: 'Motrix' }))
+    await user.click(screen.getByRole('button', { name: 'FastDownload' }))
 
     const checkbox = await screen.findByRole('menuitemcheckbox', {
       name: 'Show Sidebar',
@@ -206,13 +206,13 @@ describe('MotrixMenuButton', () => {
     const user = userEvent.setup()
     render(<MotrixMenuButton />)
 
-    await user.click(screen.getByRole('button', { name: 'Motrix' }))
+    await user.click(screen.getByRole('button', { name: 'FastDownload' }))
     await user.click(
       await screen.findByRole('menuitemcheckbox', { name: 'Show Sidebar' })
     )
     await waitFor(() => expect(mocks.executeItem).toHaveBeenCalledTimes(1))
 
-    await user.click(screen.getByRole('button', { name: 'Motrix' }))
+    await user.click(screen.getByRole('button', { name: 'FastDownload' }))
     await user.click(
       await screen.findByRole('menuitemradio', { name: 'Compact' })
     )
@@ -238,7 +238,7 @@ describe('MotrixMenuButton', () => {
     const sourceInput = screen.getByRole('textbox', { name: 'Source input' })
     sourceInput.focus()
 
-    const trigger = screen.getByRole('button', { name: 'Motrix' })
+    const trigger = screen.getByRole('button', { name: 'FastDownload' })
     fireEvent.pointerDown(trigger)
     fireEvent.click(trigger)
     const item = await screen.findByRole('menuitem', { name: /About Motrix/ })
@@ -262,7 +262,7 @@ describe('MotrixMenuButton', () => {
     const user = userEvent.setup()
     render(<MotrixMenuButton />)
 
-    const trigger = screen.getByRole('button', { name: 'Motrix' })
+    const trigger = screen.getByRole('button', { name: 'FastDownload' })
     trigger.focus()
     await user.keyboard('{ArrowDown}')
     expect(await screen.findByRole('menu')).toBeInTheDocument()

@@ -365,7 +365,7 @@ describe('IntegrationDialog scaffold', () => {
       />
     )
 
-    const local = await screen.findByText('Motrix command-line tool')
+    const local = await screen.findByText('FastDownload command-line tool')
     const remote = screen.getByRole('heading', {
       name: /paired remote tools/i,
     })
@@ -450,7 +450,7 @@ describe('IntegrationDialog scaffold', () => {
               expect.objectContaining({
                 title: 'FFmpeg settings saved',
                 description: expect.stringContaining(
-                  'Restart Motrix for active plugins'
+                  'Restart FastDownload for active plugins'
                 ),
                 timeout: 0,
               })
@@ -522,7 +522,7 @@ describe('IntegrationDialog scaffold', () => {
 
     await user.click(
       await screen.findByRole('switch', {
-        name: 'Open magnet links with Motrix',
+        name: 'Open magnet links with FastDownload',
       })
     )
     await user.click(screen.getByRole('button', { name: 'Save' }))

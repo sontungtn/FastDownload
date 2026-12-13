@@ -103,7 +103,7 @@ export function setupTray(deps: TrayDeps): TrayHandle {
         : new Tray(icon)
 
     if (process.platform !== 'darwin') {
-      tray.setToolTip('Motrix')
+      tray.setToolTip('FastDownload')
     }
 
     // macOS: speedometer
