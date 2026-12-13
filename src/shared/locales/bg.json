@@ -1672,19 +1672,18 @@
       "appIconAlt": "Икона на приложението FastDownload",
       "details": {
         "createdBy": "Създадено от",
+        "basedOn": "Based on the work of",
         "license": "Лиценз",
         "licenseValue": "Лиценз {{license}}"
       },
       "resources": {
         "acknowledgments": "Благодарности",
         "changelog": "История на промените",
-        "manual": "Ръководство",
         "plugins": "Приставки",
         "repository": "Хранилище с изходния код",
-        "title": "Ресурси",
-        "website": "Официален уебсайт"
+        "title": "Ресурси"
       },
-      "tagline": "Преди съдържанието да изчезне, запазете онова, което наистина има значение, и отредете място на красотата в своята колекция.",
+      "tagline": "Fast, simple, free downloads.",
       "update": {
         "automaticChecks": "Автоматична проверка",
         "automaticChecksDescription": "При отваряне на FastDownload",

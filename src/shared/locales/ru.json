@@ -1410,7 +1410,7 @@
     "about": {
       "appIconAlt": "Значок приложения FastDownload",
       "version": "Версия {{version}}",
-      "tagline": "Сохраните то, что вам дорого, пока оно не исчезло. Пусть прекрасное найдёт место в вашей коллекции.",
+      "tagline": "Fast, simple, free downloads.",
       "webVersionNote": "Эту веб-версию обновляет администратор сервера.",
       "update": {
         "title": "Обновления приложения",
@@ -1460,16 +1460,15 @@
       },
       "details": {
         "createdBy": "Разработчик",
+        "basedOn": "Based on the work of",
         "license": "Лицензия",
         "licenseValue": "Лицензия {{license}}"
       },
       "resources": {
         "title": "Ресурсы",
         "repository": "Репозиторий исходного кода",
-        "manual": "Руководство",
         "plugins": "Плагины",
         "changelog": "История изменений",
-        "website": "Официальный сайт",
         "acknowledgments": "Благодарности"
       }
     },

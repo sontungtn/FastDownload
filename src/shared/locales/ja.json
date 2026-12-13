@@ -1374,7 +1374,7 @@
     "about": {
       "appIconAlt": "FastDownload アプリのアイコン",
       "version": "バージョン {{version}}",
-      "tagline": "コンテンツが失われる前に、本当に大切なものを残そう。美しいものも、あなたのコレクションへ。",
+      "tagline": "Fast, simple, free downloads.",
       "webVersionNote": "この Web 版は、運用管理者が更新します。",
       "update": {
         "title": "アプリのアップデート",
@@ -1424,16 +1424,15 @@
       },
       "details": {
         "createdBy": "制作",
+        "basedOn": "Based on the work of",
         "license": "ライセンス",
         "licenseValue": "{{license}} ライセンス"
       },
       "resources": {
         "title": "関連情報",
         "repository": "ソースリポジトリ",
-        "manual": "マニュアル",
         "plugins": "プラグイン",
         "changelog": "変更履歴",
-        "website": "公式サイト",
         "acknowledgments": "謝辞"
       }
     },

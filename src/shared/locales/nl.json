@@ -1672,19 +1672,18 @@
       "appIconAlt": "FastDownload-apppictogram",
       "details": {
         "createdBy": "Gemaakt door",
+        "basedOn": "Based on the work of",
         "license": "Licentie",
         "licenseValue": "{{license}}-licentie"
       },
       "resources": {
         "acknowledgments": "Dankbetuigingen",
         "changelog": "Wijzigingslogboek",
-        "manual": "Handleiding",
         "plugins": "Plug-ins",
         "repository": "Broncoderepository",
-        "title": "Bronnen",
-        "website": "Officiële website"
+        "title": "Bronnen"
       },
-      "tagline": "Bewaar wat echt telt voordat inhoud verdwijnt en geef schoonheid een plek in je verzameling.",
+      "tagline": "Fast, simple, free downloads.",
       "update": {
         "automaticChecks": "Automatisch controleren",
         "automaticChecksDescription": "Bij het openen van FastDownload",

@@ -1386,7 +1386,7 @@
     "about": {
       "appIconAlt": "FastDownload appikon",
       "version": "Version {{version}}",
-      "tagline": "Ta vara på det som betyder något innan det försvinner. Låt det vackra få en plats i din samling.",
+      "tagline": "Fast, simple, free downloads.",
       "webVersionNote": "Den som ansvarar för installationen uppdaterar webbversionen.",
       "update": {
         "title": "Appuppdateringar",
@@ -1436,16 +1436,15 @@
       },
       "details": {
         "createdBy": "Skapad av",
+        "basedOn": "Based on the work of",
         "license": "Licens",
         "licenseValue": "Licens: {{license}}"
       },
       "resources": {
         "title": "Resurser",
         "repository": "Källkodsarkiv",
-        "manual": "Handbok",
         "plugins": "Tillägg",
         "changelog": "Ändringslogg",
-        "website": "Officiell webbplats",
         "acknowledgments": "Tack till"
       }
     },

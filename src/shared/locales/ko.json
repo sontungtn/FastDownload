@@ -1374,7 +1374,7 @@
     "about": {
       "appIconAlt": "FastDownload 앱 아이콘",
       "version": "버전 {{version}}",
-      "tagline": "콘텐츠가 사라지기 전에 소중한 것을 간직하고, 아름다움이 머물 자리를 만들어 보세요.",
+      "tagline": "Fast, simple, free downloads.",
       "webVersionNote": "이 웹 버전은 배포 관리자가 업데이트합니다.",
       "update": {
         "title": "앱 업데이트",
@@ -1424,16 +1424,15 @@
       },
       "details": {
         "createdBy": "제작",
+        "basedOn": "Based on the work of",
         "license": "라이선스",
         "licenseValue": "{{license}} 라이선스"
       },
       "resources": {
         "title": "관련 자료",
         "repository": "소스 저장소",
-        "manual": "사용 설명서",
         "plugins": "플러그인",
         "changelog": "변경 기록",
-        "website": "공식 웹사이트",
         "acknowledgments": "감사의 말"
       }
     },

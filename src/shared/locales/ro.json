@@ -1689,19 +1689,18 @@
       "appIconAlt": "Pictograma aplicației FastDownload",
       "details": {
         "createdBy": "Creat de",
+        "basedOn": "Based on the work of",
         "license": "Licență",
         "licenseValue": "Licență {{license}}"
       },
       "resources": {
         "acknowledgments": "Mulțumiri",
         "changelog": "Jurnal de modificări",
-        "manual": "Manual",
         "plugins": "Module",
         "repository": "Depozit de cod sursă",
-        "title": "Resurse",
-        "website": "Site oficial"
+        "title": "Resurse"
       },
-      "tagline": "Înainte ca tot conținutul să dispară, păstrează ceea ce contează cu adevărat și fă loc frumuseții în colecția ta.",
+      "tagline": "Fast, simple, free downloads.",
       "update": {
         "automaticChecks": "Verifică automat",
         "automaticChecksDescription": "La deschiderea FastDownload",

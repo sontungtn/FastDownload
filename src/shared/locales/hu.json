@@ -1386,7 +1386,7 @@
     "about": {
       "appIconAlt": "FastDownload alkalmazásikon",
       "version": "{{version}} verzió",
-      "tagline": "Mielőtt a tartalom eltűnik, őrizd meg azt, ami igazán számít, és engedd, hogy a szépség is részévé váljon a megőrzésnek.",
+      "tagline": "Fast, simple, free downloads.",
       "webVersionNote": "Ezt a webes kiadást a telepítés rendszergazdája frissíti.",
       "update": {
         "title": "Alkalmazásfrissítések",
@@ -1436,16 +1436,15 @@
       },
       "details": {
         "createdBy": "Készítette",
+        "basedOn": "Based on the work of",
         "license": "Licenc",
         "licenseValue": "{{license}} licenc"
       },
       "resources": {
         "title": "Források",
         "repository": "Forráskód-tároló",
-        "manual": "Kézikönyv",
         "plugins": "Bővítmények",
         "changelog": "Változásnapló",
-        "website": "Hivatalos weboldal",
         "acknowledgments": "Közreműködők"
       }
     },

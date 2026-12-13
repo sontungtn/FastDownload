@@ -1374,7 +1374,7 @@
     "about": {
       "appIconAlt": "Ikon aplikasi FastDownload",
       "version": "Versi {{version}}",
-      "tagline": "Sebelum konten lenyap, simpan yang benar-benar berarti dan hadirkan keindahan dalam koleksi Anda.",
+      "tagline": "Fast, simple, free downloads.",
       "webVersionNote": "Edisi web ini diperbarui oleh administrator yang mengelolanya.",
       "update": {
         "title": "Pembaruan aplikasi",
@@ -1424,16 +1424,15 @@
       },
       "details": {
         "createdBy": "Dibuat oleh",
+        "basedOn": "Based on the work of",
         "license": "Lisensi",
         "licenseValue": "Lisensi {{license}}"
       },
       "resources": {
         "title": "Sumber daya",
         "repository": "Repositori sumber",
-        "manual": "Panduan",
         "plugins": "Plugin",
         "changelog": "Riwayat perubahan",
-        "website": "Situs resmi",
         "acknowledgments": "Ucapan terima kasih"
       }
     },

@@ -1689,19 +1689,18 @@
       "appIconAlt": "Icône de l’application FastDownload",
       "details": {
         "createdBy": "Créé par",
+        "basedOn": "Based on the work of",
         "license": "Licence",
         "licenseValue": "Licence {{license}}"
       },
       "resources": {
         "acknowledgments": "Remerciements",
         "changelog": "Historique des modifications",
-        "manual": "Manuel",
         "plugins": "Extensions",
         "repository": "Dépôt du code source",
-        "title": "Ressources",
-        "website": "Site officiel"
+        "title": "Ressources"
       },
-      "tagline": "Avant que les contenus ne disparaissent, préservez l’essentiel et faites une place à la beauté dans vos collections.",
+      "tagline": "Fast, simple, free downloads.",
       "update": {
         "automaticChecks": "Rechercher automatiquement",
         "automaticChecksDescription": "À l’ouverture de FastDownload",

@@ -1672,19 +1672,18 @@
       "appIconAlt": "Εικονίδιο εφαρμογής FastDownload",
       "details": {
         "createdBy": "Δημιουργήθηκε από",
+        "basedOn": "Based on the work of",
         "license": "Άδεια χρήσης",
         "licenseValue": "Άδεια χρήσης {{license}}"
       },
       "resources": {
         "acknowledgments": "Ευχαριστίες",
         "changelog": "Ιστορικό αλλαγών",
-        "manual": "Εγχειρίδιο",
         "plugins": "Πρόσθετα",
         "repository": "Αποθετήριο πηγαίου κώδικα",
-        "title": "Πόροι",
-        "website": "Επίσημος ιστότοπος"
+        "title": "Πόροι"
       },
-      "tagline": "Πριν χαθεί το περιεχόμενο, διαφυλάξτε όσα έχουν πραγματική αξία και δώστε στην ομορφιά μια θέση στη συλλογή σας.",
+      "tagline": "Fast, simple, free downloads.",
       "update": {
         "automaticChecks": "Αυτόματος έλεγχος",
         "automaticChecksDescription": "Κατά την εκκίνηση του FastDownload",

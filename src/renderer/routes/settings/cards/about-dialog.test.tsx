@@ -2,6 +2,7 @@ import '@test-utils/dom-animations'
 import '@renderer/lib/i18n'
 import '@testing-library/jest-dom/vitest'
 import { transport } from '@renderer/lib/transport'
+import { ORIGINAL_AUTHOR } from '@shared/constants'
 import { EXTERNAL_URLS } from '@shared/external-urls'
 import { Commands } from '@shared/protocol/commands'
 import { Events } from '@shared/protocol/events'
@@ -76,10 +77,17 @@ describe('<AboutDialog>', () => {
     expect(
       screen.getByText(`Version ${packageJson.version}`)
     ).toBeInTheDocument()
+    expect(screen.getByText('Developed by', { exact: false })).toBeVisible()
     expect(
       screen.getByRole('link', { name: packageJson.author.name })
     ).toHaveAttribute('href', EXTERNAL_URLS.github.author)
-    expect(screen.queryByText(packageJson.author.email)).not.toBeInTheDocument()
+    expect(
+      screen.getByText('Based on the work of', { exact: false })
+    ).toBeVisible()
+    expect(screen.getByRole('link', { name: ORIGINAL_AUTHOR })).toHaveAttribute(
+      'href',
+      EXTERNAL_URLS.github.originalAuthor
+    )
     expect(
       screen.getByText(`${packageJson.license} License`)
     ).toBeInTheDocument()
@@ -87,21 +95,20 @@ describe('<AboutDialog>', () => {
     expect(
       screen.getByRole('link', { name: /source repository/i })
     ).toHaveAttribute('href', EXTERNAL_URLS.github.repository)
-    expect(screen.getByRole('link', { name: /manual/i })).toHaveAttribute(
-      'href',
-      EXTERNAL_URLS.motrix.manual.home
-    )
+    expect(
+      screen.queryByRole('link', { name: /manual/i })
+    ).not.toBeInTheDocument()
     expect(screen.getByRole('link', { name: /plugins/i })).toHaveAttribute(
       'href',
       EXTERNAL_URLS.motrix.plugins
     )
     expect(screen.getByRole('link', { name: /changelog/i })).toHaveAttribute(
       'href',
-      EXTERNAL_URLS.motrix.changelog
+      EXTERNAL_URLS.github.releases
     )
     expect(
-      screen.getByRole('link', { name: /official website/i })
-    ).toHaveAttribute('href', EXTERNAL_URLS.motrix.home)
+      screen.queryByRole('link', { name: /official website/i })
+    ).not.toBeInTheDocument()
     expect(
       screen.getByRole('link', { name: /acknowledgments/i })
     ).toHaveAttribute('href', EXTERNAL_URLS.motrix.acknowledgments)

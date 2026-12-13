@@ -1740,19 +1740,18 @@
       "appIconAlt": "أيقونة تطبيق FastDownload",
       "details": {
         "createdBy": "تطوير",
+        "basedOn": "Based on the work of",
         "license": "الترخيص",
         "licenseValue": "ترخيص {{license}}"
       },
       "resources": {
         "acknowledgments": "شكر وتقدير",
         "changelog": "سجل التغييرات",
-        "manual": "دليل المستخدم",
         "plugins": "الإضافات",
         "repository": "مستودع الشيفرة المصدرية",
-        "title": "الموارد",
-        "website": "الموقع الرسمي"
+        "title": "الموارد"
       },
-      "tagline": "احفظ ما يهمك حقًا قبل أن يختفي المحتوى، واجعل للجمال مكانًا في مجموعتك.",
+      "tagline": "Fast, simple, free downloads.",
       "update": {
         "automaticChecks": "التحقق تلقائيًا",
         "automaticChecksDescription": "عند فتح FastDownload",

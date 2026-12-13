@@ -1374,7 +1374,7 @@
     "about": {
       "appIconAlt": "FastDownload 應用程式圖示",
       "version": "版本 {{version}}",
-      "tagline": "在內容消逝之前，留下真正重要的，將美好納入典藏。",
+      "tagline": "Fast, simple, free downloads.",
       "webVersionNote": "此網頁版本由其部署管理員更新。",
       "update": {
         "title": "應用程式更新",
@@ -1424,16 +1424,15 @@
       },
       "details": {
         "createdBy": "建立者",
+        "basedOn": "Based on the work of",
         "license": "授權條款",
         "licenseValue": "{{license}} 授權條款"
       },
       "resources": {
         "title": "資源",
         "repository": "原始碼存放庫",
-        "manual": "使用手冊",
         "plugins": "外掛程式",
         "changelog": "變更記錄",
-        "website": "官方網站",
         "acknowledgments": "致謝"
       }
     },

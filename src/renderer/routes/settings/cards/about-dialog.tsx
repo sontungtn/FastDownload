@@ -14,6 +14,7 @@ import {
   ScrollBar,
 } from '@renderer/components/ui/scroll-area'
 import { usePortableMode } from '@renderer/hooks/use-portable-mode'
+import { ORIGINAL_AUTHOR } from '@shared/constants'
 import { EXTERNAL_URLS } from '@shared/external-urls'
 import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -113,6 +114,17 @@ export function AboutDialog({
                     {metadata.author.name}
                   </a>
                 </span>
+                <span>
+                  {t('settings.about.details.basedOn')}{' '}
+                  <a
+                    href={EXTERNAL_URLS.github.originalAuthor}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-foreground outline-none hover:underline hover:underline-offset-4 focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    {ORIGINAL_AUTHOR}
+                  </a>
+                </span>
                 <a
                   href={EXTERNAL_URLS.github.repository}
                   target="_blank"
@@ -135,19 +147,11 @@ export function AboutDialog({
             className="-mb-1 -ms-2 mt-4 flex flex-wrap items-center gap-0.5 border-t border-border/60 pt-3"
           >
             <CompactLink
-              href={EXTERNAL_URLS.motrix.home}
-              title={t('settings.about.resources.website')}
-            />
-            <CompactLink
-              href={EXTERNAL_URLS.motrix.manual.home}
-              title={t('settings.about.resources.manual')}
-            />
-            <CompactLink
               href={EXTERNAL_URLS.motrix.plugins}
               title={t('settings.about.resources.plugins')}
             />
             <CompactLink
-              href={EXTERNAL_URLS.motrix.changelog}
+              href={EXTERNAL_URLS.github.releases}
               title={t('settings.about.resources.changelog')}
             />
             <CompactLink
