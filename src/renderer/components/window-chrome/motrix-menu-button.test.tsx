@@ -150,24 +150,16 @@ describe('MotrixMenuButton', () => {
     expect(mocks.useApplicationMenu).not.toHaveBeenCalled()
   })
 
-  it('renders a fixed-width no-drag trigger and refreshes when opened', async () => {
+  it('renders a no-drag trigger with the app icon and refreshes when opened', async () => {
     const user = userEvent.setup()
     render(<MotrixMenuButton />)
 
     const trigger = screen.getByRole('button', { name: 'FastDownload' })
     expect(trigger).toHaveAttribute('data-slot', 'motrix-menu-trigger')
-    expect(trigger).toHaveClass(
-      'app-no-drag',
-      'h-7',
-      'w-[72px]',
-      'ps-2',
-      'pe-1'
-    )
+    expect(trigger).toHaveClass('app-no-drag', 'h-7', 'w-auto', 'pe-1')
     const logo = trigger.querySelector('[data-slot="motrix-menu-logo"]')
-    expect(logo).toHaveClass('h-2.5', 'w-11', 'bg-foreground')
-    expect(logo).toHaveStyle({
-      maskImage: `url("${new URL('./mo-logo.svg', document.baseURI).href}")`,
-    })
+    expect(logo).toHaveAttribute('src', './app-icon.png')
+    expect(trigger).toHaveTextContent('FastDownload')
 
     await user.click(trigger)
     await waitFor(() => expect(mocks.refresh).toHaveBeenCalledTimes(1))
