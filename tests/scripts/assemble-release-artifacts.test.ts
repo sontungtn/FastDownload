@@ -38,34 +38,31 @@ describe('assembleReleaseArtifacts', () => {
     })
 
     expect(result.targets).toEqual(['win32-x64', 'win32-arm64'])
-    expect(result.manifests.sort()).toEqual(['beta.yml', 'latest.yml'])
+    expect(result.manifests).toEqual(['latest.yml'])
     expect((await readdir(fixture.output)).sort()).toEqual(
       [
         'FastDownload-2.0.0-win-arm64.zip',
         'FastDownload-2.0.0-win.zip',
         'FastDownload-Setup-2.0.0-arm64.exe',
         'FastDownload-Setup-2.0.0.exe',
-        'beta.yml',
         'latest.yml',
       ].sort()
     )
 
-    for (const manifestName of ['latest.yml', 'beta.yml']) {
-      const manifest = load(
-        await readFile(path.join(fixture.output, manifestName), 'utf8')
-      ) as {
-        files: Array<{ url: string; sha512: string }>
-        path: string
-        sha512: string
-      }
-      // ZIP archives are downloads only; the updater installs the EXE.
-      expect(manifest.files.map((file) => file.url)).toEqual([
-        fixture.names.windowsExe,
-        fixture.names.windowsArm64Exe,
-      ])
-      expect(manifest.path).toBe(fixture.names.windowsExe)
-      expect(manifest.sha512).toBe(manifest.files[0].sha512)
+    const manifest = load(
+      await readFile(path.join(fixture.output, 'latest.yml'), 'utf8')
+    ) as {
+      files: Array<{ url: string; sha512: string }>
+      path: string
+      sha512: string
     }
+    // ZIP archives are downloads only; the updater installs the EXE.
+    expect(manifest.files.map((file) => file.url)).toEqual([
+      fixture.names.windowsExe,
+      fixture.names.windowsArm64Exe,
+    ])
+    expect(manifest.path).toBe(fixture.names.windowsExe)
+    expect(manifest.sha512).toBe(manifest.files[0].sha512)
 
     await expect(
       verifyUpdateArtifacts({
@@ -73,7 +70,7 @@ describe('assembleReleaseArtifacts', () => {
         version: VERSION,
         requireAll: true,
       })
-    ).resolves.toMatchObject({ manifests: ['latest.yml', 'beta.yml'] })
+    ).resolves.toMatchObject({ manifests: ['latest.yml'] })
     await expect(access(fixture.paths.windowsArm64Exe)).resolves.toBeUndefined()
   })
 
@@ -81,15 +78,6 @@ describe('assembleReleaseArtifacts', () => {
     'preserves x64 updates while routing Windows ARM64 for %s',
     async (version) => {
       const fixture = await createFixture(version)
-      if (version.includes('-beta.')) {
-        for (const target of await readdir(fixture.input)) {
-          const directory = path.join(fixture.input, target, 'release')
-          for (const file of await readdir(directory)) {
-            if (file.startsWith('latest'))
-              await unlink(path.join(directory, file))
-          }
-        }
-      }
       await assembleReleaseArtifacts({
         inputDirectory: fixture.input,
         outputDirectory: fixture.output,
@@ -225,18 +213,6 @@ describe('assembleReleaseArtifacts', () => {
   it('publishes beta manifests without creating stable channel metadata', async () => {
     const version = '2.1.0-beta.1'
     const fixture = await createFixture(version)
-    for (const target of ['win32-x64', 'win32-arm64']) {
-      const directory = path.join(
-        fixture.input,
-        `release-input-${target}`,
-        'release'
-      )
-      for (const name of await readdir(directory)) {
-        if (name.startsWith('latest') && name.endsWith('.yml')) {
-          await unlink(path.join(directory, name))
-        }
-      }
-    }
 
     const result = await assembleReleaseArtifacts({
       inputDirectory: fixture.input,
@@ -323,9 +299,40 @@ describe('assembleReleaseArtifacts', () => {
         version: VERSION,
       })
     ).rejects.toThrow(
-      'win32-x64: unexpected update manifest latest-mac.yml; expected latest.yml, beta.yml'
+      'win32-x64: unexpected update manifest latest-mac.yml; expected latest.yml'
     )
   })
+
+  it.each([
+    ['2.0.0', 'beta.yml', 'latest.yml'],
+    ['2.1.0-beta.1', 'latest.yml', 'beta.yml'],
+  ])(
+    'accepts only the channel manifest GitHub builds write for %s',
+    async (version, extra, expected) => {
+      const fixture = await createFixture(version)
+      await writeManifest(
+        path.join(path.dirname(fixture.paths.windowsManifest), extra),
+        version,
+        [
+          {
+            name: fixture.names.windowsExe,
+            content: fixture.contents.windowsExe,
+          },
+        ],
+        fixture.names.windowsExe
+      )
+
+      await expect(
+        assembleReleaseArtifacts({
+          inputDirectory: fixture.input,
+          outputDirectory: fixture.output,
+          version,
+        })
+      ).rejects.toThrow(
+        `win32-x64: unexpected update manifest ${extra}; expected ${expected}`
+      )
+    }
+  )
 
   it('requires the arm64 marker used by the Windows updater', async () => {
     const fixture = await createFixture()
@@ -334,14 +341,12 @@ describe('assembleReleaseArtifacts', () => {
     const directory = path.dirname(fixture.paths.windowsArm64Exe)
     await unlink(fixture.paths.windowsArm64Exe)
     await writeAsset(directory, name, content)
-    for (const manifest of ['latest.yml', 'beta.yml']) {
-      await writeManifest(
-        path.join(directory, manifest),
-        VERSION,
-        [{ name, content }],
-        name
-      )
-    }
+    await writeManifest(
+      path.join(directory, 'latest.yml'),
+      VERSION,
+      [{ name, content }],
+      name
+    )
 
     await expect(
       assembleReleaseArtifacts({
@@ -522,15 +527,15 @@ async function createFixture(version = VERSION) {
     names.windowsZip,
     contents.windowsZip
   )
-  const windowsManifest = path.join(windows, 'latest.yml')
-  for (const manifest of [windowsManifest, path.join(windows, 'beta.yml')]) {
-    await writeManifest(
-      manifest,
-      version,
-      [{ name: names.windowsExe, content: contents.windowsExe }],
-      names.windowsExe
-    )
-  }
+  // GitHub builds write only the release channel's manifest.
+  const manifestName = version.includes('-beta.') ? 'beta.yml' : 'latest.yml'
+  const windowsManifest = path.join(windows, manifestName)
+  await writeManifest(
+    windowsManifest,
+    version,
+    [{ name: names.windowsExe, content: contents.windowsExe }],
+    names.windowsExe
+  )
 
   const windowsArm64 = await makeTarget(input, 'win32-arm64')
   const windowsArm64Exe = await writeAsset(
@@ -543,14 +548,12 @@ async function createFixture(version = VERSION) {
     names.windowsArm64Zip,
     contents.windowsArm64Zip
   )
-  for (const manifest of ['latest.yml', 'beta.yml']) {
-    await writeManifest(
-      path.join(windowsArm64, manifest),
-      version,
-      [{ name: names.windowsArm64Exe, content: contents.windowsArm64Exe }],
-      names.windowsArm64Exe
-    )
-  }
+  await writeManifest(
+    path.join(windowsArm64, manifestName),
+    version,
+    [{ name: names.windowsArm64Exe, content: contents.windowsArm64Exe }],
+    names.windowsArm64Exe
+  )
 
   return {
     contents,

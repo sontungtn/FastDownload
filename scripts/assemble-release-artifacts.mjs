@@ -205,9 +205,12 @@ export async function assembleReleaseArtifacts({
   }
 }
 
+// electron-builder writes only the release channel's manifest for the GitHub
+// provider, and electron-updater on the beta channel falls back to latest.yml
+// when a stable release has no beta.yml.
 function targetManifestNames(target, channel) {
   return channel === 'stable'
-    ? [target.manifestName, target.betaManifestName]
+    ? [target.manifestName]
     : [target.betaManifestName]
 }
 

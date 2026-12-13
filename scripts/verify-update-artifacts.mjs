@@ -7,7 +7,8 @@ import { load } from 'js-yaml'
 import { verifyZsyncFile } from './appimage-artifact.mjs'
 import { parseStrictSemVer } from './release-metadata.mjs'
 
-// FastDownload publishes Windows only; latest.yml and beta.yml are its feed.
+// FastDownload publishes Windows only through GitHub Releases: a stable release
+// carries latest.yml and a beta release carries beta.yml.
 const MANIFEST_PLATFORMS = [
   { suffix: '', legacyExtension: '.exe', requiredExtensions: ['.exe'] },
 ]
@@ -120,7 +121,7 @@ export async function verifyUpdateArtifacts({
 }
 
 function expectedManifestNames(channel) {
-  const prefixes = channel === 'stable' ? ['latest', 'beta'] : ['beta']
+  const prefixes = channel === 'stable' ? ['latest'] : ['beta']
   return prefixes.flatMap((prefix) =>
     MANIFEST_PLATFORMS.map(({ suffix }) => `${prefix}${suffix}.yml`)
   )
