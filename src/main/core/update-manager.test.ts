@@ -379,6 +379,46 @@ describe('UpdateManager', () => {
       })
     })
 
+    it('treats a release feed without published releases as up to date', async () => {
+      const noReleases = Object.assign(
+        new Error('No published versions on GitHub'),
+        { code: 'ERR_UPDATER_NO_PUBLISHED_VERSIONS' }
+      )
+      vi.mocked(updater.checkForUpdates).mockImplementationOnce(async () => {
+        updater.fire('error', noReleases)
+        throw noReleases
+      })
+
+      await expect(manager.check()).resolves.toBeNull()
+
+      expect(manager.getState()).toMatchObject({
+        phase: 'up-to-date',
+        currentVersion: '2.0.0',
+      })
+      expect(manager.getState().error).toBeUndefined()
+    })
+
+    it('recognizes an empty release feed reported without an error code', async () => {
+      vi.mocked(updater.checkForUpdates).mockRejectedValueOnce(
+        new Error('No published versions on GitHub')
+      )
+
+      await expect(manager.check()).resolves.toBeNull()
+      expect(manager.getState().phase).toBe('up-to-date')
+    })
+
+    it('still reports other check failures as errors', async () => {
+      vi.mocked(updater.checkForUpdates).mockRejectedValueOnce(
+        new Error('net::ERR_INTERNET_DISCONNECTED')
+      )
+
+      await expect(manager.check()).rejects.toThrow('ERR_INTERNET_DISCONNECTED')
+      expect(manager.getState()).toMatchObject({
+        phase: 'error',
+        error: { message: 'net::ERR_INTERNET_DISCONNECTED' },
+      })
+    })
+
     it('normalizes updater errors without exposing Error objects', () => {
       updater.fire('error', new Error('signature mismatch'))
 

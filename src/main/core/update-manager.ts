@@ -159,6 +159,10 @@ export class UpdateManager {
     this.checkPromise = this.updater
       .checkForUpdates()
       .catch((error: unknown) => {
+        if (isNoPublishedReleaseError(error)) {
+          this.transitionToUpToDate()
+          return null
+        }
         this.transitionToError(error)
         throw error
       })
@@ -276,11 +280,7 @@ export class UpdateManager {
         break
       }
       case 'update-not-available':
-        this.transition({
-          phase: 'up-to-date',
-          currentVersion: this.state.currentVersion,
-          checkedAt: new Date().toISOString(),
-        })
+        this.transitionToUpToDate()
         break
       case 'download-progress':
         this.transition({
@@ -311,9 +311,21 @@ export class UpdateManager {
         })
         break
       case 'error':
+        if (!this.installRequested && isNoPublishedReleaseError(payload)) {
+          this.transitionToUpToDate()
+          break
+        }
         this.transitionToError(payload)
         break
     }
+  }
+
+  private transitionToUpToDate(): void {
+    this.transition({
+      phase: 'up-to-date',
+      currentVersion: this.state.currentVersion,
+      checkedAt: new Date().toISOString(),
+    })
   }
 
   private transition(next: AppUpdateState): void {
@@ -388,6 +400,20 @@ function updateProgress(payload: unknown): AppUpdateProgress {
     transferred: Math.max(0, finiteNumber(record?.transferred)),
     total: Math.max(0, finiteNumber(record?.total)),
   }
+}
+
+/**
+ * A release feed with no published release yet (for example a new fork
+ * before its first tagged release) has nothing newer to offer. The GitHub
+ * provider reports that as an error, which would otherwise show a failed
+ * update check on every launch.
+ */
+function isNoPublishedReleaseError(error: unknown): boolean {
+  if (asRecord(error)?.code === 'ERR_UPDATER_NO_PUBLISHED_VERSIONS') return true
+  return (
+    error instanceof Error &&
+    error.message === 'No published versions on GitHub'
+  )
 }
 
 function errorMessage(error: unknown): string {
