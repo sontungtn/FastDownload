@@ -33,9 +33,23 @@ function parseArgs(argv) {
   return out
 }
 
+// A Windows host whose default Rust toolchain is GNU cannot link the MSVC
+// target without Visual Studio Build Tools. For a native build on such a host,
+// use the GNU flavour of the same triple; MSVC hosts and CI are unaffected.
+function resolveRustTarget(target, selected) {
+  const native =
+    selected.platform === process.platform && selected.arch === process.arch
+  if (!native || !target?.endsWith('-pc-windows-msvc')) return target
+  const rustc = spawnSync(process.env.RUSTC || 'rustc', ['-vV'], {
+    encoding: 'utf8',
+  })
+  const gnuHost = /^host: \S+-pc-windows-gnu\r?$/m.test(rustc.stdout ?? '')
+  return gnuHost ? target.replace(/-msvc$/, '-gnu') : target
+}
+
 const selected = parseArgs(process.argv.slice(2))
 const key = `${selected.platform}-${selected.arch}`
-const rustTarget = targets.get(key)
+const rustTarget = resolveRustTarget(targets.get(key), selected)
 if (!rustTarget) throw new Error(`unsupported finalize-fs target: ${key}`)
 const binary =
   selected.platform === 'win32'
