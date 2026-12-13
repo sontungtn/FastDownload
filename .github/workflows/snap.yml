@@ -12,9 +12,6 @@ name: Snap
 
 on:
   workflow_call:
-  push:
-    tags:
-      - 'v*'
   workflow_dispatch:
 
 permissions:

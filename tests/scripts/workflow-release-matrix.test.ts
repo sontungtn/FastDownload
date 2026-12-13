@@ -25,12 +25,6 @@ import { RELEASE_TARGETS } from '../../scripts/assemble-release-artifacts.mjs'
 // @ts-expect-error -- JavaScript build hook intentionally has no declarations
 import stagedDependenciesBoundary from '../../scripts/before-build-use-staged-dependencies.mjs'
 // @ts-expect-error -- JavaScript release script intentionally has no declarations
-import {
-  CONTAINER_REPOSITORIES,
-  containerImageTags,
-  resolveContainerReleaseMetadata,
-} from '../../scripts/container-release-metadata.mjs'
-// @ts-expect-error -- JavaScript release script intentionally has no declarations
 import { resolveReleaseMetadata } from '../../scripts/release-metadata.mjs'
 
 interface LooseRecord {
@@ -180,6 +174,10 @@ const EXPECTED_TARGETS: ExpectedTarget[] = [
     rustTarget: 'aarch64-pc-windows-msvc',
   },
 ]
+// FastDownload publishes Windows only; CI still builds every package target.
+const EXPECTED_RELEASE_TARGETS = EXPECTED_TARGETS.filter(
+  (target) => target.platform === 'win32'
+)
 const EXPECTED_APP_PATHS = new Map([
   ['darwin-arm64', 'release/mac-arm64/Motrix.app'],
   ['darwin-x64', 'release/mac/Motrix.app'],
@@ -251,11 +249,11 @@ const nativeHostTargets = BUILD_TARGETS as Map<string, unknown>
 
 describe('CI and release target matrix contract', () => {
   it.each([
-    ['CI', ciWorkflow],
-    ['release', releaseWorkflow],
+    ['CI', ciWorkflow, EXPECTED_TARGETS],
+    ['release', releaseWorkflow, EXPECTED_RELEASE_TARGETS],
   ] as const)(
-    '%s matrix contains exactly the six supported targets',
-    (_, workflow) => {
+    '%s matrix contains exactly its supported targets',
+    (_, workflow, expected) => {
       const { entries } = targetMatrix(workflow)
       const actual = entries
         .map((entry) => {
@@ -271,7 +269,7 @@ describe('CI and release target matrix contract', () => {
         })
         .sort(compareTargets)
 
-      expect(actual).toEqual([...EXPECTED_TARGETS].sort(compareTargets))
+      expect(actual).toEqual([...expected].sort(compareTargets))
     }
   )
 
@@ -445,23 +443,21 @@ describe('CI and release target matrix contract', () => {
   it('keeps the release assembler on the same target set', () => {
     expect(
       RELEASE_TARGETS.map((target: { name: string }) => target.name).sort()
-    ).toEqual(EXPECTED_TARGETS.map((target) => target.key).sort())
+    ).toEqual(EXPECTED_RELEASE_TARGETS.map((target) => target.key).sort())
   })
 
-  it('rejects versions that collide with the macOS updater architecture marker', () => {
+  it('rejects versions that collide with the updater architecture marker', () => {
     const unsafeVersion = '2.0.0-arm64.1'
-    const macX64 = RELEASE_TARGETS.find(
-      (target: { name: string }) => target.name === 'darwin-x64'
+    const windowsX64 = RELEASE_TARGETS.find(
+      (target: { name: string }) => target.name === 'win32-x64'
     ) as {
       assetNames(version: string): string[]
     }
 
-    expect(macX64.assetNames(unsafeVersion)).toContain(
-      'Motrix-2.0.0-arm64.1-x64.zip'
+    // The NSIS updater selects the ARM64 installer by its "arm64" name marker.
+    expect(windowsX64.assetNames(unsafeVersion)).toContain(
+      'FastDownload-Setup-2.0.0-arm64.1.exe'
     )
-    expect(
-      macX64.assetNames(unsafeVersion).some((name) => name.includes('arm64'))
-    ).toBe(true)
     expect(() =>
       resolveReleaseMetadata({
         eventName: 'workflow_dispatch',
@@ -607,9 +603,6 @@ describe('release workflow publication contract', () => {
     )
     const preflightSteps = jobSteps(preflightJob)
     const metadataStep = preflightSteps.find((step) => step.id === 'metadata')
-    const containerMetadataStep = preflightSteps.find(
-      (step) => step.id === 'container'
-    )
     const ancestryStep = preflightSteps.find((step) =>
       stringField(step, 'run', '').includes('git merge-base --is-ancestor')
     )
@@ -634,23 +627,6 @@ describe('release workflow publication contract', () => {
     expect(stringField(preflightOutputs, 'channel')).toContain(
       'steps.metadata.outputs.channel'
     )
-    expect(containerMetadataStep).toBeDefined()
-    expect(stringField(containerMetadataStep as LooseRecord, 'run')).toContain(
-      'scripts/container-release-metadata.mjs'
-    )
-    for (const output of [
-      'container_version',
-      'container_prerelease',
-      'container_dockerhub_repository',
-      'container_ghcr_repository',
-      'container_immutable_tags',
-      'container_floating_tags',
-      'container_labels',
-    ]) {
-      expect(stringField(preflightOutputs, output)).toContain(
-        `steps.container.outputs.${output}`
-      )
-    }
     expect(ancestryStep).toBeDefined()
     expect(stringField(ancestryStep as LooseRecord, 'if')).toContain(
       "github.event_name == 'push'"
@@ -661,14 +637,11 @@ describe('release workflow publication contract', () => {
 
     expect(jobNeeds(asRecord(jobs.build, 'build job'))).toContain('preflight')
     expect(jobNeeds(asRecord(jobs.assemble, 'assemble job'))).toEqual(
-      expect.arrayContaining(['preflight', 'build'])
+      expect.arrayContaining(['preflight', 'build', 'sign'])
     )
     expect(jobNeeds(asRecord(jobs.publish, 'publish job'))).toEqual(
       expect.arrayContaining(['preflight', 'assemble'])
     )
-    expect(
-      jobNeeds(asRecord(jobs['publish-feed'], 'publish-feed job'))
-    ).toEqual(expect.arrayContaining(['preflight', 'assemble', 'publish']))
   })
 
   it('publishes once, from the publish job, and never on manual dispatch', () => {
@@ -702,534 +675,6 @@ describe('release workflow publication contract', () => {
     )
   })
 
-  it('fans native container builds into one fail-closed signed index and promotes aliases last', () => {
-    const jobs = workflowJobs(releaseWorkflow)
-    const plan = asRecord(
-      jobs['plan-container-publication'],
-      'container publication plan job'
-    )
-    const platformBuild = asRecord(
-      jobs['build-container-platform'],
-      'container platform build job'
-    )
-    const finalize = asRecord(
-      jobs['publish-container'],
-      'publish-container job'
-    )
-    const runtime = asRecord(
-      jobs['verify-container-runtime'],
-      'container runtime job'
-    )
-    const promote = asRecord(
-      jobs['promote-container-aliases'],
-      'container alias promotion job'
-    )
-
-    expect(jobNeeds(plan)).toEqual(
-      expect.arrayContaining(['preflight', 'publish'])
-    )
-    expect(jobNeeds(platformBuild)).toEqual(
-      expect.arrayContaining([
-        'preflight',
-        'publish',
-        'plan-container-publication',
-      ])
-    )
-    expect(jobNeeds(finalize)).toEqual(
-      expect.arrayContaining([
-        'preflight',
-        'publish',
-        'plan-container-publication',
-        'build-container-platform',
-      ])
-    )
-    expect(jobNeeds(runtime)).toEqual(
-      expect.arrayContaining(['preflight', 'publish-container'])
-    )
-    expect(jobNeeds(promote)).toEqual(
-      expect.arrayContaining([
-        'preflight',
-        'publish-container',
-        'verify-container-runtime',
-      ])
-    )
-
-    expect(stringField(platformBuild, 'if')).toContain(
-      "needs.plan-container-publication.outputs.action == 'build'"
-    )
-    const finalCondition = stringField(finalize, 'if')
-    expect(finalCondition).toContain('always()')
-    expect(finalCondition).toContain(
-      "needs.plan-container-publication.outputs.action == 'build'"
-    )
-    expect(finalCondition).toContain(
-      "needs.build-container-platform.result == 'success'"
-    )
-    expect(finalCondition).toContain(
-      "needs.build-container-platform.result == 'skipped'"
-    )
-    for (const job of [plan, finalize, runtime]) {
-      const condition = stringField(job, 'if', finalCondition)
-      expect(condition).toContain("github.event_name == 'push'")
-      expect(condition).toContain("startsWith(github.ref, 'refs/tags/v')")
-    }
-
-    const matrix = asRecord(
-      asRecord(platformBuild.strategy, 'platform build strategy').matrix,
-      'platform build matrix'
-    )
-    expect(matrix.include).toEqual([
-      {
-        platform: 'linux/amd64',
-        os: 'ubuntu-22.04',
-        runner_arch: 'X64',
-        artifact: 'container-build-linux-amd64',
-        metadata_file: 'linux-amd64.json',
-      },
-      {
-        platform: 'linux/arm64',
-        os: 'ubuntu-22.04-arm',
-        runner_arch: 'ARM64',
-        artifact: 'container-build-linux-arm64',
-        metadata_file: 'linux-arm64.json',
-      },
-    ])
-    expect(stringField(platformBuild, 'runs-on')).toBe(`\${{ matrix.os }}`)
-    expect(stringField(platformBuild, 'environment')).toBe('container-release')
-    expect(
-      asRecord(platformBuild.permissions, 'platform build permissions')
-    ).toEqual({
-      contents: 'read',
-      packages: 'write',
-    })
-    expect(asRecord(finalize.permissions, 'finalize permissions')).toEqual({
-      contents: 'read',
-      'id-token': 'write',
-      packages: 'write',
-    })
-    expect(asRecord(runtime.permissions, 'runtime permissions')).toEqual({
-      contents: 'read',
-    })
-
-    const buildSteps = jobSteps(platformBuild)
-    const buildStepIndex = (name: string) =>
-      buildSteps.findIndex((step) => step.name === name)
-    const build =
-      buildSteps[buildStepIndex('Build and push native platform digest')]
-    const buildInputs = asRecord(build?.with, 'native container build inputs')
-    expect(stringField(buildInputs, 'platforms')).toBe(
-      `\${{ matrix.platform }}`
-    )
-    expect(stringField(buildInputs, 'outputs')).toContain('push-by-digest=true')
-    expect(stringField(buildInputs, 'outputs')).toContain('name-canonical=true')
-    expect(stringField(buildInputs, 'outputs')).toContain('oci-artifact=true')
-    expect(stringField(buildInputs, 'outputs')).toContain('push=true')
-    expect(buildInputs).not.toHaveProperty('tags')
-    expect(buildInputs.sbom).toBe(true)
-    expect(stringField(buildInputs, 'provenance')).toBe('mode=max')
-    expect(stringField(buildInputs, 'cache-from')).toContain(
-      'matrix.runner_arch'
-    )
-    expect(stringField(buildInputs, 'cache-to')).toContain('mode=max')
-    expect(
-      buildStepIndex('Require native GitHub-hosted Linux runner')
-    ).toBeLessThan(buildStepIndex('Build and push native platform digest'))
-    expect(buildStepIndex('Inspect staged platform digests')).toBeLessThan(
-      buildStepIndex('Smoke anonymous staged platform digests')
-    )
-    expect(
-      buildStepIndex('Smoke anonymous staged platform digests')
-    ).toBeLessThan(buildStepIndex('Write immutable platform build metadata'))
-    expect(
-      buildStepIndex('Write immutable platform build metadata')
-    ).toBeLessThan(buildStepIndex('Upload immutable platform build metadata'))
-    const runnerCommand = stringField(
-      buildSteps[
-        buildStepIndex('Require native GitHub-hosted Linux runner')
-      ] as LooseRecord,
-      'run'
-    )
-    expect(runnerCommand).toContain("'github-hosted'")
-    expect(runnerCommand).toContain('EXPECTED_RUNNER_ARCH')
-    const stagedSmoke = stringField(
-      buildSteps[
-        buildStepIndex('Smoke anonymous staged platform digests')
-      ] as LooseRecord,
-      'run'
-    )
-    expect(stagedSmoke).toContain('smoke-server-image.mjs')
-    expect(stagedSmoke).toContain('"$DOCKERHUB_REPOSITORY" "$GHCR_REPOSITORY"')
-    expect(stagedSmoke).not.toContain('--mode health')
-    const metadataCommand = stringField(
-      buildSteps[
-        buildStepIndex('Write immutable platform build metadata')
-      ] as LooseRecord,
-      'run'
-    )
-    expect(metadataCommand).toContain('container-platform-metadata.mjs create')
-    expect(metadataCommand).toContain('--runner-arch')
-    expect(metadataCommand).toContain('--docker-hub-index')
-    expect(metadataCommand).toContain('--ghcr-index')
-    const metadataUpload = buildSteps[
-      buildStepIndex('Upload immutable platform build metadata')
-    ] as LooseRecord
-    expect(
-      asRecord(metadataUpload.with, 'metadata upload inputs').overwrite
-    ).toBe(true)
-
-    const finalSteps = jobSteps(finalize)
-    const finalStepIndex = (name: string) =>
-      finalSteps.findIndex((step) => step.name === name)
-    const metadataDownloads = finalSteps
-      .filter((step) =>
-        stringField(step, 'uses', '').startsWith('actions/download-artifact@')
-      )
-      .map((step) =>
-        stringField(asRecord(step.with, 'metadata download inputs'), 'name')
-      )
-    expect(metadataDownloads).toEqual([
-      'container-build-linux-amd64',
-      'container-build-linux-arm64',
-    ])
-    for (const step of finalSteps.filter((step) =>
-      stringField(step, 'uses', '').startsWith('actions/download-artifact@')
-    )) {
-      expect(step.if).toBeUndefined()
-    }
-    expect(finalStepIndex('Verify complete platform build set')).toBeLessThan(
-      finalStepIndex('Revalidate immutable tags before finalization')
-    )
-    expect(finalStepIndex('Resolve finalization state')).toBeLessThan(
-      finalStepIndex('Create immutable multi-platform indexes')
-    )
-    expect(
-      finalStepIndex('Create immutable multi-platform indexes')
-    ).toBeLessThan(finalStepIndex('Verify immutable publication state'))
-    expect(
-      finalStepIndex('Verify partial immutable source before repair')
-    ).toBeLessThan(finalStepIndex('Repair partial immutable publication'))
-    expect(finalStepIndex('Repair partial immutable publication')).toBeLessThan(
-      finalStepIndex('Verify immutable publication state')
-    )
-    expect(finalStepIndex('Verify immutable publication state')).toBeLessThan(
-      finalStepIndex(
-        'Verify anonymous multi-platform index artifacts before signing'
-      )
-    )
-    expect(
-      finalStepIndex(
-        'Verify anonymous multi-platform index artifacts before signing'
-      )
-    ).toBeLessThan(finalStepIndex('Sign immutable digests with GitHub OIDC'))
-    expect(
-      finalStepIndex('Sign immutable digests with GitHub OIDC')
-    ).toBeLessThan(finalStepIndex('Verify immutable signatures'))
-    const setCommand = stringField(
-      finalSteps[
-        finalStepIndex('Verify complete platform build set')
-      ] as LooseRecord,
-      'run'
-    )
-    expect(setCommand).toContain('container-platform-metadata.mjs verify-set')
-    expect(setCommand).toContain('--builder-attempt "$GITHUB_RUN_ATTEMPT"')
-    const createCommand = stringField(
-      finalSteps[
-        finalStepIndex('Create immutable multi-platform indexes')
-      ] as LooseRecord,
-      'run'
-    )
-    expect(createCommand).toContain('AMD64_DIGEST')
-    expect(createCommand).toContain('ARM64_DIGEST')
-    expect(createCommand).toContain('imagetools create')
-    const repairVerification = stringField(
-      finalSteps[
-        finalStepIndex('Verify partial immutable source before repair')
-      ] as LooseRecord,
-      'run'
-    )
-    expect(repairVerification).toContain('--repository "$source_repository"')
-    expect(repairVerification).toContain(
-      '--platform-metadata "$VERIFIED_METADATA"'
-    )
-    expect(repairVerification).toContain("--format '{{json .SBOM}}'")
-    expect(repairVerification).toContain("--format '{{json .Provenance}}'")
-
-    const signatureVerification = finalSteps[
-      finalStepIndex('Verify immutable signatures')
-    ] as LooseRecord
-    const signatureEnvironment = asRecord(
-      signatureVerification.env,
-      'signature verification environment'
-    )
-    expect(stringField(signatureEnvironment, 'DOCKER_CONFIG')).toContain(
-      'anonymous-docker'
-    )
-    expect(stringField(signatureEnvironment, 'COSIGN_VERIFY_ERROR')).toContain(
-      'runner.temp'
-    )
-    const signatureCommand = stringField(signatureVerification, 'run')
-    expectContainsAll(
-      signatureCommand,
-      [
-        'cosign verify',
-        '--certificate-identity "$identity"',
-        "'https://token.actions.githubusercontent.com'",
-      ],
-      ['|| true']
-    )
-    expect(finalSteps.at(-1)?.name).toBe('Verify immutable signatures')
-    expect(finalStepIndex('Update Docker Hub description')).toBe(-1)
-    expect(releaseSource).not.toContain('hub.docker.com/v2/users/login')
-    expect(releaseSource).not.toContain('full_description')
-
-    const publicVerification = finalSteps[
-      finalStepIndex(
-        'Verify anonymous multi-platform index artifacts before signing'
-      )
-    ] as LooseRecord
-    const publicEnvironment = asRecord(
-      publicVerification.env,
-      'anonymous verification environment'
-    )
-    expect(stringField(publicEnvironment, 'DOCKER_CONFIG')).toContain(
-      'anonymous-docker'
-    )
-    expect(stringField(publicEnvironment, 'EXPECTED_BUILDER_RUN')).toBe(
-      `https://github.com/\${{ github.repository }}/actions/runs/\${{ github.run_id }}`
-    )
-    expect(stringField(publicEnvironment, 'MAXIMUM_BUILDER_ATTEMPT')).toBe(
-      `\${{ github.run_attempt }}`
-    )
-    const publicCommand = stringField(publicVerification, 'run')
-    expect(publicCommand).toContain("--format '{{json .SBOM}}'")
-    expect(publicCommand).toContain("--format '{{json .Provenance}}'")
-    expect(publicCommand).toContain('verify-container-publication.mjs')
-    expect(publicCommand).toContain('--platform-metadata "$VERIFIED_METADATA"')
-    expect(publicCommand).toContain('--builder-run-id "$EXPECTED_BUILDER_RUN"')
-    expect(publicCommand).not.toContain('--builder-id-prefix')
-
-    const runtimeMatrix = asRecord(
-      asRecord(runtime.strategy, 'runtime strategy').matrix,
-      'runtime matrix'
-    )
-    expect(runtimeMatrix.include).toEqual([
-      { platform: 'linux/amd64', os: 'ubuntu-22.04', runner_arch: 'X64' },
-      { platform: 'linux/arm64', os: 'ubuntu-22.04-arm', runner_arch: 'ARM64' },
-    ])
-    const runtimeSteps = jobSteps(runtime)
-    const publicSmoke = stringField(
-      runtimeSteps.find(
-        (step) =>
-          step.name === 'Smoke immutable public index on native platform'
-      ) as LooseRecord,
-      'run'
-    )
-    expect(publicSmoke).toContain('smoke-server-image.mjs')
-    expect(publicSmoke).toContain('"$DOCKERHUB_REPOSITORY" "$GHCR_REPOSITORY"')
-    expect(publicSmoke).toContain('--platform "$PLATFORM"')
-    expect(publicSmoke).not.toContain('--mode health')
-
-    const promoteSteps = jobSteps(promote)
-    expect(stringField(promote, 'if')).toContain(
-      "needs.preflight.outputs.container_prerelease != 'true'"
-    )
-    expect(promoteSteps.at(-1)?.name).toBe(
-      'Promote and verify stable container aliases last'
-    )
-    const revalidateAliases = stringField(
-      promoteSteps.find(
-        (step) =>
-          step.name === 'Revalidate immutable inputs before alias promotion'
-      ) as LooseRecord,
-      'run'
-    )
-    expect(revalidateAliases).toContain('cosign verify')
-    expect(revalidateAliases).toContain('PUBLISHED_DIGEST')
-    const aliasCommand = stringField(promoteSteps.at(-1) as LooseRecord, 'run')
-    expect(aliasCommand).toContain('imagetools create')
-    expect(aliasCommand).toContain('all_tags')
-    expect(aliasCommand).toContain('PUBLISHED_DIGEST')
-
-    expect(releaseSource).not.toMatch(/qemu|setup-qemu|binfmt/i)
-    const jobsWithDockerHubToken = Object.entries(jobs)
-      .filter(([, job]) => JSON.stringify(job).includes('DOCKERHUB_TOKEN'))
-      .map(([name]) => name)
-      .sort()
-    expect(jobsWithDockerHubToken).toEqual([
-      'build-container-platform',
-      'promote-container-aliases',
-      'publish-container',
-    ])
-  })
-
-  // The production alias step runs in Bash on a Linux runner.
-  it.skipIf(process.platform === 'win32')(
-    'promotes every stable container alias and rejects a mismatched digest',
-    () => {
-      const jobs = workflowJobs(releaseWorkflow)
-      const promoteJob = asRecord(
-        jobs['promote-container-aliases'],
-        'container alias promotion job'
-      )
-      const aliasCommand = stringField(
-        jobSteps(promoteJob).find(
-          (step) =>
-            step.name === 'Promote and verify stable container aliases last'
-        ) as LooseRecord,
-        'run'
-      )
-      const metadata = resolveContainerReleaseMetadata('2.0.0')
-      const floatingTags = containerImageTags(metadata.floatingTags) as string[]
-      const digest = `sha256:${'a'.repeat(64)}`
-      const fixture = realpathSync(
-        mkdtempSync(path.join(tmpdir(), 'motrix-container-aliases-'))
-      )
-      const callsPath = path.join(fixture, 'docker-calls.jsonl')
-      writeFileSync(
-        path.join(fixture, 'docker'),
-        [
-          `#!${process.execPath}`,
-          "const fs = require('node:fs')",
-          'const args = process.argv.slice(2)',
-          "fs.appendFileSync(process.env.MOTRIX_FAKE_DOCKER_CALLS, JSON.stringify(args) + '\\n')",
-          "if (args[0] !== 'buildx' || args[1] !== 'imagetools') process.exit(2)",
-          "if (args[2] === 'create') process.exit(0)",
-          "if (args[2] !== 'inspect') process.exit(2)",
-          "const digest = args[3] === process.env.MOTRIX_FAKE_MISMATCH_TAG ? 'sha256:' + 'b'.repeat(64) : process.env.PUBLISHED_DIGEST",
-          'process.stdout.write(JSON.stringify({ manifest: { digest } }))',
-        ].join('\n'),
-        { mode: 0o755 }
-      )
-      writeFileSync(
-        path.join(fixture, 'jq'),
-        [
-          `#!${process.execPath}`,
-          "const fs = require('node:fs')",
-          "if (process.argv[2] !== '-er' || process.argv[3] !== '.manifest.digest') process.exit(2)",
-          "process.stdout.write(JSON.parse(fs.readFileSync(0, 'utf8')).manifest.digest + '\\n')",
-        ].join('\n'),
-        { mode: 0o755 }
-      )
-      const runPromotion = (mismatchTag = '') => {
-        writeFileSync(callsPath, '')
-        return spawnSync('bash', ['-c', aliasCommand], {
-          encoding: 'utf8',
-          env: {
-            ...process.env,
-            DOCKERHUB_REPOSITORY: CONTAINER_REPOSITORIES.dockerHub,
-            GHCR_REPOSITORY: CONTAINER_REPOSITORIES.ghcr,
-            FLOATING_TAGS: floatingTags.join('\n'),
-            MOTRIX_FAKE_DOCKER_CALLS: callsPath,
-            MOTRIX_FAKE_MISMATCH_TAG: mismatchTag,
-            PATH: `${fixture}:${process.env.PATH ?? ''}`,
-            PUBLISHED_DIGEST: digest,
-          },
-        })
-      }
-
-      try {
-        const promoted = runPromotion()
-        expect(promoted.stderr).toBe('')
-        expect(promoted.status).toBe(0)
-        const calls = readFileSync(callsPath, 'utf8')
-          .trim()
-          .split('\n')
-          .map((line) => JSON.parse(line) as string[])
-        expect(calls.filter((args) => args[2] === 'create')).toEqual(
-          Object.values(CONTAINER_REPOSITORIES).map((repository) => [
-            'buildx',
-            'imagetools',
-            'create',
-            ...['2.0', '2', 'stable', 'latest'].flatMap((tag) => [
-              '--tag',
-              `${repository}:${tag}`,
-            ]),
-            `${repository}@${digest}`,
-          ])
-        )
-        expect(
-          calls.filter((args) => args[2] === 'inspect').map((args) => args[3])
-        ).toEqual(floatingTags)
-
-        expect(runPromotion(floatingTags.at(-1)).status).toBe(1)
-      } finally {
-        rmSync(fixture, { force: true, recursive: true })
-      }
-    }
-  )
-
-  it('bounds anonymous signature visibility retries and still fails closed', () => {
-    const jobs = workflowJobs(releaseWorkflow)
-    const containerJob = asRecord(
-      jobs['publish-container'],
-      'publish-container job'
-    )
-    const signatureCommand = stringField(
-      jobSteps(containerJob).find(
-        (step) => step.name === 'Verify immutable signatures'
-      ) as LooseRecord,
-      'run'
-    )
-    const fixture = realpathSync(
-      mkdtempSync(path.join(tmpdir(), 'motrix-cosign-retry-'))
-    )
-    const binaryDirectory = path.join(fixture, 'bin')
-    const countPath = path.join(fixture, 'cosign-count')
-    const errorPath = path.join(fixture, 'cosign-error')
-    mkdirSync(binaryDirectory)
-    writeFileSync(
-      path.join(binaryDirectory, 'cosign'),
-      [
-        '#!/usr/bin/env bash',
-        'set -euo pipefail',
-        'count=0',
-        'if [[ -f "$MOTRIX_FAKE_COSIGN_COUNT" ]]; then',
-        '  read -r count < "$MOTRIX_FAKE_COSIGN_COUNT"',
-        'fi',
-        'count=$((count + 1))',
-        'printf \'%s\\n\' "$count" > "$MOTRIX_FAKE_COSIGN_COUNT"',
-        'if (( count <= MOTRIX_FAKE_COSIGN_FAILURES )); then',
-        '  echo "no signatures found" >&2',
-        '  exit 10',
-        'fi',
-      ].join('\n'),
-      { mode: 0o755 }
-    )
-    writeFileSync(path.join(binaryDirectory, 'sleep'), '#!/bin/sh\nexit 0\n', {
-      mode: 0o755,
-    })
-    const runVerification = (failures: number) => {
-      writeFileSync(countPath, '0\n')
-      return spawnSync('bash', ['-c', signatureCommand], {
-        encoding: 'utf8',
-        env: {
-          ...process.env,
-          COSIGN_VERIFY_ERROR: errorPath,
-          DOCKERHUB_REPOSITORY: 'docker.io/motrixapp/motrix-server',
-          GHCR_REPOSITORY: 'ghcr.io/agalwood/motrix-server',
-          GITHUB_REF_NAME: 'v2.0.0-beta.13',
-          MOTRIX_FAKE_COSIGN_COUNT: countPath,
-          MOTRIX_FAKE_COSIGN_FAILURES: String(failures),
-          PATH: `${binaryDirectory}:${process.env.PATH ?? ''}`,
-          PUBLISHED_DIGEST: `sha256:${'a'.repeat(64)}`,
-        },
-      })
-    }
-
-    try {
-      const converged = runVerification(2)
-      expect(converged.status).toBe(0)
-      expect(readFileSync(countPath, 'utf8').trim()).toBe('4')
-
-      const exhausted = runVerification(100)
-      expect(exhausted.status).toBe(1)
-      expect(readFileSync(countPath, 'utf8').trim()).toBe('18')
-      expect(exhausted.stderr).toContain('no signatures found')
-    } finally {
-      rmSync(fixture, { force: true, recursive: true })
-    }
-  })
-
   it('assembles all target artifacts before publication', () => {
     const jobs = workflowJobs(releaseWorkflow)
     const assembleJob = asRecord(jobs.assemble, 'assemble job')
@@ -1242,83 +687,6 @@ describe('release workflow publication contract', () => {
         command.includes('scripts/assemble-release-artifacts.mjs')
       )
     ).toBe(true)
-  })
-
-  it('publishes the generic feed only after GitHub and writes manifests last', () => {
-    const jobs = workflowJobs(releaseWorkflow)
-    const feedJob = asRecord(jobs['publish-feed'], 'publish-feed job')
-    expect(stringField(feedJob, 'environment')).toBe('app-update-feed')
-    expect(stringField(feedJob, 'if')).toContain(
-      "startsWith(github.ref, 'refs/tags/v')"
-    )
-
-    const environment = asRecord(feedJob.env, 'publish-feed environment')
-    for (const [name, secret] of [
-      ['AWS_ACCESS_KEY_ID', 'R2_ACCESS_KEY_ID'],
-      ['AWS_SECRET_ACCESS_KEY', 'R2_SECRET_ACCESS_KEY'],
-      ['R2_ACCOUNT_ID', 'R2_ACCOUNT_ID'],
-      ['R2_BUCKET', 'R2_BUCKET'],
-    ] as const) {
-      expect(stringField(environment, name)).toContain(`secrets.${secret}`)
-    }
-    expect(stringField(environment, 'RELEASE_CHANNEL')).toContain(
-      'needs.preflight.outputs.channel'
-    )
-
-    const steps = jobSteps(feedJob)
-    const assetsIndex = steps.findIndex(
-      (step) => step.name === 'Upload versioned update assets'
-    )
-    const manifestsIndex = steps.findIndex(
-      (step) => step.name === 'Publish channel manifests'
-    )
-    expect(assetsIndex).toBeGreaterThanOrEqual(0)
-    expect(manifestsIndex).toBeGreaterThan(assetsIndex)
-
-    const assetsCommand = stringField(steps[assetsIndex] as LooseRecord, 'run')
-    expect(assetsCommand).toContain("--exclude '*.yml'")
-    expect(assetsCommand).toContain(`s3://\${R2_BUCKET}/`)
-    expect(assetsCommand).not.toContain('/releases/')
-    const manifestsCommand = stringField(
-      steps[manifestsIndex] as LooseRecord,
-      'run'
-    )
-    expect(manifestsCommand).toContain(`s3://\${R2_BUCKET}/`)
-    expect(manifestsCommand).not.toContain('/releases/')
-    expect(manifestsCommand).toContain("--include 'latest*.yml'")
-    expect(manifestsCommand).toContain("--include 'beta*.yml'")
-    expect(manifestsCommand).toContain("--exclude '*'")
-    expect(manifestsCommand).toContain('no-cache')
-
-    const validation = steps.find(
-      (step) => step.name === 'Validate update feed credentials'
-    )
-    const validationCommand = stringField(validation as LooseRecord, 'run')
-    expect(validationCommand).toContain("R2_BUCKET\" != 'motrix-releases'")
-
-    const verification = steps.find(
-      (step) => step.name === 'Verify channel manifests through dl.motrix.app'
-    )
-    const verificationCommand = stringField(verification as LooseRecord, 'run')
-    expect(verificationCommand).toContain('aws s3api head-object')
-    expect(verificationCommand).toContain('https://dl.motrix.app/releases/')
-    expect(verificationCommand).toContain('sha256sum')
-    expect(verificationCommand).toContain('beta) expected_count=4')
-    expect(verificationCommand).toContain('stable) expected_count=8')
-
-    const nativeMetadata = steps.find(
-      (step) =>
-        step.name === 'Verify native AppImage update metadata distribution'
-    )
-    const nativeMetadataCommand = stringField(
-      nativeMetadata as LooseRecord,
-      'run'
-    )
-    expect(nativeMetadataCommand).toContain('release/*.AppImage.zsync')
-    expect(nativeMetadataCommand).toContain('dl.motrix.app/releases/')
-    expect(nativeMetadataCommand).toContain(
-      'github.com/agalwood/Motrix/releases/download/'
-    )
   })
 
   it('uploads only stable and beta metadata from target builds', () => {
@@ -1334,88 +702,6 @@ describe('release workflow publication contract', () => {
     expect(paths).toContain('release/beta*.yml')
     expect(paths).not.toContain('release/*.yml')
     expect(paths).not.toContain('alpha')
-  })
-
-  it('builds AppImage, deb, rpm, and pacman Linux release assets', () => {
-    const linuxTargets = targetMatrix(releaseWorkflow).entries.filter(
-      (entry) => entry.platform === 'linux'
-    )
-
-    expect(linuxTargets).toHaveLength(2)
-    for (const entry of linuxTargets) {
-      const args = stringField(entry, 'electron_builder_args')
-      expect(args).toMatch(/\bAppImage\b/)
-      expect(args).toMatch(/\bdeb\b/)
-      expect(args).toMatch(/\brpm\b/)
-      expect(args).toMatch(/\bpacman\b/)
-      expect(args).not.toMatch(/\bsnap\b/i)
-    }
-    expect(releaseSource).toContain(`\${{ matrix.electron_builder_args }}`)
-    expect(releaseSource).toContain('release/*.AppImage')
-
-    const buildJob = targetMatrix(releaseWorkflow).job
-    const buildSteps = jobSteps(buildJob)
-    const toolInstall = buildSteps.find(
-      (step) => step.name === 'Install Linux packaging tools'
-    )
-    expect(stringField(toolInstall as LooseRecord, 'run')).toContain('zsync')
-    const linuxVerification = jobSteps(buildJob).find(
-      (step) => step.name === 'Verify Linux package formats'
-    )
-    expect(linuxVerification).toBeDefined()
-    const verificationCommand = stringField(
-      linuxVerification as LooseRecord,
-      'run'
-    )
-    expect(verificationCommand).toContain('release/*.deb')
-    expect(verificationCommand).toContain('release/*.rpm')
-    expect(verificationCommand).toContain('release/*.AppImage')
-    expect(verificationCommand).toContain(
-      `dpkg-deb --field "\${debs[0]}" Package`
-    )
-    expect(verificationCommand).toContain("rpm -qp --queryformat '%{NAME}'")
-    expect(verificationCommand).toContain(
-      'for field in Provides Conflicts Replaces'
-    )
-    expect(verificationCommand).toContain(
-      'for relation in provides conflicts obsoletes'
-    )
-    expect(verificationCommand).toContain('motrix-turbo')
-
-    const appImageVerification = jobSteps(buildJob).find(
-      (step) => step.name === 'Verify AppImage artifact'
-    )
-    expect(appImageVerification).toBeDefined()
-    expect(stringField(appImageVerification as LooseRecord, 'if')).toContain(
-      "matrix.platform == 'linux'"
-    )
-    expect(stringField(appImageVerification as LooseRecord, 'run')).toContain(
-      'scripts/verify-appimage-artifact.mjs'
-    )
-
-    const cleanSmoke = buildSteps.find(
-      (step) => step.name === 'Smoke test AppImage without system FUSE2'
-    )
-    const cleanSmokeCommand = stringField(cleanSmoke as LooseRecord, 'run')
-    expect(cleanSmokeCommand).toContain('docker run --rm --network none')
-    expect(cleanSmokeCommand).toContain('[[ ! -e /dev/fuse ]]')
-    expect(cleanSmokeCommand).toContain('libfuse.so.2')
-    expect(cleanSmokeCommand).toContain('--appimage-updateinformation')
-    expect(cleanSmokeCommand).toMatch(
-      /--appimage-extract \\\n\s+motrix\.desktop/
-    )
-    expect(cleanSmokeCommand).toContain('test -f squashfs-root/motrix.desktop')
-    expect(cleanSmokeCommand).not.toContain('app.motrix.native.desktop')
-
-    const upload = buildSteps.find(
-      (step) => step.name === 'Upload target release input'
-    )
-    const uploadPaths = stringField(
-      asRecord(upload?.with, 'release upload'),
-      'path'
-    )
-    expect(uploadPaths).toContain('release/*.AppImage.zsync')
-    expect(uploadPaths).toContain('release/*.pacman')
   })
 
   it.each([
@@ -1487,65 +773,6 @@ describe('release workflow publication contract', () => {
       const { job } = targetMatrix(workflow)
       const env = asRecord(job.env, 'target job environment')
       expect(stringField(env, 'MACOSX_DEPLOYMENT_TARGET')).toContain('13.0')
-    }
-  })
-
-  it('publishes required Flatpak companions outside updater manifests', () => {
-    const buildJob = targetMatrix(releaseWorkflow).job
-    const steps = jobSteps(buildJob)
-    const packaging = steps.find(
-      (step) => step.name === 'Package Flatpak native host companion'
-    )
-    const verification = steps.find(
-      (step) => step.name === 'Verify Flatpak native host companion archive'
-    )
-    const upload = steps.find(
-      (step) => step.name === 'Upload target release input'
-    )
-
-    expect(packaging).toBeDefined()
-    expect(stringField(packaging as LooseRecord, 'if')).toContain(
-      "matrix.platform == 'linux'"
-    )
-    const packagingCommand = stringField(packaging as LooseRecord, 'run')
-    expect(packagingCommand).toContain('package:flatpak-native-host')
-    expect(packagingCommand).toContain('--version "$COMPANION_VERSION"')
-    expect(packagingCommand).toContain('--arch "$COMPANION_ARCH"')
-    expect(packagingCommand).toContain('--output-dir release')
-
-    expect(verification).toBeDefined()
-    expect(stringField(verification as LooseRecord, 'if')).toContain(
-      "matrix.platform == 'linux'"
-    )
-    const verificationCommand = stringField(verification as LooseRecord, 'run')
-    expect(verificationCommand).toContain('tar -tzf "$archive"')
-    expect(verificationCommand).toContain('motrix-flatpak-native-host')
-    expect(verificationCommand).toContain('README.zh-CN.md')
-    expect(verificationCommand).toContain(
-      'find THIRD_PARTY_LICENSES -mindepth 1 -print0'
-    )
-    expect(verificationCommand).toContain('LC_ALL=C sort -z')
-    expect(verificationCommand).toContain('diff -u')
-    expect(verificationCommand).not.toContain(
-      'THIRD_PARTY_LICENSES/rust-common-LICENSE-APACHE'
-    )
-
-    const uploadInputs = asRecord(upload?.with, 'release input upload')
-    expect(stringField(uploadInputs, 'path')).toContain('release/*.tar.gz')
-
-    for (const [targetName, arch] of [
-      ['linux-x64', 'x64'],
-      ['linux-arm64', 'arm64'],
-    ] as const) {
-      const target = RELEASE_TARGETS.find(
-        (candidate: { name: string }) => candidate.name === targetName
-      ) as {
-        assetNames(version: string): string[]
-        manifestAssetNames(version: string): string[]
-      }
-      const companion = `Motrix-Native-Host-2.0.0-linux-${arch}.tar.gz`
-      expect(target.assetNames('2.0.0')).toContain(companion)
-      expect(target.manifestAssetNames('2.0.0')).not.toContain(companion)
     }
   })
 
@@ -1624,7 +851,7 @@ describe('release workflow publication contract', () => {
     )
     const entries = matrixEntries(sign, 'sign')
     expect(entries.map((entry) => stringField(entry, 'target')).sort()).toEqual(
-      ['darwin-arm64', 'darwin-x64', 'win32-arm64', 'win32-x64']
+      ['win32-arm64', 'win32-x64']
     )
     for (const entry of entries) {
       expect(stringField(entry, 'electron_sha256')).toMatch(/^[0-9a-f]{64}$/)

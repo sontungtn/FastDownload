@@ -47,24 +47,17 @@ them with local publishing steps.
 - Set `package.json` to strict SemVer, then create a protected
   `v<package-version>` tag whose commit is on `main`. The tag and package
   versions must match; only stable and `beta` channels are supported.
-- A tag push triggers `.github/workflows/release.yml`. Publishing is allowed
-  only after its platform builds, isolated signing/finalization jobs,
-  required signature checks, package verification, artifact assembly, and
-  update-artifact validation succeed. macOS releases require signing and
-  notarization; Windows releases may be explicitly finalized unsigned when
-  both Authenticode secrets are absent. Disclose unsigned Windows artifacts in
-  the public release notes. Manual dispatch validates the build path but does
-  not sign or publish.
+- A tag push triggers `.github/workflows/release.yml`, which publishes
+  FastDownload for Windows x64 and arm64 only. Publishing is allowed only
+  after both Windows builds, their isolated finalization jobs, package
+  verification, artifact assembly, and update-artifact validation succeed.
+  Windows releases are finalized unsigned; disclose unsigned Windows artifacts
+  in the public release notes. Manual dispatch validates the build path but
+  does not finalize or publish.
 - Do not manually upload release files, reuse unverified artifacts, bypass
-  protected environments, weaken signing-input isolation, or overwrite an
-  existing immutable container tag.
-- Protected stable and beta tags publish one verified amd64/arm64 Snap build
-  set to `latest/edge`. Promote those exact revisions with `snap-promote.yml`
-  from protected `main`; never rebuild during promotion. Stable rejects
-  prereleases. Protected-main `snap-publish.yml` recovery may reuse only the
-  original tag run's successful builds after validating the tag ancestry,
-  artifact archive digests, package contents, and exact Store hashes. It must
-  preserve per-architecture receipts and complete provenance for promotion;
-  never accept manually selected revisions or rebuild during recovery.
+  protected environments, or weaken signing-input isolation.
+- Release tags no longer start Snap, Flatpak, Server container, fnOS, or
+  Synology publication. Restore a platform's matrix entries, assembly target,
+  and credentials before publishing it again.
 - If a release gate fails, fix the source or workflow and run the complete
   gated path again. Do not publish a partial platform set.

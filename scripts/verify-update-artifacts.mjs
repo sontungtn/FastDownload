@@ -7,19 +7,9 @@ import { load } from 'js-yaml'
 import { verifyZsyncFile } from './appimage-artifact.mjs'
 import { parseStrictSemVer } from './release-metadata.mjs'
 
+// FastDownload publishes Windows only; latest.yml and beta.yml are its feed.
 const MANIFEST_PLATFORMS = [
   { suffix: '', legacyExtension: '.exe', requiredExtensions: ['.exe'] },
-  { suffix: '-mac', legacyExtension: '.zip', requiredExtensions: ['.zip'] },
-  {
-    suffix: '-linux',
-    legacyExtension: '.deb',
-    requiredExtensions: ['.deb', '.rpm', '.AppImage', '.pacman'],
-  },
-  {
-    suffix: '-linux-arm64',
-    legacyExtension: '.deb',
-    requiredExtensions: ['.deb', '.rpm', '.AppImage', '.pacman'],
-  },
 ]
 
 export async function verifyUpdateArtifacts({
@@ -85,8 +75,8 @@ export async function verifyUpdateArtifacts({
     }
     if (requireAll && platform.suffix === '') {
       const expected = [
-        `Motrix-Setup-${version}.exe`,
-        `Motrix-Setup-${version}-arm64.exe`,
+        `FastDownload-Setup-${version}.exe`,
+        `FastDownload-Setup-${version}-arm64.exe`,
       ]
       if (
         manifest.legacyFile.url !== expected[0] ||
