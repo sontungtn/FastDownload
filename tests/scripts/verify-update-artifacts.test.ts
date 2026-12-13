@@ -26,16 +26,24 @@ describe('verifyUpdateArtifacts', () => {
     })
   })
 
-  it('can require the complete Windows manifest set', async () => {
+  it('rejects a beta manifest in a stable release', async () => {
     const fixture = await createFixture()
+    await writeFile(
+      path.join(fixture, 'beta.yml'),
+      manifest(
+        [
+          {
+            name: 'FastDownload-Setup-2.0.0.exe',
+            content: Buffer.from('Windows x64 installer'),
+          },
+        ],
+        'FastDownload-Setup-2.0.0.exe'
+      )
+    )
 
     await expect(
-      verifyUpdateArtifacts({
-        directory: fixture,
-        version: '2.0.0',
-        requireAll: true,
-      })
-    ).rejects.toThrow('Missing required update manifests: beta.yml')
+      verifyUpdateArtifacts({ directory: fixture, version: '2.0.0' })
+    ).rejects.toThrow('Unexpected update manifests for stable: beta.yml')
   })
 
   it('requires x64 then arm64 installers in a complete stable feed', async () => {
@@ -54,7 +62,6 @@ describe('verifyUpdateArtifacts', () => {
       x64Name
     )
     await writeFile(path.join(fixture, 'latest.yml'), complete)
-    await writeFile(path.join(fixture, 'beta.yml'), complete)
 
     await expect(
       verifyUpdateArtifacts({
@@ -63,12 +70,12 @@ describe('verifyUpdateArtifacts', () => {
         requireAll: true,
       })
     ).resolves.toEqual({
-      manifests: ['latest.yml', 'beta.yml'],
+      manifests: ['latest.yml'],
       assets: [x64Name, arm64Name],
     })
 
     await writeFile(
-      path.join(fixture, 'beta.yml'),
+      path.join(fixture, 'latest.yml'),
       manifest(
         [
           { name: arm64Name, content: arm64 },
@@ -84,7 +91,7 @@ describe('verifyUpdateArtifacts', () => {
         requireAll: true,
       })
     ).rejects.toThrow(
-      'beta.yml: Windows updates must list x64 then arm64 installers and retain the x64 legacy path'
+      'latest.yml: Windows updates must list x64 then arm64 installers and retain the x64 legacy path'
     )
   })
 
