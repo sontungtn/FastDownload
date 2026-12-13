@@ -4,6 +4,7 @@ import test from 'node:test'
 import {
   BUILD_TARGETS,
   cargoBuildArguments,
+  hostToolchainTarget,
   parseArgs,
   resolveBuildTarget,
 } from './build.mjs'
@@ -130,4 +131,28 @@ test('builds the Flatpak companion only for supported Linux targets', () => {
     '/tmp/native-host-target'
   )
   assert.deepEqual(macArguments.slice(-2), ['--bin', 'motrix-native-host'])
+})
+
+test('uses the GNU twin only for native Windows builds on a GNU toolchain', () => {
+  const host = { platform: 'win32', arch: 'x64' }
+  const target = resolveBuildTarget({ platform: 'win32', arch: 'x64' })
+  assert.equal(
+    hostToolchainTarget(target, host, 'x86_64-pc-windows-gnu').rustTarget,
+    'x86_64-pc-windows-gnu'
+  )
+  assert.equal(
+    hostToolchainTarget(target, host, 'x86_64-pc-windows-msvc').rustTarget,
+    'x86_64-pc-windows-msvc'
+  )
+  const cross = resolveBuildTarget({ platform: 'win32', arch: 'arm64' })
+  assert.equal(
+    hostToolchainTarget(cross, host, 'x86_64-pc-windows-gnu').rustTarget,
+    'aarch64-pc-windows-msvc'
+  )
+  const linux = resolveBuildTarget({ platform: 'linux', arch: 'x64' })
+  assert.equal(
+    hostToolchainTarget(linux, { platform: 'linux', arch: 'x64' }, undefined)
+      .rustTarget,
+    'x86_64-unknown-linux-musl'
+  )
 })

@@ -131,12 +131,36 @@ export function cargoBuildArguments(target, targetDir) {
   ]
 }
 
+/**
+ * Keeps native builds working on Windows hosts whose Rust toolchain is the
+ * GNU one (no Visual Studio Build Tools): a native MSVC target is swapped for
+ * its GNU twin. Cross builds and MSVC hosts keep the release target.
+ */
+export function hostToolchainTarget(target, host, rustcHost) {
+  const native = target.platform === host.platform && target.arch === host.arch
+  if (!native || !target.rustTarget.endsWith('-pc-windows-msvc')) return target
+  if (!rustcHost?.endsWith('-pc-windows-gnu')) return target
+  return { ...target, rustTarget: target.rustTarget.replace(/-msvc$/, '-gnu') }
+}
+
+function readRustcHost(env) {
+  const rustc = spawnSync(env.RUSTC || 'rustc', ['-vV'], {
+    encoding: 'utf8',
+    env,
+  })
+  return /^host: (\S+)\r?$/m.exec(rustc.stdout ?? '')?.[1]
+}
+
 export async function buildNativeHost({
   args = parseArgs(process.argv.slice(2)),
   env = process.env,
-  host,
+  host = { platform: process.platform, arch: process.arch },
 } = {}) {
-  const target = resolveBuildTarget(args, env, host)
+  const target = hostToolchainTarget(
+    resolveBuildTarget(args, env, host),
+    host,
+    readRustcHost(env)
+  )
   const targetDir = env.CARGO_TARGET_DIR
     ? path.resolve(PACKAGE_DIR, env.CARGO_TARGET_DIR)
     : path.join(PACKAGE_DIR, 'target')
