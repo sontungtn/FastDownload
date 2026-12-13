@@ -2329,8 +2329,9 @@ async function initializeMainProcess(): Promise<void> {
       const updater = (await import('electron-updater')).default.autoUpdater
       if (portableProfile)
         updater.setFeedURL({
-          provider: 'generic',
-          url: 'https://dl.motrix.app/releases/',
+          provider: 'github',
+          owner: 'sontungtn',
+          repo: 'Motrix',
         })
       return updater
     },

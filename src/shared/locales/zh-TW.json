@@ -160,7 +160,7 @@
         "listenPort": "監聽連接埠",
         "diagnostics": {
           "title": "引擎診斷",
-          "description": "檢查引擎、找出使用 Motrix RPC 連接埠的處理程序，並安全復原。",
+          "description": "檢查引擎、找出使用 FastDownload RPC 連接埠的處理程序，並安全復原。",
           "open": "診斷",
           "checking": "正在執行引擎檢查…",
           "runAgain": "再次執行",
@@ -190,28 +190,28 @@
           "process": {
             "none": "無連接埠衝突",
             "unidentified": "無法辨識，不會終止",
-            "current_app": "PID {{pid}} ({{name}})，Motrix 管理",
-            "verified_orphan": "PID {{pid}} ({{name}})，已驗證的 Motrix 殘留程序，可安全終止",
+            "current_app": "PID {{pid}} ({{name}})，FastDownload 管理",
+            "verified_orphan": "PID {{pid}} ({{name}})，已驗證的 FastDownload 殘留程序，可安全終止",
             "external_aria2": "PID {{pid}} ({{name}})，擁有權未驗證，不會終止",
             "other": "PID {{pid}} ({{name}})，擁有權未驗證，不會終止",
             "unknown": "PID {{pid}}，無法辨識，不會終止"
           },
           "communication": {
-            "ready": "Motrix 可以與 aria2 通訊。"
+            "ready": "FastDownload 可以與 aria2 通訊。"
           },
           "reason": {
-            "port_in_use": "Motrix 的 RPC 連接埠已被佔用，因此 aria2 引擎無法啟動。",
+            "port_in_use": "FastDownload 的 RPC 連接埠已被佔用，因此 aria2 引擎無法啟動。",
             "binary_unavailable": "內建的 aria2 執行檔遺失或無法使用。",
             "spawn_failed": "無法建立 aria2 處理程序。",
-            "rpc_unavailable": "aria2 引擎已啟動，但未接受 Motrix RPC 連線。",
+            "rpc_unavailable": "aria2 引擎已啟動，但未接受 FastDownload RPC 連線。",
             "unexpected_exit": "aria2 引擎意外結束。",
-            "health_check_failed": "aria2 已停止回應 Motrix。",
+            "health_check_failed": "aria2 已停止回應 FastDownload。",
             "unknown": "aria2 引擎因不明原因無法啟動。"
           },
           "recommendation": {
             "title": "建議的復原方式",
             "retry": "連接埠未被使用。不必變更設定，直接重試 aria2。",
-            "force_terminate": "此處理程序已驗證為 Motrix 所有。強制停止 PID {{pid}}，然後在 Motrix RPC 連接埠 {{rpcPort}} 重新啟動 aria2。",
+            "force_terminate": "此處理程序已驗證為 FastDownload 所有。強制停止 PID {{pid}}，然後在 FastDownload RPC 連接埠 {{rpcPort}} 重新啟動 aria2。",
             "switch_port": "無法安全終止此處理程序。請只在必要時改用連接埠 {{port}}，或自行關閉衝突的處理程序。"
           },
           "technicalDetails": "技術詳細資料",
@@ -223,22 +223,22 @@
           "recoveredOnPort": "aria2 引擎已在 RPC 連接埠 {{port}} 復原。",
           "recoveryFailed": "引擎復原失敗。請再次執行診斷以取得最新狀態。",
           "fallback": {
-            "available": "Motrix 的預設連接埠 {{port}} 可用，現在可以還原。",
-            "verifiedOrphan": "已驗證遺留的 Motrix aria2 處理程序 (PID {{pid}}) 正在使用預設連接埠 {{port}}。Motrix 可在還原連接埠前安全將其停止。",
-            "blocked": "預設連接埠 {{port}} 正由 PID {{pid}} ({{name}}) 使用，但 Motrix 無法確認擁有權，不會終止該處理程序。",
-            "unidentified": "無法辨識使用預設連接埠 {{port}} 的處理程序。Motrix 會繼續使用目前的連接埠。",
-            "restore": "還原 Motrix 預設連接埠 {{port}}",
-            "restoring": "正在還原 Motrix 預設連接埠 {{port}}…",
-            "restoredDefault": "已還原 Motrix 預設 RPC 連接埠 {{port}}。",
+            "available": "FastDownload 的預設連接埠 {{port}} 可用，現在可以還原。",
+            "verifiedOrphan": "已驗證遺留的 FastDownload aria2 處理程序 (PID {{pid}}) 正在使用預設連接埠 {{port}}。FastDownload 可在還原連接埠前安全將其停止。",
+            "blocked": "預設連接埠 {{port}} 正由 PID {{pid}} ({{name}}) 使用，但 FastDownload 無法確認擁有權，不會終止該處理程序。",
+            "unidentified": "無法辨識使用預設連接埠 {{port}} 的處理程序。FastDownload 會繼續使用目前的連接埠。",
+            "restore": "還原 FastDownload 預設連接埠 {{port}}",
+            "restoring": "正在還原 FastDownload 預設連接埠 {{port}}…",
+            "restoredDefault": "已還原 FastDownload 預設 RPC 連接埠 {{port}}。",
             "confirm": {
               "title": "要停止遺留的處理程序並還原連接埠 {{port}} 嗎？",
-              "description": "已驗證 PID {{pid}} 是遺留的 Motrix aria2 處理程序。將停止此處理程序、儲存預設連接埠 {{port}}，然後重新啟動 aria2。",
+              "description": "已驗證 PID {{pid}} 是遺留的 FastDownload aria2 處理程序。將停止此處理程序、儲存預設連接埠 {{port}}，然後重新啟動 aria2。",
               "action": "停止並還原連接埠 {{port}}"
             }
           },
           "confirmForce": {
             "title": "要強制停止遺留的 aria2 處理程序嗎？",
-            "description": "PID {{pid}} 符合 Motrix 的內建執行檔、私有 RPC 密鑰與資料路徑。系統會立即將其終止，然後在 Motrix RPC 連接埠重新啟動 aria2。",
+            "description": "PID {{pid}} 符合 FastDownload 的內建執行檔、私有 RPC 密鑰與資料路徑。系統會立即將其終止，然後在 FastDownload RPC 連接埠重新啟動 aria2。",
             "action": "強制停止並復原"
           },
           "details": "診斷詳情",
@@ -852,7 +852,7 @@
         "revealInFileStation": "在 File Station 中顯示",
         "nasFileUnavailable": "無法授權存取檔案，請檢查目前帳號和目錄權限。",
         "fileStationWindowBlocked": "瀏覽器封鎖了 File Station 視窗，請允許此網站開啟彈出式視窗後重試。",
-        "fnosHostRequired": "請從飛牛桌面或手機 App 開啟 Motrix 後使用此檔案操作。",
+        "fnosHostRequired": "請從飛牛桌面或手機 App 開啟 FastDownload 後使用此檔案操作。",
         "checkFileStatus": "檢查檔案狀態",
         "checkAllFiles": "檢查所有歷史檔案",
         "cancelFileCheck": "取消檔案檢查"
@@ -1025,8 +1025,8 @@
       "duplicate": {
         "title": "此 Torrent 已經存在",
         "active-info-hash": "「{{name}}」正在執行。aria2 無法同時執行兩個內容相同的 Torrent 任務。",
-        "selection-mismatch": "「{{name}}」使用相同儲存目錄，但檔案選取不同。Motrix 不會覆寫它，也不會靜默建立重新命名的副本。",
-        "existing-files": "目標位置已存在「{{name}}」，但對應的任務記錄無法使用。Motrix 不會覆寫這些檔案。",
+        "selection-mismatch": "「{{name}}」使用相同儲存目錄，但檔案選取不同。FastDownload 不會覆寫它，也不會靜默建立重新命名的副本。",
+        "existing-files": "目標位置已存在「{{name}}」，但對應的任務記錄無法使用。FastDownload 不會覆寫這些檔案。",
         "filesOnDisk": "Torrent 檔案",
         "showExisting": "顯示現有任務",
         "createCopy": "建立獨立副本"
@@ -1111,7 +1111,7 @@
         "resumePathInvalid": "由於儲存的輸出路徑無效，已保留部分檔案且未自動復原。",
         "resumeSourceChanged": "遠端檔案在下載開始後發生變更，已保留部分檔案且未繼續寫入。",
         "resumeRangeUnsupported": "伺服器不支援安全的範圍續傳，已保留部分檔案且未繼續寫入。",
-        "resumeValidationFailed": "Motrix 無法確認遠端檔案是否未發生變更，已保留部分檔案且未繼續寫入。",
+        "resumeValidationFailed": "FastDownload 無法確認遠端檔案是否未發生變更，已保留部分檔案且未繼續寫入。",
         "mediaInterrupted": "此媒體下載因應用程式重新啟動而中斷，無法繼續。請重新新增後再試。",
         "portableExternalPath": "此任務使用可攜目錄以外的位置。應用程式位置已變更或原目錄無法使用，請確認下載檔案的位置後重試。"
       }
@@ -1233,7 +1233,7 @@
     },
     "general": {
       "launchAtStartup": "登入時啟動",
-      "launchAtStartupDesc": "登入時自動啟動 Motrix。",
+      "launchAtStartupDesc": "登入時自動啟動 FastDownload。",
       "linuxAutostartDesc": "請在桌面環境中設定登入啟動。",
       "linuxAutostartGuide": "查看設定指南",
       "showMainWindowAtLogin": "登入時顯示視窗",
@@ -1298,16 +1298,16 @@
       "reduceMotion": "減少動畫",
       "reduceMotionDesc": "減少介面中的動態效果。",
       "hardwareAcceleration": "硬體加速",
-      "hardwareAccelerationDesc": "使用顯示卡讓介面顯示更流暢。如果出現閃爍或閃退，可以嘗試關閉。變更後需重新啟動 Motrix 才會生效。",
+      "hardwareAccelerationDesc": "使用顯示卡讓介面顯示更流暢。如果出現閃爍或閃退，可以嘗試關閉。變更後需重新啟動 FastDownload 才會生效。",
       "hardwareAccelerationRecoveryTitle": "已關閉硬體加速",
-      "hardwareAccelerationRecoveryBody": "由於畫面顯示連續出錯，Motrix 已關閉硬體加速，避免再次閃退。你可以在「設定 → 外觀」中重新開啟，重新啟動後生效。",
+      "hardwareAccelerationRecoveryBody": "由於畫面顯示連續出錯，FastDownload 已關閉硬體加速，避免再次閃退。你可以在「設定 → 外觀」中重新開啟，重新啟動後生效。",
       "liquidGlassEffect": "液態玻璃",
       "liquidGlassEffectDesc": "讓下載工具列呈現半透明玻璃效果。",
       "liquidGlassEffectMacDesc": "macOS 26 及以上也會套用至視窗；變更後視窗會重新開啟。",
       "runMode": "顯示位置",
       "runModeStandard": "Dock 與選單列",
       "runModeTray": "僅選單列",
-      "runModeLaunch": "開啟 Motrix 時",
+      "runModeLaunch": "開啟 FastDownload 時",
       "runModeStandardDesktop": "開啟主視窗",
       "runModeTrayDesktop": "在系統匣中啟動",
       "runModeLinuxDesc": "系統匣的可用性和啟用方式取決於桌面環境。",
@@ -1372,14 +1372,14 @@
       }
     },
     "about": {
-      "appIconAlt": "Motrix 應用程式圖示",
+      "appIconAlt": "FastDownload 應用程式圖示",
       "version": "版本 {{version}}",
       "tagline": "在內容消逝之前，留下真正重要的，將美好納入典藏。",
       "webVersionNote": "此網頁版本由其部署管理員更新。",
       "update": {
         "title": "應用程式更新",
-        "idleTitle": "讓 Motrix 保持最新",
-        "idle": "已安裝版本 {{version}}。現在檢查，或讓 Motrix 在開啟時檢查。",
+        "idleTitle": "讓 FastDownload 保持最新",
+        "idle": "已安裝版本 {{version}}。現在檢查，或讓 FastDownload 在開啟時檢查。",
         "managedTitle": "透過原安裝來源更新",
         "managedDescription": "此 Windows 封裝版透過原安裝來源更新，無法在應用程式內更新。",
         "unsupportedTitle": "無法自動更新",
@@ -1388,27 +1388,27 @@
         "checkAction": "檢查",
         "checking": "檢查中…",
         "checkingTitle": "正在檢查更新…",
-        "checkingDescription": "正在連線至 Motrix 更新服務…",
-        "upToDateTitle": "Motrix 已是最新版本",
+        "checkingDescription": "正在連線至 FastDownload 更新服務…",
+        "upToDateTitle": "FastDownload 已是最新版本",
         "upToDate": "版本 {{version}} 是目前可取得的最新版本。",
-        "available": "Motrix {{version}} 可供更新。",
-        "availableTitle": "Motrix {{version}} 可供更新",
+        "available": "FastDownload {{version}} 可供更新。",
+        "availableTitle": "FastDownload {{version}} 可供更新",
         "availableDescription": "立即下載，並選擇要在何時重新啟動及安裝。",
         "download": "下載更新",
         "downloading": "下載中…",
-        "downloadingTitle": "正在下載 Motrix {{version}}",
+        "downloadingTitle": "正在下載 FastDownload {{version}}",
         "downloadingDescription": "您可以關閉此視窗，下載會在背景繼續。",
         "downloadedTitle": "更新已可安裝",
-        "downloaded": "Motrix {{version}} 已可安裝。",
+        "downloaded": "FastDownload {{version}} 已可安裝。",
         "restart": "重新啟動並安裝",
         "cancelledTitle": "下載已取消",
         "cancelled": "更新下載已取消。",
         "cancelledDescription": "準備好後再試一次下載。",
-        "errorTitle": "無法更新 Motrix",
+        "errorTitle": "無法更新 FastDownload",
         "errorDescription": "請檢查連線後再試一次。",
         "error": "更新失敗：{{message}}",
         "automaticChecks": "自動檢查",
-        "automaticChecksDescription": "Motrix 開啟時",
+        "automaticChecksDescription": "FastDownload 開啟時",
         "automaticChecksError": "無法儲存此設定",
         "channelLabel": "更新通道",
         "channelDescription": "選擇穩定版本，或透過測試版本體驗新功能。",
@@ -1417,10 +1417,10 @@
         "channelBetaWarning": "測試版可能不夠穩定，也會接收後續穩定版。切回穩定版後不再接收測試版，不會自動降級。",
         "channelSaveError": "無法儲存更新通道。請再試一次。",
         "installing": "正在安裝…",
-        "installingDescription": "正在準備更新，準備完成後 Motrix 將重新啟動。",
+        "installingDescription": "正在準備更新，準備完成後 FastDownload 將重新啟動。",
         "manualDownload": "手動下載",
-        "manualInstall": "請下載新版本，結束 Motrix 後取代已安裝的應用程式。",
-        "manualCrossVolume": "目前不支援跨磁碟自動安裝更新。請下載新版本並手動取代 Motrix。"
+        "manualInstall": "請下載新版本，結束 FastDownload 後取代已安裝的應用程式。",
+        "manualCrossVolume": "目前不支援跨磁碟自動安裝更新。請下載新版本並手動取代 FastDownload。"
       },
       "details": {
         "createdBy": "建立者",
@@ -1664,7 +1664,7 @@
         "effect": {
           "profileSelection": "依所選模式套用限速。低速限速留空時沿用一般值；自動模式還可能受到自適應限速限制。"
         },
-        "bandwidthUsed": "Motrix 最多使用 {{motrix}}%。",
+        "bandwidthUsed": "FastDownload 最多使用 {{motrix}}%。",
         "bandwidthPending": "填入下載和上傳速度後生效。"
       },
       "newTasks": "新增任務",
@@ -1762,13 +1762,13 @@
       },
       "system": {
         "title": "預設應用程式",
-        "protocolMagnet": "使用 Motrix 開啟 Magnet 連結",
-        "protocolMagnetDesc": "從瀏覽器在 Motrix 開啟 Magnet 連結。",
-        "torrentAssociation": "使用 Motrix 開啟 .torrent 檔案",
-        "torrentAssociationDesc": "按兩下種子檔案時，用 Motrix 開啟。",
-        "torrentAssociationMacDesc": "在 Finder 中，以右鍵按一下任一 .torrent 檔案 → 取得資訊 → 打開檔案的應用程式 → 選擇 Motrix → 全部更改…",
+        "protocolMagnet": "使用 FastDownload 開啟 Magnet 連結",
+        "protocolMagnetDesc": "從瀏覽器在 FastDownload 開啟 Magnet 連結。",
+        "torrentAssociation": "使用 FastDownload 開啟 .torrent 檔案",
+        "torrentAssociationDesc": "按兩下種子檔案時，用 FastDownload 開啟。",
+        "torrentAssociationMacDesc": "在 Finder 中，以右鍵按一下任一 .torrent 檔案 → 取得資訊 → 打開檔案的應用程式 → 選擇 FastDownload → 全部更改…",
         "defaultAssociationsWindows": "種子檔案和 Magnet 連結的預設應用程式",
-        "defaultAssociationsWindowsDesc": "在 Windows 設定中選擇用 Motrix 開啟種子檔案和磁力連結。需先安裝 Motrix。",
+        "defaultAssociationsWindowsDesc": "在 Windows 設定中選擇用 FastDownload 開啟種子檔案和磁力連結。需先安裝 FastDownload。",
         "torrentFiles": ".torrent 檔案",
         "magnetLinks": "Magnet 連結",
         "associationStatusLabel": "目前的 Windows 預設應用程式狀態",
@@ -1782,9 +1782,9 @@
         "defaultAssociationsLinux": "Linux 檔案與連結關聯",
         "defaultAssociationsLinuxCheckingDesc": "正在識別目前的 Linux 套件並讀取桌面關聯…",
         "defaultAssociationsLinuxUnavailableDesc": "目前的應用程式環境無法讀取桌面關聯狀態。",
-        "defaultAssociationsLinuxDesc": "透過 deb 或 rpm 安裝時，Motrix 可以一鍵設為 .torrent 預設應用程式；Magnet 連結開關會在套用此對話框後生效。",
-        "defaultAssociationsLinuxAppImageDesc": "透過下方的桌面整合安全註冊或移除此 AppImage。刪除桌面項目前，Motrix 會先還原經過驗證的原預設程式。",
-        "defaultAssociationsLinuxSandboxDesc": "目前的套件會將 Motrix 註冊為候選處理程式，但預設應用程式由桌面環境決定。移除套件後，之前的預設程式可能不會自動還原。",
+        "defaultAssociationsLinuxDesc": "透過 deb 或 rpm 安裝時，FastDownload 可以一鍵設為 .torrent 預設應用程式；Magnet 連結開關會在套用此對話框後生效。",
+        "defaultAssociationsLinuxAppImageDesc": "透過下方的桌面整合安全註冊或移除此 AppImage。刪除桌面項目前，FastDownload 會先還原經過驗證的原預設程式。",
+        "defaultAssociationsLinuxSandboxDesc": "目前的套件會將 FastDownload 註冊為候選處理程式，但預設應用程式由桌面環境決定。移除套件後，之前的預設程式可能不會自動還原。",
         "associationStatusLabelLinux": "目前的 Linux 檔案與連結關聯狀態",
         "linuxPackageDetected": "套件：{{package}}",
         "linuxPackage": {
@@ -1795,19 +1795,19 @@
           "unknown": "未知套件"
         },
         "protocolMagnetAppImageDesc": "啟用桌面整合後，儲存設定會立即同步 Magnet 連結關聯。",
-        "protocolMagnetSandboxDesc": "儲存時 Motrix 會要求變更，但沙箱或桌面環境可能仍要求您手動選擇預設應用程式。",
+        "protocolMagnetSandboxDesc": "儲存時 FastDownload 會要求變更，但沙箱或桌面環境可能仍要求您手動選擇預設應用程式。",
         "protocolMagnetApplyFailed": "設定已儲存，但無法變更桌面關聯。請在系統設定中選擇預設應用程式。",
         "setTorrentDefaultLinux": "設為 .torrent 預設",
         "repairLinuxAssociations": "修復關聯",
         "viewLinuxInstructions": "檢視設定方式",
-        "linuxActionSet": "Motrix 已成為 .torrent 檔案的預設應用程式。",
+        "linuxActionSet": "FastDownload 已成為 .torrent 檔案的預設應用程式。",
         "linuxActionFallback": "目前的套件無法自動設定，已改為開啟設定說明。",
         "linuxActionFailed": "無法更新 Linux 預設應用程式，請檢查桌面環境設定。"
       },
       "browser": {
         "title": "瀏覽器擴充功能",
         "masterSwitch": "連接瀏覽器擴充功能",
-        "masterSwitchDesc": "安裝瀏覽器擴充功能後，將網頁下載傳送至 Motrix。",
+        "masterSwitchDesc": "安裝瀏覽器擴充功能後，將網頁下載傳送至 FastDownload。",
         "install": {
           "chrome": "Chrome",
           "edge": "Microsoft Edge",
@@ -1837,7 +1837,7 @@
           "addAction": "新增"
         },
         "pairToast": {
-          "title": "{{browser}} 擴充功能請求連線至 Motrix",
+          "title": "{{browser}} 擴充功能請求連線至 FastDownload",
           "extensionId": "ID：{{id}}",
           "deny": "不允許",
           "pairCode": "配對碼",
@@ -1868,17 +1868,17 @@
         },
         "degradedPort": {
           "title": "Bridge 正在使用備用連接埠運行",
-          "description": "連接埠 16802–16806 皆無法使用，Bridge 改用連接埠 {{port}}。瀏覽器擴充功能依標準連接埠範圍偵測將無法自動找到它——請透過 Native Messaging 配對，或設定固定連接埠。Motrix CLI 與 Native Host 不受影響。"
+          "description": "連接埠 16802–16806 皆無法使用，Bridge 改用連接埠 {{port}}。瀏覽器擴充功能依標準連接埠範圍偵測將無法自動找到它——請透過 Native Messaging 配對，或設定固定連接埠。FastDownload CLI 與 Native Host 不受影響。"
         },
         "pairingStateDegraded": {
           "title": "擴充功能存取已暫時關閉",
-          "description": "Motrix 無法安全更新已配對擴充功能記錄。本次執行中的既有擴充功能工作階段已關閉，新存取也已封鎖。請重新啟動 Motrix 以重試修復；此提示消失前，請勿將下方清單視為完整記錄。"
+          "description": "FastDownload 無法安全更新已配對擴充功能記錄。本次執行中的既有擴充功能工作階段已關閉，新存取也已封鎖。請重新啟動 FastDownload 以重試修復；此提示消失前，請勿將下方清單視為完整記錄。"
         }
       },
       "cli": {
         "title": "命令列工具",
         "tool": {
-          "title": "Motrix 命令列工具",
+          "title": "FastDownload 命令列工具",
           "description": "在終端機執行 motrix，即可控制本應用程式。",
           "managerLabel": "套件管理員",
           "commandLabel": "安裝命令",
@@ -1922,15 +1922,15 @@
             "nodeTooOld": "需要 Node.js 22 或更新版本。偵測到 {{version}}。",
             "managerMissing": "找不到支援的套件管理員。請安裝 npm、pnpm、Yarn Classic、Bun 或 Volta 後再次檢查。",
             "sandboxed": "此沙箱化套件無法一鍵安裝。請複製命令後在終端機執行。",
-            "unsupportedWeb": "僅桌面版支援一鍵安裝。請複製命令並在 Motrix 主機執行。",
+            "unsupportedWeb": "僅桌面版支援一鍵安裝。請複製命令並在 FastDownload 主機執行。",
             "permission": "套件管理員無法寫入全域安裝位置。請使用 Node.js 版本管理工具或使用者可寫入的前綴，請勿使用 sudo。",
             "network": "套件管理員無法連線至 registry。請檢查網路或 registry 設定後再試一次。",
             "timeout": "安裝時間過長，已停止。請檢查網路後再試一次。",
             "pathMissing": "套件已安裝，但 PATH 中找不到 motrix。請開啟新的終端機或將回報的安裝目錄加入 PATH。",
             "pathShadowed": "PATH 中較前面的位置似乎有另一個 motrix 執行檔。請移除舊項目或修正 PATH 後再次檢查。",
-            "verifyFailed": "安裝程式已完成，但 Motrix 無法驗證目前使用的 motrix 執行檔。",
+            "verifyFailed": "安裝程式已完成，但 FastDownload 無法驗證目前使用的 motrix 執行檔。",
             "installFailed": "套件管理員無法安裝 @motrix/cli。請檢視詳細資料後重試，或手動執行命令。",
-            "unknown": "Motrix 無法檢查命令列工具。請再試一次或手動執行已複製的命令。"
+            "unknown": "FastDownload 無法檢查命令列工具。請再試一次或手動執行已複製的命令。"
           }
         },
         "remote": {
@@ -1942,7 +1942,7 @@
           "revoke": "撤銷"
         },
         "pairToast": {
-          "title": "{{name}} 想與 Motrix 配對",
+          "title": "{{name}} 想與 FastDownload 配對",
           "code": "驗證碼：{{code}}",
           "allow": "允許",
           "deny": "不允許"
@@ -1976,7 +1976,7 @@
           "bytes": "{{received}} / {{total}} 位元組",
           "directory": "安裝目錄：{{path}}",
           "detectionRefreshFailed": "無法更新 FFmpeg 偵測結果，請再次點擊「重新整理」。",
-          "restartPluginHint": "請重新啟動 Motrix，讓已啟用的外掛程式偵測到此次安裝。",
+          "restartPluginHint": "請重新啟動 FastDownload，讓已啟用的外掛程式偵測到此次安裝。",
           "phases": {
             "idle": "正在準備下載…",
             "metadata": "正在尋找 FFmpeg 版本…",
@@ -2006,7 +2006,7 @@
           "source": "來源",
           "location": "檢查位置",
           "result": "結果",
-          "copyManagedPath": "複製 Motrix FFmpeg 路徑",
+          "copyManagedPath": "複製 FastDownload FFmpeg 路徑",
           "editCustomPath": "編輯自訂 FFmpeg 路徑",
           "finishEditingCustomPath": "完成編輯自訂 FFmpeg 路徑",
           "notConfigured": "未設定",
@@ -2021,7 +2021,7 @@
         },
         "candidateKind": {
           "manual": "自訂路徑",
-          "userData": "Motrix 資料目錄",
+          "userData": "FastDownload 資料目錄",
           "env": "MOTRIX_FFMPEG_BIN",
           "path": "系統 PATH"
         },
@@ -2038,10 +2038,10 @@
         "stagingMBDesc": "依外掛程式及任務分別計算。",
         "opTimeoutSec": "FFmpeg 逾時 (秒)",
         "opTimeoutSecDesc": "每次操作可設為 60–3,600 秒。",
-        "restartHint": "已儲存。重新啟動 Motrix 後，已啟用的外掛才能偵測到變更。",
+        "restartHint": "已儲存。重新啟動 FastDownload 後，已啟用的外掛才能偵測到變更。",
         "applyHint": "儲存後，請在瀏覽器擴充功能中重新掃描。",
         "savedTitle": "FFmpeg 設定已儲存",
-        "desktopSavedHint": "新的媒體下載會讀取儲存的路徑。已啟用的外掛需要重新啟動 Motrix 才能偵測到此次變更。",
+        "desktopSavedHint": "新的媒體下載會讀取儲存的路徑。已啟用的外掛需要重新啟動 FastDownload 才能偵測到此次變更。",
         "pipelineUnavailable": "媒體下載功能目前無法使用。",
         "ffmpegRequired": "此下載需要 FFmpeg。請在「設定 → 整合 → 媒體工具」中設定並儲存後重試。",
         "advanced": "進階選項",
@@ -2051,7 +2051,7 @@
           "refresh": "Re-detect yt-dlp",
           "pendingPath": "儲存後檢查新路徑。",
           "binaryPath": "yt-dlp path",
-          "binaryPathDesc": "留白時，Motrix 會自動尋找 yt-dlp。",
+          "binaryPathDesc": "留白時，FastDownload 會自動尋找 yt-dlp。",
           "binaryPathPlaceholder": "自動偵測",
           "format": "下載格式",
           "formatPresets": {
@@ -2078,13 +2078,13 @@
       "pairResolveFailed": "無法提交您的決定，請再試一次。",
       "appimage": {
         "title": "桌面整合",
-        "desc": "將此 Motrix AppImage 註冊到桌面環境，讓瀏覽器和磁力連結能把下載交給它。",
+        "desc": "將此 FastDownload AppImage 註冊到桌面環境，讓瀏覽器和磁力連結能把下載交給它。",
         "enable": "啟用桌面整合",
         "remove": "移除桌面整合",
         "prompt": {
-          "title": "將 Motrix 整合到桌面環境？",
-          "message": "允許此 Motrix AppImage 註冊到您的桌面環境嗎？",
-          "detail": "Motrix 會在您的使用者資料目錄下新增桌面項目和圖示，並把自己註冊為 motrix: 連結、磁力連結和 .torrent 檔案的處理程式。這樣瀏覽器和 Motrix 擴充功能就能喚起 Motrix 並把下載交給它。不會寫入 home 目錄以外的位置，您可以隨時在設定中撤銷。",
+          "title": "將 FastDownload 整合到桌面環境？",
+          "message": "允許此 FastDownload AppImage 註冊到您的桌面環境嗎？",
+          "detail": "FastDownload 會在您的使用者資料目錄下新增桌面項目和圖示，並把自己註冊為 motrix: 連結、磁力連結和 .torrent 檔案的處理程式。這樣瀏覽器和 Motrix 擴充功能就能喚起 FastDownload 並把下載交給它。不會寫入 home 目錄以外的位置，您可以隨時在設定中撤銷。",
           "accept": "整合",
           "decline": "暫不"
         },
@@ -2092,11 +2092,11 @@
           "healthy": "已與目前桌面整合。",
           "notIntegrated": "尚未與目前桌面整合。",
           "failedTitle": "桌面整合未完成",
-          "failedDetail": "Motrix 未能把自己註冊為連結處理程式。在您重新啟用桌面整合之前，瀏覽器喚起可能無法運作。",
-          "removeBlockedDetail": "Motrix 無法安全還原經過驗證的原處理程式，因此保留了桌面項目，避免留下失效的預設關聯。請先在桌面環境中選擇其他預設應用程式，再重試移除整合。",
-          "externalManaged": "桌面整合由另一個 Motrix 安裝提供。"
+          "failedDetail": "FastDownload 未能把自己註冊為連結處理程式。在您重新啟用桌面整合之前，瀏覽器喚起可能無法運作。",
+          "removeBlockedDetail": "FastDownload 無法安全還原經過驗證的原處理程式，因此保留了桌面項目，避免留下失效的預設關聯。請先在桌面環境中選擇其他預設應用程式，再重試移除整合。",
+          "externalManaged": "桌面整合由另一個 FastDownload 安裝提供。"
         },
-        "movedHint": "如果在 Motrix 未執行時移動 AppImage，連結可能無法喚起，直到您從新位置手動啟動一次 Motrix。"
+        "movedHint": "如果在 FastDownload 未執行時移動 AppImage，連結可能無法喚起，直到您從新位置手動啟動一次 FastDownload。"
       },
       "appimageHost": {
         "title": "AppImage 瀏覽器喚起",
@@ -2152,8 +2152,8 @@
       "retrySync": "重試同步",
       "applyFailedTitle": "設定已儲存，但部分變更未能套用",
       "applyFailedBody": "已儲存的設定仍然保留。請檢查應用程式記錄，解決問題後重新啟動受影響的服務。",
-      "appRestartTitle": "重新啟動 Motrix 以套用設定",
-      "appRestartBody": "設定已儲存，請在方便時重新啟動 Motrix。"
+      "appRestartTitle": "重新啟動 FastDownload 以套用設定",
+      "appRestartBody": "設定已儲存，請在方便時重新啟動 FastDownload。"
     },
     "connection": {
       "originMismatchTitle": "伺服器存取位址不符。",
@@ -2163,11 +2163,11 @@
     },
     "portable": {
       "title": "可攜模式",
-      "startupError": "無法開啟可攜資料目錄。請檢查 Motrix.exe 同層的 data 資料夾是否可寫入，並確認未設定外部使用者資料目錄。Motrix 未切換至系統使用者資料目錄。",
+      "startupError": "無法開啟可攜資料目錄。請檢查 FastDownload.exe 同層的 data 資料夾是否可寫入，並確認未設定外部使用者資料目錄。FastDownload 未切換至系統使用者資料目錄。",
       "integrationUnavailable": "可攜模式保持系統設定不變，不支援開機啟動註冊、檔案關聯和系統工具安裝。",
-      "browserDescription": "Motrix 執行時仍可使用本機橋接。可攜模式不會註冊瀏覽器啟動器，也不會修改現有的瀏覽器整合。",
-      "updateDescription": "請下載 Windows ZIP，結束 Motrix 後將完整的 data 資料夾移至新版本目錄。可攜模式不會執行安裝程式。",
-      "recoveryError": "無法安全復原可攜資料。請保留 data 資料夾，檢查記錄和目錄權限後重試。Motrix 已停止啟動，未使用系統使用者資料目錄。",
+      "browserDescription": "FastDownload 執行時仍可使用本機橋接。可攜模式不會註冊瀏覽器啟動器，也不會修改現有的瀏覽器整合。",
+      "updateDescription": "請下載 Windows ZIP，結束 FastDownload 後將完整的 data 資料夾移至新版本目錄。可攜模式不會執行安裝程式。",
+      "recoveryError": "無法安全復原可攜資料。請保留 data 資料夾，檢查記錄和目錄權限後重試。FastDownload 已停止啟動，未使用系統使用者資料目錄。",
       "enginePathDescription": "可攜模式將引擎狀態儲存於 data 資料夾內，隨應用程式位置自動管理。"
     },
     "nas": {
@@ -2213,15 +2213,15 @@
   },
   "menu": {
     "app": {
-      "title": "Motrix",
-      "about": "關於 Motrix",
+      "title": "FastDownload",
+      "about": "關於 FastDownload",
       "preferences": "設定…",
       "checkForUpdates": "檢查更新…",
-      "show": "顯示 Motrix",
-      "hide": "隱藏 Motrix",
+      "show": "顯示 FastDownload",
+      "hide": "隱藏 FastDownload",
       "hideOthers": "隱藏其他項目",
       "unhide": "全部顯示",
-      "quit": "結束 Motrix"
+      "quit": "結束 FastDownload"
     },
     "file": {
       "title": "檔案"
@@ -2385,7 +2385,7 @@
       "error": {
         "invalidPayload": "來自擴充功能的要求無效",
         "invalidUrlScheme": "URL 必須使用 http: 或 https:",
-        "unsupportedKind": "此 Motrix 版本不支援 {{kind}} 下載",
+        "unsupportedKind": "此 FastDownload 版本不支援 {{kind}} 下載",
         "unsupportedLive": "無法下載直播串流",
         "unsupportedMaster": "擴充功能傳送了主播放清單，預期應為變體播放清單",
         "unsupportedEncryption": "無法下載受 DRM 保護的內容",
@@ -2407,7 +2407,7 @@
       "title": "使用須知",
       "language": "語言",
       "summary": "請在繼續前閱讀下列內容。",
-      "body": "Motrix 僅提供下載管理功能，不提供、儲存、代管或推薦可下載的內容。您必須確保透過 Motrix 存取、使用或分享的任何內容，均已取得合法授權並符合適用的著作權及其他法律。因下載、使用或分享內容所生的一切後果由您負責。選擇「同意並繼續」即表示您已閱讀並瞭解本須知。",
+      "body": "FastDownload 僅提供下載管理功能，不提供、儲存、代管或推薦可下載的內容。您必須確保透過 FastDownload 存取、使用或分享的任何內容，均已取得合法授權並符合適用的著作權及其他法律。因下載、使用或分享內容所生的一切後果由您負責。選擇「同意並繼續」即表示您已閱讀並瞭解本須知。",
       "highlights": {
         "downloadManagement": "僅提供下載管理功能",
         "authorized": "已取得合法授權",
@@ -2566,7 +2566,7 @@
       "attentionGeneric": "請查看日誌以瞭解詳細資料。",
       "viewIssue": "檢視問題",
       "uninstallConfirmTitle": "要解除安裝 {{name}} 嗎？",
-      "uninstallConfirmDesc": "這將從 Motrix 移除外掛程式及其已儲存的設定。",
+      "uninstallConfirmDesc": "這將從 FastDownload 移除外掛程式及其已儲存的設定。",
       "operations": "操作",
       "operationsFailed": "操作介面載入失敗，請重試。"
     },
@@ -2615,7 +2615,7 @@
       "builtinUpdateTitle": "更新內建外掛程式",
       "builtinConsentLead": "此更新要求新的存取權：",
       "revertToBundled": "還原為內建版本",
-      "restartRequired": "更新已安裝。請重新啟動 Motrix 以完成套用。",
+      "restartRequired": "更新已安裝。請重新啟動 FastDownload 以完成套用。",
       "updateInstalled": "更新已安裝。",
       "actionFailed": "無法完成此操作。"
     },
@@ -2943,7 +2943,7 @@
     },
     "openFileTitle": "選擇檔案",
     "saveFileTitle": "儲存檔案",
-    "fileDescription": "瀏覽 Motrix 伺服器上的檔案。",
+    "fileDescription": "瀏覽 FastDownload 伺服器上的檔案。",
     "selectFile": "選擇檔案",
     "saveFile": "使用此檔案名稱",
     "files": "檔案和資料夾",
@@ -3023,9 +3023,9 @@
     "perSecond": "{{value}}/秒"
   },
   "protocol": {
-    "title": "Motrix",
+    "title": "FastDownload",
     "deprecatedScheme": "mo:// 協定已停用，請改用 motrix://。",
-    "deprecatedCommand": "此連結操作已停用，請使用 Motrix 內的操作控制項。",
+    "deprecatedCommand": "此連結操作已停用，請使用 FastDownload 內的操作控制項。",
     "unsupportedCommand": "不支援此連結命令。",
     "unsupportedParameters": "此連結包含不支援的參數，未開啟相關內容或執行變更。",
     "invalidLink": "此 Motrix 連結無效。",
@@ -3064,13 +3064,13 @@
     "retry": "Migrate remaining",
     "viewTasks": "View downloads",
     "freshDownload": "Download again…",
-    "freshDescription": "Choose where to save the new download. Motrix will create a separate folder and open the download form for you to confirm. It will start from the beginning and leave your old files untouched.",
+    "freshDescription": "Choose where to save the new download. FastDownload will create a separate folder and open the download form for you to confirm. It will start from the beginning and leave your old files untouched.",
     "freshDestination": "Choose where to save the new download",
     "chooseDestination": "Choose another location…",
     "requestSettingsHelp": "舊版 Cookie 檔案中的資訊，請填寫為所需的 Cookie 請求標頭。舊版 HTTP 使用者名稱和密碼，請填寫為等效的 Authorization 請求標頭。代理伺服器憑證請填寫在代理伺服器 URL 中。",
     "unsupportedOptions": "不支援的選項：{{options}}",
     "ignoredOptions": "已移除不支援的參數：{{options}}",
-    "currentProxyDescription": "遷移後的下載使用 Motrix 目前的下載代理設定，不保留舊代理設定。",
+    "currentProxyDescription": "遷移後的下載使用 FastDownload 目前的下載代理設定，不保留舊代理設定。",
     "requestOptions": "已儲存的請求設定：{{options}}",
     "requestSettingsDescription": "舊版請求設定未複製。請在「進階」中重新填寫後，下載到新資料夾。",
     "reconfigureDownload": "重新設定並下載…",
@@ -3093,14 +3093,14 @@
       "commit-failed": "Import failed. You can try again."
     },
     "errors": {
-      "pageUnavailable": "Migration couldn’t open. Restart Motrix and try again. Downloads already imported are kept.",
+      "pageUnavailable": "Migration couldn’t open. Restart FastDownload and try again. Downloads already imported are kept.",
       "failed": "The operation couldn’t be completed. Please try again.",
       "consentRequired": "Accept the agreement before opening migration.",
       "invalidSource": "No Motrix v1 data was found here. Choose its original data folder.",
       "unsafeSource": "This data folder can’t be read safely. Choose the original Motrix v1 folder.",
       "unsafeBackup": "A safe backup couldn’t be created, so importing has stopped.",
       "tooLarge": "This task list is too large to import.",
-      "tooManySources": "Too many folders have been opened. Restart Motrix and try again.",
+      "tooManySources": "Too many folders have been opened. Restart FastDownload and try again.",
       "sourceNotAuthorized": "Select the old data folder using the folder picker.",
       "expiredPreview": "This task list needs refreshing. Check again before importing.",
       "changedSource": "The old task data has changed. Check again before importing.",
@@ -3114,8 +3114,8 @@
       "metadataRequired": "Choose this task’s original torrent file first.",
       "unsafePath": "Choose a folder you can access.",
       "mirrorsUnsupported": "This task uses multiple download links. Copy the link you want to use and add a new download.",
-      "stopping": "Motrix is closing. Reopen it to continue importing.",
-      "desktopOnly": "Open migration in the Motrix desktop app.",
+      "stopping": "FastDownload is closing. Reopen it to continue importing.",
+      "desktopOnly": "Open migration in the FastDownload desktop app.",
       "metadataMismatch": "This torrent does not match the old task. Choose its original torrent file.",
       "checkpointUnavailable": "This version can’t resume the old files. You can download again in a new folder.",
       "activationSourceMissing": "Some original task information is missing. Download again in a new folder.",
@@ -3124,7 +3124,7 @@
       "payloadMissing": "Some original files are missing, including files previously left unselected. All are needed to resume this task. Download again in a new folder.",
       "payloadUnsafe": "The original files can’t be updated safely because of file links or permissions. Keep them and download again in a new folder.",
       "controlRequired": "The saved download progress is missing. Download again in a new folder.",
-      "activationUncertain": "Motrix couldn’t safely resume this task. The original files are protected. You can download again in a new folder.",
+      "activationUncertain": "FastDownload couldn’t safely resume this task. The original files are protected. You can download again in a new folder.",
       "httpContentChanged": "已下載的資料與伺服器內容不一致。",
       "httpRangeUnsupported": "伺服器不支援所需的位元組範圍請求。",
       "httpValidatorRequired": "伺服器未提供可靠的資源版本識別碼。",
@@ -3139,7 +3139,7 @@
     "chooseTorrent": "Choose torrent…",
     "torrentFile": "Torrent file",
     "verifyAndContinue": "驗證並繼續",
-    "verifyDescription": "Motrix will verify the original files, then continue with your previous file selection. While downloading, it may upload data and write shared pieces to unselected files. It won’t seed automatically when finished.",
+    "verifyDescription": "FastDownload will verify the original files, then continue with your previous file selection. While downloading, it may upload data and write shared pieces to unselected files. It won’t seed automatically when finished.",
     "authorizeOriginalDirectory": "Choose the original download folder",
     "verifyReady": "Verify your existing files to continue this download, or start again in a new folder.",
     "trackersReadOnly": "This download keeps its original trackers. They can’t be changed here.",
@@ -3155,7 +3155,7 @@
       },
       "pathUnavailable": "Download location unavailable",
       "footerNote": "Imported tasks will stay paused.",
-      "introduction": "Choose the downloads you’d like to add to Motrix.",
+      "introduction": "Choose the downloads you’d like to add to FastDownload.",
       "selectionTitle": "Choose what to migrate",
       "searchEmpty": "No matching downloads.",
       "resultEmptyTitle": "No new downloads",
@@ -3213,7 +3213,7 @@
       }
     },
     "importSelected": "Migrate",
-    "httpResumeDescription": "Motrix 會將所有已下載的資料區段與伺服器內容比對，通過後在原資料夾繼續下載。驗證會重新傳輸這些區段；已儲存的請求設定僅在記憶體中使用。",
+    "httpResumeDescription": "FastDownload 會將所有已下載的資料區段與伺服器內容比對，通過後在原資料夾繼續下載。驗證會重新傳輸這些區段；已儲存的請求設定僅在記憶體中使用。",
     "httpVerifying": "正在準備或驗證…",
     "httpOriginalFilesKept": "原始檔案已保留。"
   },

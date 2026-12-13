@@ -57,7 +57,7 @@ export function createElectronPlatformServices(
   if (isWindowsPackage) {
     // Never consult or migrate the direct-install profile in package mode.
     // Resolve AppData through Electron so Windows controls its package mapping.
-    userDataDir = dataPaths.join(app.getPath('appData'), 'Motrix-Store')
+    userDataDir = dataPaths.join(app.getPath('appData'), 'FastDownload-Store')
   } else if (portable) {
     userDataDir = portable.userDataDir
   } else {

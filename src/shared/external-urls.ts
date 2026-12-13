@@ -17,10 +17,10 @@ export const EXTERNAL_URLS = {
       'https://github.com/motrixapp/motrix-extension#manual-browser-workflow-development',
   },
   github: {
-    repository: 'https://github.com/agalwood/Motrix/',
+    repository: 'https://github.com/sontungtn/Motrix/',
     author: 'https://github.com/agalwood/',
-    issues: 'https://github.com/agalwood/Motrix/issues/',
-    releases: 'https://github.com/agalwood/Motrix/releases',
+    issues: 'https://github.com/sontungtn/Motrix/issues/',
+    releases: 'https://github.com/sontungtn/Motrix/releases',
     ffmpegStaticReleases:
       'https://github.com/motrixapp/ffmpeg-static/releases/latest',
     ytdlpReleases: 'https://github.com/yt-dlp/yt-dlp/releases/latest',

@@ -142,7 +142,7 @@ export function showRendererFailure(scope: 'bootstrap' | 'root'): void {
   content.className = 'recovery-content'
   const brand = document.createElement('p')
   brand.className = 'recovery-brand'
-  brand.textContent = 'Motrix'
+  brand.textContent = 'FastDownload'
   const title = document.createElement('h1')
   title.id = 'renderer-recovery-title'
   title.textContent = copy.title

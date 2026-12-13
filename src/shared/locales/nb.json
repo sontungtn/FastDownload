@@ -30,7 +30,7 @@
         "rangeNotSatisfiable": "Kunne ikke fortsette; start nedlastingen på nytt",
         "transientFailure": "Nedlastingen mislyktes etter flere forsøk: {{detail}}",
         "unsupportedEncryption": "DRM-beskyttet innhold kan ikke lastes ned",
-        "unsupportedKind": "Nedlastinger av typen {{kind}} støttes ikke i denne Motrix-versjonen",
+        "unsupportedKind": "Nedlastinger av typen {{kind}} støttes ikke i denne FastDownload-versjonen",
         "unsupportedLive": "Direktesendinger kan ikke lastes ned",
         "unsupportedMaster": "Utvidelsen sendte en hovedspilleliste; forventet en variant"
       }
@@ -121,7 +121,7 @@
     "viewOptions": "Visningsvalg",
     "openFileTitle": "Select a file",
     "saveFileTitle": "Save a file",
-    "fileDescription": "Browse files on the Motrix server.",
+    "fileDescription": "Browse files on the FastDownload server.",
     "selectFile": "Select file",
     "saveFile": "Use this filename",
     "files": "Files and folders",
@@ -193,14 +193,14 @@
   },
   "menu": {
     "app": {
-      "about": "Om Motrix",
+      "about": "Om FastDownload",
       "checkForUpdates": "Se etter oppdateringer",
-      "hide": "Skjul Motrix",
+      "hide": "Skjul FastDownload",
       "hideOthers": "Skjul andre",
       "preferences": "Innstillinger…",
-      "quit": "Avslutt Motrix",
-      "show": "Vis Motrix",
-      "title": "Motrix",
+      "quit": "Avslutt FastDownload",
+      "show": "Vis FastDownload",
+      "title": "FastDownload",
       "unhide": "Vis alle"
     },
     "edit": {
@@ -277,7 +277,7 @@
       "viewTask": "Vis oppgave"
     },
     "dnsFallback": {
-      "body": "Motrix kunne ikke nå en DNS-server og byttet derfor til systemets DNS for denne økten.",
+      "body": "FastDownload kunne ikke nå en DNS-server og byttet derfor til systemets DNS for denne økten.",
       "title": "{{name}} ble forsøkt på nytt med systemets DNS"
     },
     "engineCompatibility": {
@@ -303,7 +303,7 @@
   "onboarding": {
     "disclaimer": {
       "agree": "Godta og fortsett",
-      "body": "Motrix tilbyr bare nedlastingshåndtering. Det tilbyr, lagrer, er vert for eller anbefaler ikke innhold for nedlasting. Du må sikre at du har lovlig rett til å hente, bruke eller dele innhold gjennom Motrix, og at dette er i samsvar med gjeldende opphavsrett og annen lovgivning. Du er ansvarlig for eventuelle følger av å laste ned, bruke eller dele innhold. Ved å velge «Godta og fortsett» bekrefter du at du har lest og forstått denne informasjonen.",
+      "body": "FastDownload tilbyr bare nedlastingshåndtering. Det tilbyr, lagrer, er vert for eller anbefaler ikke innhold for nedlasting. Du må sikre at du har lovlig rett til å hente, bruke eller dele innhold gjennom FastDownload, og at dette er i samsvar med gjeldende opphavsrett og annen lovgivning. Du er ansvarlig for eventuelle følger av å laste ned, bruke eller dele innhold. Ved å velge «Godta og fortsett» bekrefter du at du har lest og forstått denne informasjonen.",
       "highlights": {
         "authorized": "har lovlig rett",
         "downloadManagement": "tilbyr bare nedlastingshåndtering",
@@ -521,32 +521,32 @@
             "rpc": "RPC-port"
           },
           "communication": {
-            "ready": "Motrix kan kommunisere med aria2."
+            "ready": "FastDownload kan kommunisere med aria2."
           },
           "confirmForce": {
             "action": "Tvangsstopp og gjenopprett",
-            "description": "PID {{pid}} samsvarer med Motrix sin medfølgende programfil, private RPC-hemmelighet og datastier. Prosessen avsluttes umiddelbart, og aria2 startes deretter på nytt på Motrix sin RPC-port.",
+            "description": "PID {{pid}} samsvarer med FastDownload sin medfølgende programfil, private RPC-hemmelighet og datastier. Prosessen avsluttes umiddelbart, og aria2 startes deretter på nytt på FastDownload sin RPC-port.",
             "title": "Tvangsstoppe den gjenværende aria2-prosessen?"
           },
           "copied": "Kopiert",
           "copy": "Kopier diagnostikk",
           "copyFailed": "Kunne ikke kopiere diagnostikken. Prøv igjen.",
           "currentStatus": "Gjeldende status",
-          "description": "Kontroller motoren, identifiser prosessen som bruker Motrix sin RPC-port, og gjenopprett trygt.",
+          "description": "Kontroller motoren, identifiser prosessen som bruker FastDownload sin RPC-port, og gjenopprett trygt.",
           "details": "Diagnostikkdetaljer",
           "fallback": {
-            "available": "Motrix sin standardport {{port}} er ledig og kan gjenopprettes nå.",
-            "blocked": "Standardport {{port}} brukes av PID {{pid}} ({{name}}), men Motrix kan ikke bekrefte eierskapet. Prosessen vil ikke bli avsluttet.",
+            "available": "FastDownload sin standardport {{port}} er ledig og kan gjenopprettes nå.",
+            "blocked": "Standardport {{port}} brukes av PID {{pid}} ({{name}}), men FastDownload kan ikke bekrefte eierskapet. Prosessen vil ikke bli avsluttet.",
             "confirm": {
               "action": "Stopp og gjenopprett port {{port}}",
-              "description": "PID {{pid}} er bekreftet som en gjenværende aria2-prosess fra Motrix. Den stoppes, standardport {{port}} lagres, og aria2 startes på nytt.",
+              "description": "PID {{pid}} er bekreftet som en gjenværende aria2-prosess fra FastDownload. Den stoppes, standardport {{port}} lagres, og aria2 startes på nytt.",
               "title": "Stoppe restprosessen og gjenopprette port {{port}}?"
             },
-            "restore": "Gjenopprett Motrix sin standardport {{port}}",
-            "restoredDefault": "Motrix sin standard-RPC-port {{port}} er gjenopprettet.",
-            "restoring": "Gjenoppretter Motrix sin standardport {{port}}…",
-            "unidentified": "Prosessen som bruker standardport {{port}}, kunne ikke identifiseres. Motrix fortsetter å bruke gjeldende port.",
-            "verifiedOrphan": "En bekreftet gjenværende aria2-prosess fra Motrix (PID {{pid}}) bruker standardport {{port}}. Motrix kan stoppe den trygt før porten gjenopprettes."
+            "restore": "Gjenopprett FastDownload sin standardport {{port}}",
+            "restoredDefault": "FastDownload sin standard-RPC-port {{port}} er gjenopprettet.",
+            "restoring": "Gjenoppretter FastDownload sin standardport {{port}}…",
+            "unidentified": "Prosessen som bruker standardport {{port}}, kunne ikke identifiseres. FastDownload fortsetter å bruke gjeldende port.",
+            "verifiedOrphan": "En bekreftet gjenværende aria2-prosess fra FastDownload (PID {{pid}}) bruker standardport {{port}}. FastDownload kan stoppe den trygt før porten gjenopprettes."
           },
           "features": {
             "none": "Ikke rapportert",
@@ -568,25 +568,25 @@
             "occupied": "{{port}} (i bruk)"
           },
           "process": {
-            "current_app": "PID {{pid}} ({{name}}), administreres av Motrix",
+            "current_app": "PID {{pid}} ({{name}}), administreres av FastDownload",
             "external_aria2": "PID {{pid}} ({{name}}), ubekreftet eierskap; vil ikke bli stoppet",
             "none": "Ingen portkonflikt",
             "other": "PID {{pid}} ({{name}}), ubekreftet eierskap; vil ikke bli stoppet",
             "unidentified": "Uidentifisert, vil ikke bli stoppet",
             "unknown": "PID {{pid}}, uidentifisert; vil ikke bli stoppet",
-            "verified_orphan": "PID {{pid}} ({{name}}), bekreftet restprosess fra Motrix; trygg å stoppe"
+            "verified_orphan": "PID {{pid}} ({{name}}), bekreftet restprosess fra FastDownload; trygg å stoppe"
           },
           "reason": {
             "binary_unavailable": "Den medfølgende aria2-programfilen mangler eller er utilgjengelig.",
-            "health_check_failed": "aria2 sluttet å svare Motrix.",
-            "port_in_use": "Motrix sin RPC-port er opptatt, så aria2-motoren kunne ikke starte.",
-            "rpc_unavailable": "aria2-motoren startet, men godtok ikke RPC-tilkoblinger fra Motrix.",
+            "health_check_failed": "aria2 sluttet å svare FastDownload.",
+            "port_in_use": "FastDownload sin RPC-port er opptatt, så aria2-motoren kunne ikke starte.",
+            "rpc_unavailable": "aria2-motoren startet, men godtok ikke RPC-tilkoblinger fra FastDownload.",
             "spawn_failed": "aria2-prosessen kunne ikke opprettes.",
             "unexpected_exit": "aria2-motoren avsluttet uventet.",
             "unknown": "aria2-motoren kunne ikke starte av en ukjent årsak."
           },
           "recommendation": {
-            "force_terminate": "Det er bekreftet at denne prosessen tilhører Motrix. Tvangsstopp PID {{pid}}, og start deretter aria2 på nytt på Motrix sin RPC-port {{rpcPort}}.",
+            "force_terminate": "Det er bekreftet at denne prosessen tilhører FastDownload. Tvangsstopp PID {{pid}}, og start deretter aria2 på nytt på FastDownload sin RPC-port {{rpcPort}}.",
             "retry": "Porten er ledig. Prøv aria2 igjen uten å endre innstillingene.",
             "switch_port": "Prosessen kan ikke avsluttes trygt. Bruk port {{port}} bare som reserve, eller avslutt den motstridende prosessen selv.",
             "title": "Anbefalt gjenoppretting"
@@ -865,7 +865,7 @@
         "revealInFileStation": "Show in File Station",
         "nasFileUnavailable": "File access could not be authorized. Check the account and folder permissions.",
         "fileStationWindowBlocked": "The browser blocked the File Station window. Allow popups for this site and try again.",
-        "fnosHostRequired": "Åpne Motrix fra fnOS-skrivebordet eller mobilappen for å bruke denne filhandlingen.",
+        "fnosHostRequired": "Åpne FastDownload fra fnOS-skrivebordet eller mobilappen for å bruke denne filhandlingen.",
         "checkFileStatus": "Sjekk filstatus",
         "checkAllFiles": "Sjekk alle fullførte filer",
         "cancelFileCheck": "Avbryt filsjekk"
@@ -1327,7 +1327,7 @@
       "settings": "Innstillinger",
       "uninstall": "Avinstaller",
       "uninstallConfirm": "Avinstallere dette programtillegget? Dataene blir fjernet.",
-      "uninstallConfirmDesc": "Dette fjerner programtillegget og de lagrede innstillingene fra Motrix.",
+      "uninstallConfirmDesc": "Dette fjerner programtillegget og de lagrede innstillingene fra FastDownload.",
       "uninstallConfirmTitle": "Avinstallere {{name}}?",
       "viewIssue": "Vis problem",
       "operations": "Operations",
@@ -1610,7 +1610,7 @@
       "permissionsTitle": "Tillatelser",
       "refresh": "Se etter oppdateringer",
       "requires": "Krever Motrix {{range}}",
-      "restartRequired": "Oppdateringen er installert. Start Motrix på nytt for å fullføre aktiveringen.",
+      "restartRequired": "Oppdateringen er installert. Start FastDownload på nytt for å fullføre aktiveringen.",
       "revertToBundled": "Gå tilbake til den medfølgende versjonen",
       "updateAvailable": "Oppdatering tilgjengelig",
       "updateInstalled": "Oppdateringen er installert.",
@@ -1669,7 +1669,7 @@
   },
   "settings": {
     "about": {
-      "appIconAlt": "Motrix-appikon",
+      "appIconAlt": "FastDownload-appikon",
       "details": {
         "createdBy": "Laget av",
         "license": "Lisens",
@@ -1687,11 +1687,11 @@
       "tagline": "Før innhold går tapt, ta vare på det som virkelig betyr noe, og gi skjønnheten en plass i samlingen din.",
       "update": {
         "automaticChecks": "Se etter oppdateringer automatisk",
-        "automaticChecksDescription": "Når Motrix åpnes",
+        "automaticChecksDescription": "Når FastDownload åpnes",
         "automaticChecksError": "Kunne ikke lagre denne innstillingen",
-        "available": "Motrix {{version}} er tilgjengelig.",
+        "available": "FastDownload {{version}} er tilgjengelig.",
         "availableDescription": "Last ned nå, og velg når du vil starte på nytt og installere.",
-        "availableTitle": "Motrix {{version}} er tilgjengelig",
+        "availableTitle": "FastDownload {{version}} er tilgjengelig",
         "cancelled": "Nedlastingen av oppdateringen ble avbrutt.",
         "cancelledDescription": "Prøv nedlastingen igjen når du er klar.",
         "cancelledTitle": "Nedlasting avbrutt",
@@ -1704,19 +1704,19 @@
         "check": "Se etter oppdateringer",
         "checkAction": "Kontroller",
         "checking": "Kontrollerer…",
-        "checkingDescription": "Kontakter Motrix sin oppdateringstjeneste…",
+        "checkingDescription": "Kontakter FastDownload sin oppdateringstjeneste…",
         "checkingTitle": "Ser etter oppdateringer…",
         "download": "Last ned oppdatering",
-        "downloaded": "Motrix {{version}} er klar til installering.",
+        "downloaded": "FastDownload {{version}} er klar til installering.",
         "downloadedTitle": "Oppdateringen er klar til installering",
         "downloading": "Laster ned…",
         "downloadingDescription": "Du kan lukke dette vinduet. Nedlastingen fortsetter i bakgrunnen.",
-        "downloadingTitle": "Laster ned Motrix {{version}}",
+        "downloadingTitle": "Laster ned FastDownload {{version}}",
         "error": "Oppdateringen mislyktes: {{message}}",
         "errorDescription": "Kontroller tilkoblingen og prøv igjen.",
-        "errorTitle": "Kunne ikke oppdatere Motrix",
-        "idle": "Versjon {{version}} er installert. Se etter oppdateringer nå, eller la Motrix gjøre det ved oppstart.",
-        "idleTitle": "Hold Motrix oppdatert",
+        "errorTitle": "Kunne ikke oppdatere FastDownload",
+        "idle": "Versjon {{version}} er installert. Se etter oppdateringer nå, eller la FastDownload gjøre det ved oppstart.",
+        "idleTitle": "Hold FastDownload oppdatert",
         "restart": "Start på nytt og installer",
         "title": "Appoppdateringer",
         "unsupported": "Denne versjonen kan ikke oppdateres automatisk. Last ned den nyeste versjonen fra det offisielle nettstedet.",
@@ -1724,12 +1724,12 @@
         "managedDescription": "Denne pakkede Windows-utgaven oppdateres via den opprinnelige installasjonskilden. Oppdatering fra appen er ikke tilgjengelig.",
         "unsupportedTitle": "Automatiske oppdateringer er utilgjengelige",
         "upToDate": "Versjon {{version}} er den nyeste tilgjengelige utgaven.",
-        "upToDateTitle": "Motrix er oppdatert",
+        "upToDateTitle": "FastDownload er oppdatert",
         "installing": "Installerer…",
-        "installingDescription": "Forbereder oppdateringen. Motrix starter på nytt når den er klar.",
+        "installingDescription": "Forbereder oppdateringen. FastDownload starter på nytt når den er klar.",
         "manualDownload": "Last ned manuelt",
-        "manualInstall": "Last ned den nye versjonen, avslutt Motrix og erstatt den installerte appen.",
-        "manualCrossVolume": "Automatisk installasjon mellom disker er foreløpig utilgjengelig. Last ned den nye versjonen og erstatt Motrix manuelt."
+        "manualInstall": "Last ned den nye versjonen, avslutt FastDownload og erstatt den installerte appen.",
+        "manualCrossVolume": "Automatisk installasjon mellom disker er foreløpig utilgjengelig. Last ned den nye versjonen og erstatt FastDownload manuelt."
       },
       "version": "Versjon {{version}}",
       "webVersionNote": "Denne nettutgaven oppdateres av administratoren for installasjonen."
@@ -1787,11 +1787,11 @@
       "reduceMotion": "Reduser bevegelse",
       "reduceMotionDesc": "Bruk færre animasjoner i hele appen.",
       "hardwareAcceleration": "Maskinvareakselerasjon",
-      "hardwareAccelerationDesc": "Bruker grafikkortet for jevnere visning. Slå av hvis vinduet flimrer eller Motrix krasjer. Endringer trer i kraft når Motrix startes på nytt.",
+      "hardwareAccelerationDesc": "Bruker grafikkortet for jevnere visning. Slå av hvis vinduet flimrer eller FastDownload krasjer. Endringer trer i kraft når FastDownload startes på nytt.",
       "hardwareAccelerationRecoveryTitle": "Maskinvareakselerasjon er slått av",
-      "hardwareAccelerationRecoveryBody": "Motrix slo av maskinvareakselerasjon etter gjentatte skjermkrasj. Du kan slå den på igjen i Innstillinger → Utseende og starte Motrix på nytt.",
+      "hardwareAccelerationRecoveryBody": "FastDownload slo av maskinvareakselerasjon etter gjentatte skjermkrasj. Du kan slå den på igjen i Innstillinger → Utseende og starte FastDownload på nytt.",
       "runMode": "Vis appen i",
-      "runModeLaunch": "Når Motrix åpnes",
+      "runModeLaunch": "Når FastDownload åpnes",
       "runModeLinuxDesc": "Tilgjengelighet og aktivering av systemstatusfeltet avhenger av skrivebordsmiljøet.",
       "runModeStandard": "Dock og menylinje",
       "runModeStandardDesktop": "Åpne hovedvindu",
@@ -2059,7 +2059,7 @@
         "altUpload": "Opplasting",
         "autoSection": "Automatiske regler",
         "bandwidthPending": "Angi begge tilkoblingshastighetene for å ta i bruk denne grensen.",
-        "bandwidthUsed": "Motrix kan bruke opptil {{motrix}}%.",
+        "bandwidthUsed": "FastDownload kan bruke opptil {{motrix}}%.",
         "baseDownload": "Nedlasting",
         "unitFor": "Enhet for {{field}}",
         "baseSection": "Standardgrenser",
@@ -2122,8 +2122,8 @@
       }
     },
     "feedback": {
-      "appRestartBody": "Innstillingene er lagret. Start Motrix på nytt når det passer.",
-      "appRestartTitle": "Start Motrix på nytt for å ta i bruk innstillingene",
+      "appRestartBody": "Innstillingene er lagret. Start FastDownload på nytt når det passer.",
+      "appRestartTitle": "Start FastDownload på nytt for å ta i bruk innstillingene",
       "applyFailedBody": "Den lagrede konfigurasjonen beholdes. Kontroller appens logger og start den berørte tjenesten på nytt etter at problemet er løst.",
       "applyFailedTitle": "Innstillingene er lagret; noen endringer kunne ikke tas i bruk",
       "retrySync": "Prøv synkronisering igjen",
@@ -2142,7 +2142,7 @@
       "inAppNotifications": "Varsler i appen",
       "inAppNotificationsDesc": "Velg hvilke nedlastingsvarsler som skal vises. Appvarsler forblir på.",
       "launchAtStartup": "Åpne ved pålogging",
-      "launchAtStartupDesc": "Start Motrix automatisk når du logger på.",
+      "launchAtStartupDesc": "Start FastDownload automatisk når du logger på.",
       "linuxAutostartDesc": "Konfigurer oppstart ved innlogging i skrivebordsmiljøet ditt.",
       "linuxAutostartGuide": "Se oppsettsveiledningen",
       "lightweightMode": "Spar minne når vinduet er lukket",
@@ -2183,24 +2183,24 @@
         "masterSwitchDesc": "Approve each client before it can manage downloads."
       },
       "appimage": {
-        "desc": "Registrer dette Motrix-AppImage i skrivebordsmiljøet, slik at nettlesere og magnetlenker kan overføre nedlastinger til det.",
+        "desc": "Registrer dette FastDownload-AppImage i skrivebordsmiljøet, slik at nettlesere og magnetlenker kan overføre nedlastinger til det.",
         "enable": "Aktiver skrivebordsintegrasjon",
-        "movedHint": "Hvis du flytter AppImage mens Motrix er lukket, kan lenker slutte å starte appen inntil du starter Motrix én gang fra den nye plasseringen.",
+        "movedHint": "Hvis du flytter AppImage mens FastDownload er lukket, kan lenker slutte å starte appen inntil du starter FastDownload én gang fra den nye plasseringen.",
         "prompt": {
           "accept": "Integrer",
           "decline": "Ikke nå",
-          "detail": "Motrix legger til en skrivebordsoppføring og et ikon under brukerdatamappen og registrerer seg som behandler for motrix:-lenker, magnetlenker og .torrent-filer. Da kan nettleseren og Motrix-utvidelsen starte Motrix og overføre nedlastinger til det. Ingenting skrives utenfor hjemmemappen, og du kan angre dette fra Innstillinger.",
-          "message": "La dette Motrix-AppImage registrere seg i skrivebordsmiljøet?",
-          "title": "Integrere Motrix med skrivebordet?"
+          "detail": "FastDownload legger til en skrivebordsoppføring og et ikon under brukerdatamappen og registrerer seg som behandler for motrix:-lenker, magnetlenker og .torrent-filer. Da kan nettleseren og Motrix-utvidelsen starte FastDownload og overføre nedlastinger til det. Ingenting skrives utenfor hjemmemappen, og du kan angre dette fra Innstillinger.",
+          "message": "La dette FastDownload-AppImage registrere seg i skrivebordsmiljøet?",
+          "title": "Integrere FastDownload med skrivebordet?"
         },
         "remove": "Fjern skrivebordsintegrasjon",
         "status": {
-          "externalManaged": "Skrivebordsintegrasjonen leveres av en annen Motrix-installasjon.",
-          "failedDetail": "Motrix kunne ikke registrere seg som behandler for lenkene sine. Overføring fra nettleseren fungerer kanskje ikke før du aktiverer skrivebordsintegrasjonen på nytt.",
+          "externalManaged": "Skrivebordsintegrasjonen leveres av en annen FastDownload-installasjon.",
+          "failedDetail": "FastDownload kunne ikke registrere seg som behandler for lenkene sine. Overføring fra nettleseren fungerer kanskje ikke før du aktiverer skrivebordsintegrasjonen på nytt.",
           "failedTitle": "Skrivebordsintegrasjonen er ufullstendig",
           "healthy": "Integrert med dette skrivebordet.",
           "notIntegrated": "Ikke integrert med dette skrivebordet.",
-          "removeBlockedDetail": "Motrix kunne ikke trygt gjenopprette en bekreftet tidligere behandler og beholdt derfor skrivebordsoppføringen for å unngå en standardapp som ikke virker. Velg en annen standardapp i skrivebordsinnstillingene, og prøv deretter å fjerne integrasjonen igjen."
+          "removeBlockedDetail": "FastDownload kunne ikke trygt gjenopprette en bekreftet tidligere behandler og beholdt derfor skrivebordsoppføringen for å unngå en standardapp som ikke virker. Velg en annen standardapp i skrivebordsinnstillingene, og prøv deretter å fjerne integrasjonen igjen."
         },
         "title": "Skrivebordsintegrasjon"
       },
@@ -2233,7 +2233,7 @@
           "labelPlaceholder": "Etikett (valgfritt)"
         },
         "degradedPort": {
-          "description": "Portene 16802–16806 var utilgjengelige, så broen tok i bruk port {{port}}. Nettleserutvidelser finner den ikke ved å søke i standardområdet — koble sammen via native messaging, eller angi en fast port. Motrix CLI og den lokale native messaging-verten påvirkes ikke.",
+          "description": "Portene 16802–16806 var utilgjengelige, så broen tok i bruk port {{port}}. Nettleserutvidelser finner den ikke ved å søke i standardområdet — koble sammen via native messaging, eller angi en fast port. FastDownload CLI og den lokale native messaging-verten påvirkes ikke.",
           "title": "Broen kjører på en reserveport"
         },
         "disconnecting": "Kobler fra…",
@@ -2251,7 +2251,7 @@
         },
         "lastActive": "Sist aktiv",
         "masterSwitch": "Koble til nettleserutvidelser",
-        "masterSwitchDesc": "Send nedlastinger fra nettsider til Motrix med nettleserutvidelsen.",
+        "masterSwitchDesc": "Send nedlastinger fra nettsider til FastDownload med nettleserutvidelsen.",
         "pairToast": {
           "copyCode": "Kopier sammenkoblingskode",
           "deny": "Ikke tillat",
@@ -2264,7 +2264,7 @@
           "identityUnverifiedWarning": "Identiteten til denne utvidelsen kunne ikke bekreftes. Fortsett bare hvis du stoler på den.",
           "pairCode": "Sammenkoblingskode",
           "pairCodeHint": "Skriv inn denne koden i utvidelsen",
-          "title": "En {{browser}}-utvidelse vil koble til Motrix",
+          "title": "En {{browser}}-utvidelse vil koble til FastDownload",
           "claim": "Koble til med gjeldende konto",
           "claimDesc": "Utvidelsen vil bruke tillatelsene til denne kontoen. Skriv deretter inn paringskoden i utvidelsen for å fullføre.",
           "account": "Gjeldende konto: {{name}}"
@@ -2279,7 +2279,7 @@
         "pendingEmpty": "Start pairing in your extension.",
         "pairedTitle": "Tilkoblede utvidelser",
         "pairingStateDegraded": {
-          "description": "Motrix kunne ikke oppdatere registreringene for sammenkoblede utvidelser trygt. Eksisterende utvidelsesøkter er lukket, og ny tilgang er blokkert for denne kjøringen. Start Motrix på nytt for å prøve reparasjonen igjen; ikke stol på listen nedenfor før denne meldingen forsvinner.",
+          "description": "FastDownload kunne ikke oppdatere registreringene for sammenkoblede utvidelser trygt. Eksisterende utvidelsesøkter er lukket, og ny tilgang er blokkert for denne kjøringen. Start FastDownload på nytt for å prøve reparasjonen igjen; ikke stol på listen nedenfor før denne meldingen forsvinner.",
           "title": "Tilgang for utvidelser er midlertidig stengt"
         },
         "revoke": "Koble fra",
@@ -2306,7 +2306,7 @@
           "allow": "Tillat",
           "code": "Bekreftelseskode: {{code}}",
           "deny": "Ikke tillat",
-          "title": "{{name}} vil kobles sammen med Motrix"
+          "title": "{{name}} vil kobles sammen med FastDownload"
         },
         "pairUnavailable": "Denne sammenkoblingsforespørselen venter ikke lenger — kjør motrix pair på nytt.",
         "remote": {
@@ -2358,9 +2358,9 @@
             "permission": "Pakkebehandleren kan ikke skrive til den globale installasjonsplasseringen. Bruk en Node.js-versjonsbehandler eller et installasjonsprefiks brukeren kan skrive til; ikke bruk sudo.",
             "sandboxed": "Installering med ett klikk er utilgjengelig i denne sandkassepakken. Kopier kommandoen og kjør den i en terminal.",
             "timeout": "Installeringen tok for lang tid og ble stoppet. Kontroller nettverket og prøv igjen.",
-            "unknown": "Motrix kunne ikke kontrollere kommandolinjeverktøyet. Prøv igjen eller kjør den kopierte kommandoen manuelt.",
-            "unsupportedWeb": "Installering med ett klikk er bare tilgjengelig i skrivebordsappen. Kopier kommandoen og kjør den på Motrix-verten.",
-            "verifyFailed": "Installeringen ble fullført, men Motrix kunne ikke bekrefte den aktive motrix-programfilen."
+            "unknown": "FastDownload kunne ikke kontrollere kommandolinjeverktøyet. Prøv igjen eller kjør den kopierte kommandoen manuelt.",
+            "unsupportedWeb": "Installering med ett klikk er bare tilgjengelig i skrivebordsappen. Kopier kommandoen og kjør den på FastDownload-verten.",
+            "verifyFailed": "Installeringen ble fullført, men FastDownload kunne ikke bekrefte den aktive motrix-programfilen."
           },
           "status": {
             "checking": "Kontrollerer",
@@ -2372,7 +2372,7 @@
             "ready": "Klar til installering"
           },
           "successGuidance": "Åpne en ny terminal og kjør motrix --help.",
-          "title": "Motrix-kommandolinjeverktøy"
+          "title": "FastDownload-kommandolinjeverktøy"
         }
       },
       "description": "Nettlesere, standardapper og verktøy",
@@ -2383,12 +2383,12 @@
           "env": "MOTRIX_FFMPEG_BIN",
           "manual": "Egendefinert sti",
           "path": "Systemets PATH",
-          "userData": "Motrix-datamappe"
+          "userData": "FastDownload-datamappe"
         },
         "desc": "Slår sammen eller konverterer mediefiler.",
-        "desktopSavedHint": "Nye medienedlastinger leser den lagrede stien. Start Motrix på nytt slik at aktive programtillegg oppdager endringen.",
+        "desktopSavedHint": "Nye medienedlastinger leser den lagrede stien. Start FastDownload på nytt slik at aktive programtillegg oppdager endringen.",
         "detection": {
-          "copyManagedPath": "Kopier Motrix sin FFmpeg-sti",
+          "copyManagedPath": "Kopier FastDownload sin FFmpeg-sti",
           "editCustomPath": "Rediger egendefinert FFmpeg-sti",
           "finishEditingCustomPath": "Fullfør redigering av egendefinert FFmpeg-sti",
           "location": "Kontrollert plassering",
@@ -2424,7 +2424,7 @@
           "bytes": "{{received}} / {{total}} byte",
           "directory": "Installasjonsmappe: {{path}}",
           "detectionRefreshFailed": "Kunne ikke oppdatere FFmpeg-gjenkjenningen. Klikk på Oppdater igjen.",
-          "restartPluginHint": "Start Motrix på nytt slik at aktive programtillegg oppdager installasjonen.",
+          "restartPluginHint": "Start FastDownload på nytt slik at aktive programtillegg oppdager installasjonen.",
           "phases": {
             "idle": "Forbereder nedlasting…",
             "metadata": "Ser etter FFmpeg-utgivelsen…",
@@ -2451,7 +2451,7 @@
         "opTimeoutSecDesc": "60–3 600 sekunder per operasjon.",
         "pipelineUnavailable": "Støtte for medienedlasting er utilgjengelig.",
         "refresh": "Oppdater",
-        "restartHint": "Lagret. Start Motrix på nytt slik at aktive programtillegg oppdager endringene.",
+        "restartHint": "Lagret. Start FastDownload på nytt slik at aktive programtillegg oppdager endringene.",
         "savedTitle": "FFmpeg-innstillingene er lagret",
         "stagingMB": "Grense for midlertidige filer (MB)",
         "stagingMBDesc": "Gjelder per tillegg og per oppgave.",
@@ -2472,7 +2472,7 @@
           "refresh": "Re-detect yt-dlp",
           "pendingPath": "Lagre for å sjekke den nye stien.",
           "binaryPath": "yt-dlp path",
-          "binaryPathDesc": "La feltet stå tomt for å la Motrix finne yt-dlp automatisk.",
+          "binaryPathDesc": "La feltet stå tomt for å la FastDownload finne yt-dlp automatisk.",
           "binaryPathPlaceholder": "Finn automatisk",
           "format": "Nedlastingsformat",
           "formatPresets": {
@@ -2507,16 +2507,16 @@
         "associationStatusLabelLinux": "Gjeldende status for fil- og lenketilknytninger i Linux",
         "associationUnavailable": "Kunne ikke bekrefte",
         "defaultAssociationsLinux": "Fil- og lenketilknytninger i Linux",
-        "defaultAssociationsLinuxAppImageDesc": "Bruk Skrivebordsintegrasjon nedenfor for å registrere eller fjerne dette AppImage trygt. Motrix gjenoppretter bekreftede tidligere behandlere før skrivebordsoppføringen slettes.",
+        "defaultAssociationsLinuxAppImageDesc": "Bruk Skrivebordsintegrasjon nedenfor for å registrere eller fjerne dette AppImage trygt. FastDownload gjenoppretter bekreftede tidligere behandlere før skrivebordsoppføringen slettes.",
         "defaultAssociationsLinuxCheckingDesc": "Kontrollerer denne Linux-pakken og gjeldende skrivebordstilknytninger…",
-        "defaultAssociationsLinuxDesc": "Motrix kan sette seg selv som standard for .torrent når det er installert som deb- eller rpm-pakke. Magnetendringer trer i kraft når du bruker innstillingene i denne dialogen.",
-        "defaultAssociationsLinuxSandboxDesc": "Denne pakken registrerer Motrix som behandler, men skrivebordsmiljøet velger standardappen. Hvis pakken fjernes, gjenopprettes ikke nødvendigvis den tidligere standardappen automatisk.",
+        "defaultAssociationsLinuxDesc": "FastDownload kan sette seg selv som standard for .torrent når det er installert som deb- eller rpm-pakke. Magnetendringer trer i kraft når du bruker innstillingene i denne dialogen.",
+        "defaultAssociationsLinuxSandboxDesc": "Denne pakken registrerer FastDownload som behandler, men skrivebordsmiljøet velger standardappen. Hvis pakken fjernes, gjenopprettes ikke nødvendigvis den tidligere standardappen automatisk.",
         "defaultAssociationsLinuxUnavailableDesc": "Status for skrivebordstilknytninger er ikke tilgjengelig fra dette appmiljøet.",
         "defaultAssociationsWindows": "Standardapp for torrenter og magnetlenker",
-        "defaultAssociationsWindowsDesc": "Velg Motrix for .torrent-filer og magnetlenker i Windows-innstillingene. Krever en installert kopi av Motrix.",
+        "defaultAssociationsWindowsDesc": "Velg FastDownload for .torrent-filer og magnetlenker i Windows-innstillingene. Krever en installert kopi av FastDownload.",
         "linuxActionFailed": "Kunne ikke oppdatere standardappen i Linux. Kontroller innstillingene for skrivebordsmiljøet.",
         "linuxActionFallback": "Automatisk oppsett er ikke tilgjengelig for denne pakken. Oppsettveiledningen ble åpnet i stedet.",
-        "linuxActionSet": "Motrix er nå standard for .torrent-filer.",
+        "linuxActionSet": "FastDownload er nå standard for .torrent-filer.",
         "linuxPackage": {
           "appimage": "AppImage",
           "flatpak": "Flatpak",
@@ -2527,17 +2527,17 @@
         "linuxPackageDetected": "Pakke: {{package}}",
         "magnetLinks": "Magnetlenker",
         "openWindowsSettings": "Åpne Windows-innstillinger",
-        "protocolMagnet": "Åpne magnetlenker med Motrix",
+        "protocolMagnet": "Åpne magnetlenker med FastDownload",
         "protocolMagnetAppImageDesc": "Tas i bruk umiddelbart etter lagring når Skrivebordsintegrasjon er aktivert.",
         "protocolMagnetApplyFailed": "Innstillingen ble lagret, men skrivebordstilknytningen kunne ikke endres. Velg standardappen i systeminnstillingene.",
-        "protocolMagnetDesc": "Åpne magnetlenker fra nettleseren i Motrix.",
-        "protocolMagnetSandboxDesc": "Motrix ber om endringen når du lagrer, men sandkassen eller skrivebordsmiljøet kan kreve at du velger standardappen manuelt.",
+        "protocolMagnetDesc": "Åpne magnetlenker fra nettleseren i FastDownload.",
+        "protocolMagnetSandboxDesc": "FastDownload ber om endringen når du lagrer, men sandkassen eller skrivebordsmiljøet kan kreve at du velger standardappen manuelt.",
         "repairLinuxAssociations": "Reparer tilknytninger",
         "setTorrentDefaultLinux": "Sett som standard for .torrent",
         "title": "Standardapp",
-        "torrentAssociation": "Åpne .torrent-filer med Motrix",
-        "torrentAssociationDesc": "Dobbeltklikk på en .torrent-fil for å åpne den i Motrix.",
-        "torrentAssociationMacDesc": "I Finder høyreklikker du på en .torrent-fil → Vis info → Åpne med → velg Motrix → Endre alle…",
+        "torrentAssociation": "Åpne .torrent-filer med FastDownload",
+        "torrentAssociationDesc": "Dobbeltklikk på en .torrent-fil for å åpne den i FastDownload.",
+        "torrentAssociationMacDesc": "I Finder høyreklikker du på en .torrent-fil → Vis info → Åpne med → velg FastDownload → Endre alle…",
         "torrentFiles": ".torrent-filer",
         "viewLinuxInstructions": "Vis oppsettstrinn"
       }
@@ -2640,11 +2640,11 @@
     },
     "portable": {
       "title": "Portable mode",
-      "startupError": "Motrix could not open its portable data directory. Check that the data folder beside Motrix.exe is writable and that no external profile override is set. Motrix has not switched to the system profile.",
+      "startupError": "FastDownload could not open its portable data directory. Check that the data folder beside FastDownload.exe is writable and that no external profile override is set. FastDownload has not switched to the system profile.",
       "integrationUnavailable": "Portable mode keeps system settings unchanged. Startup registration, file associations, and system tool installation are unavailable.",
-      "browserDescription": "The local bridge remains available while Motrix is running. Portable mode does not register a browser launcher or change existing browser integration.",
-      "updateDescription": "Download the Windows ZIP, exit Motrix, and move the entire data folder to the new version. Portable mode never runs the installer.",
-      "recoveryError": "Portable data could not be recovered safely. Keep the data folder and check the logs and directory permissions before retrying. Motrix has stopped without using the system profile.",
+      "browserDescription": "The local bridge remains available while FastDownload is running. Portable mode does not register a browser launcher or change existing browser integration.",
+      "updateDescription": "Download the Windows ZIP, exit FastDownload, and move the entire data folder to the new version. Portable mode never runs the installer.",
+      "recoveryError": "Portable data could not be recovered safely. Keep the data folder and check the logs and directory permissions before retrying. FastDownload has stopped without using the system profile.",
       "enginePathDescription": "Portable mode manages engine state inside the data folder for the current application location."
     },
     "nas": {
@@ -2736,9 +2736,9 @@
       "duplicate": {
         "active-info-hash": "{{name}} er allerede aktiv. aria2 kan ikke kjøre det samme torrentinnholdet to ganger samtidig.",
         "createCopy": "Opprett separat kopi",
-        "existing-files": "{{name}} finnes allerede på dette målet, men oppgaveregistreringen er utilgjengelig. Motrix vil ikke overskrive den.",
+        "existing-files": "{{name}} finnes allerede på dette målet, men oppgaveregistreringen er utilgjengelig. FastDownload vil ikke overskrive den.",
         "filesOnDisk": "Torrentfiler",
-        "selection-mismatch": "{{name}} bruker samme mål med et annet filvalg. Motrix vil ikke overskrive den eller opprette en kopi med nytt navn uten å varsle.",
+        "selection-mismatch": "{{name}} bruker samme mål med et annet filvalg. FastDownload vil ikke overskrive den eller opprette en kopi med nytt navn uten å varsle.",
         "showExisting": "Vis eksisterende oppgave",
         "title": "Denne torrenten finnes allerede"
       },
@@ -2874,7 +2874,7 @@
         "resumePathInvalid": "Den delvise filen er beholdt fordi den lagrede utdatastien er ugyldig.",
         "resumeRangeUnsupported": "Den delvise filen er beholdt fordi serveren ikke støtter trygg gjenopptakelse med byteområder.",
         "resumeSourceChanged": "Den delvise filen er beholdt fordi den eksterne filen har blitt endret siden nedlastingen startet.",
-        "resumeValidationFailed": "Den delvise filen er beholdt fordi Motrix ikke kunne bekrefte at den eksterne filen er uendret.",
+        "resumeValidationFailed": "Den delvise filen er beholdt fordi FastDownload ikke kunne bekrefte at den eksterne filen er uendret.",
         "torrentMetaMissing": "Kan ikke gjenopprette denne BitTorrent-oppgaven: metadatafilen .torrent mangler. Fjern oppgaven og legg den til på nytt.",
         "portableExternalPath": "This task uses a location outside the portable folder. The application moved or the original directory is unavailable. Check the download location before retrying."
       },
@@ -2901,7 +2901,7 @@
       "locate": "Find existing files…",
       "recheck": "Check files…",
       "moveDescription": "Choose a new folder for your downloaded files. Seeding pauses while they move.",
-      "locateDescription": "Choose where your downloaded files are now. Motrix will check them so you can continue seeding.",
+      "locateDescription": "Choose where your downloaded files are now. FastDownload will check them so you can continue seeding.",
       "recheckDescription": "Check that your downloaded files are complete. This will not change the files or download them again.",
       "directory": "Folder",
       "name": "File or folder name",
@@ -2921,8 +2921,8 @@
         "busy": "Another file operation is still running. Please wait for it to finish.",
         "destination": "Choose a different folder or file name. The location may already contain these files or be inside the current folder.",
         "conflict": "Another download is using these files. Open that task to change their location.",
-        "engine": "Motrix could not stop this task. Please try again.",
-        "failed": "Motrix could not access or move the files. Check the folder, available space, and permission to use it.",
+        "engine": "FastDownload could not stop this task. Please try again.",
+        "failed": "FastDownload could not access or move the files. Check the folder, available space, and permission to use it.",
         "cancelled": "Check cancelled."
       }
     }
@@ -3043,9 +3043,9 @@
     "perSecond": "{{value}}/s"
   },
   "protocol": {
-    "title": "Motrix",
+    "title": "FastDownload",
     "deprecatedScheme": "Protokollen mo:// er avviklet. Bruk motrix://.",
-    "deprecatedCommand": "Denne lenkehandlingen er avviklet. Bruk kontrollene i Motrix.",
+    "deprecatedCommand": "Denne lenkehandlingen er avviklet. Bruk kontrollene i FastDownload.",
     "unsupportedCommand": "Denne lenkekommandoen støttes ikke.",
     "unsupportedParameters": "Lenken inneholder parametere som ikke støttes. Ingenting ble åpnet eller endret.",
     "invalidLink": "Denne Motrix-lenken er ugyldig.",
@@ -3084,13 +3084,13 @@
     "retry": "Migrate remaining",
     "viewTasks": "View downloads",
     "freshDownload": "Download again…",
-    "freshDescription": "Choose where to save the new download. Motrix will create a separate folder and open the download form for you to confirm. It will start from the beginning and leave your old files untouched.",
+    "freshDescription": "Choose where to save the new download. FastDownload will create a separate folder and open the download form for you to confirm. It will start from the beginning and leave your old files untouched.",
     "freshDestination": "Choose where to save the new download",
     "chooseDestination": "Choose another location…",
     "requestSettingsHelp": "For gamle informasjonskapselfiler angir du den nødvendige Cookie-headeren. For HTTP-brukernavn og -passord angir du en tilsvarende Authorization-header. Angi proxyens påloggingsinformasjon i proxy-URL-en.",
     "unsupportedOptions": "Alternativer som ikke støttes: {{options}}",
     "ignoredOptions": "Alternativer som ikke støttes, er utelatt: {{options}}",
-    "currentProxyDescription": "Migrerte nedlastinger bruker de gjeldende proxyinnstillingene for nedlasting i Motrix. Gamle proxyinnstillinger beholdes ikke.",
+    "currentProxyDescription": "Migrerte nedlastinger bruker de gjeldende proxyinnstillingene for nedlasting i FastDownload. Gamle proxyinnstillinger beholdes ikke.",
     "requestOptions": "Lagrede forespørselsinnstillinger: {{options}}",
     "requestSettingsDescription": "De gamle forespørselsinnstillingene ble ikke kopiert. Skriv dem inn på nytt under Avansert før du laster ned til en ny mappe.",
     "reconfigureDownload": "Konfigurer på nytt og last ned…",
@@ -3113,14 +3113,14 @@
       "commit-failed": "Import failed. You can try again."
     },
     "errors": {
-      "pageUnavailable": "Migration couldn’t open. Restart Motrix and try again. Downloads already imported are kept.",
+      "pageUnavailable": "Migration couldn’t open. Restart FastDownload and try again. Downloads already imported are kept.",
       "failed": "The operation couldn’t be completed. Please try again.",
       "consentRequired": "Accept the agreement before opening migration.",
       "invalidSource": "No Motrix v1 data was found here. Choose its original data folder.",
       "unsafeSource": "This data folder can’t be read safely. Choose the original Motrix v1 folder.",
       "unsafeBackup": "A safe backup couldn’t be created, so importing has stopped.",
       "tooLarge": "This task list is too large to import.",
-      "tooManySources": "Too many folders have been opened. Restart Motrix and try again.",
+      "tooManySources": "Too many folders have been opened. Restart FastDownload and try again.",
       "sourceNotAuthorized": "Select the old data folder using the folder picker.",
       "expiredPreview": "This task list needs refreshing. Check again before importing.",
       "changedSource": "The old task data has changed. Check again before importing.",
@@ -3134,8 +3134,8 @@
       "metadataRequired": "Choose this task’s original torrent file first.",
       "unsafePath": "Choose a folder you can access.",
       "mirrorsUnsupported": "This task uses multiple download links. Copy the link you want to use and add a new download.",
-      "stopping": "Motrix is closing. Reopen it to continue importing.",
-      "desktopOnly": "Open migration in the Motrix desktop app.",
+      "stopping": "FastDownload is closing. Reopen it to continue importing.",
+      "desktopOnly": "Open migration in the FastDownload desktop app.",
       "metadataMismatch": "This torrent does not match the old task. Choose its original torrent file.",
       "checkpointUnavailable": "This version can’t resume the old files. You can download again in a new folder.",
       "activationSourceMissing": "Some original task information is missing. Download again in a new folder.",
@@ -3144,7 +3144,7 @@
       "payloadMissing": "Some original files are missing, including files previously left unselected. All are needed to resume this task. Download again in a new folder.",
       "payloadUnsafe": "The original files can’t be updated safely because of file links or permissions. Keep them and download again in a new folder.",
       "controlRequired": "The saved download progress is missing. Download again in a new folder.",
-      "activationUncertain": "Motrix couldn’t safely resume this task. The original files are protected. You can download again in a new folder.",
+      "activationUncertain": "FastDownload couldn’t safely resume this task. The original files are protected. You can download again in a new folder.",
       "httpContentChanged": "De nedlastede dataene er forskjellige fra serverinnholdet.",
       "httpRangeUnsupported": "Serveren støtter ikke de nødvendige byteområdene.",
       "httpValidatorRequired": "Serveren oppgir ingen pålitelig identifikator for ressursversjonen.",
@@ -3159,7 +3159,7 @@
     "chooseTorrent": "Choose torrent…",
     "torrentFile": "Torrent file",
     "verifyAndContinue": "Kontroller og fortsett",
-    "verifyDescription": "Motrix will verify the original files, then continue with your previous file selection. While downloading, it may upload data and write shared pieces to unselected files. It won’t seed automatically when finished.",
+    "verifyDescription": "FastDownload will verify the original files, then continue with your previous file selection. While downloading, it may upload data and write shared pieces to unselected files. It won’t seed automatically when finished.",
     "authorizeOriginalDirectory": "Choose the original download folder",
     "verifyReady": "Verify your existing files to continue this download, or start again in a new folder.",
     "trackersReadOnly": "This download keeps its original trackers. They can’t be changed here.",
@@ -3175,7 +3175,7 @@
       },
       "pathUnavailable": "Download location unavailable",
       "footerNote": "Imported tasks will stay paused.",
-      "introduction": "Choose the downloads you’d like to add to Motrix.",
+      "introduction": "Choose the downloads you’d like to add to FastDownload.",
       "selectionTitle": "Choose what to migrate",
       "searchEmpty": "No matching downloads.",
       "resultEmptyTitle": "No new downloads",
@@ -3235,7 +3235,7 @@
       }
     },
     "importSelected": "Migrate",
-    "httpResumeDescription": "Motrix sammenligner alle nedlastede områder med serveren og fortsetter deretter i den opprinnelige mappen. Kontrollen overfører områdene på nytt; lagrede forespørselsinnstillinger forblir i minnet.",
+    "httpResumeDescription": "FastDownload sammenligner alle nedlastede områder med serveren og fortsetter deretter i den opprinnelige mappen. Kontrollen overfører områdene på nytt; lagrede forespørselsinnstillinger forblir i minnet.",
     "httpVerifying": "Forbereder eller kontrollerer…",
     "httpOriginalFilesKept": "De eksisterende filene ble beholdt."
   },

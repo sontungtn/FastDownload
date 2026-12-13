@@ -30,7 +30,7 @@
         "rangeNotSatisfiable": "ادامهٔ دانلود ناموفق بود؛ دانلود را از ابتدا شروع کنید",
         "transientFailure": "دانلود پس از چند تلاش ناموفق بود: {{detail}}",
         "unsupportedEncryption": "محتوای محافظت‌شده با DRM قابل دانلود نیست",
-        "unsupportedKind": "دانلودهای {{kind}} در این نسخهٔ Motrix پشتیبانی نمی‌شوند",
+        "unsupportedKind": "دانلودهای {{kind}} در این نسخهٔ FastDownload پشتیبانی نمی‌شوند",
         "unsupportedLive": "پخش زنده قابل دانلود نیست",
         "unsupportedMaster": "افزونه فهرست پخش اصلی را فرستاد؛ فهرست یک کیفیت مشخص لازم است"
       }
@@ -121,7 +121,7 @@
     "viewOptions": "گزینه‌های نمایش",
     "openFileTitle": "Select a file",
     "saveFileTitle": "Save a file",
-    "fileDescription": "Browse files on the Motrix server.",
+    "fileDescription": "Browse files on the FastDownload server.",
     "selectFile": "Select file",
     "saveFile": "Use this filename",
     "files": "Files and folders",
@@ -193,14 +193,14 @@
   },
   "menu": {
     "app": {
-      "about": "دربارهٔ Motrix",
+      "about": "دربارهٔ FastDownload",
       "checkForUpdates": "بررسی به‌روزرسانی‌ها",
-      "hide": "پنهان کردن Motrix",
+      "hide": "پنهان کردن FastDownload",
       "hideOthers": "پنهان کردن سایر برنامه‌ها",
       "preferences": "تنظیمات…",
-      "quit": "خروج از Motrix",
-      "show": "نمایش Motrix",
-      "title": "Motrix",
+      "quit": "خروج از FastDownload",
+      "show": "نمایش FastDownload",
+      "title": "FastDownload",
       "unhide": "نمایش همه"
     },
     "edit": {
@@ -277,7 +277,7 @@
       "viewTask": "مشاهدهٔ کار"
     },
     "dnsFallback": {
-      "body": "Motrix نتوانست به سرور DNS دسترسی پیدا کند، بنابراین برای این نشست از DNS سیستم استفاده می‌کند.",
+      "body": "FastDownload نتوانست به سرور DNS دسترسی پیدا کند، بنابراین برای این نشست از DNS سیستم استفاده می‌کند.",
       "title": "{{name}} با DNS سیستم دوباره امتحان شد"
     },
     "engineCompatibility": {
@@ -303,7 +303,7 @@
   "onboarding": {
     "disclaimer": {
       "agree": "موافقت و ادامه",
-      "body": "Motrix فقط مدیریت دانلود را فراهم می‌کند. این برنامه محتوای قابل دانلود را ارائه، ذخیره، میزبانی یا پیشنهاد نمی‌کند. باید مطمئن شوید هر محتوایی که از طریق Motrix به آن دسترسی دارید، استفاده می‌کنید یا به اشتراک می‌گذارید، مجوز قانونی دارد و با قوانین حق نشر و سایر قوانین مربوط سازگار است. مسئولیت هر پیامد ناشی از دانلود، استفاده یا اشتراک‌گذاری محتوا با شماست. با انتخاب «موافقت و ادامه»، تأیید می‌کنید که این اطلاعیه را خوانده‌اید و متوجه شده‌اید.",
+      "body": "FastDownload فقط مدیریت دانلود را فراهم می‌کند. این برنامه محتوای قابل دانلود را ارائه، ذخیره، میزبانی یا پیشنهاد نمی‌کند. باید مطمئن شوید هر محتوایی که از طریق FastDownload به آن دسترسی دارید، استفاده می‌کنید یا به اشتراک می‌گذارید، مجوز قانونی دارد و با قوانین حق نشر و سایر قوانین مربوط سازگار است. مسئولیت هر پیامد ناشی از دانلود، استفاده یا اشتراک‌گذاری محتوا با شماست. با انتخاب «موافقت و ادامه»، تأیید می‌کنید که این اطلاعیه را خوانده‌اید و متوجه شده‌اید.",
       "highlights": {
         "authorized": "مجوز قانونی دارد",
         "downloadManagement": "فقط مدیریت دانلود را فراهم می‌کند",
@@ -521,32 +521,32 @@
             "rpc": "درگاه RPC"
           },
           "communication": {
-            "ready": "Motrix می‌تواند با aria2 ارتباط برقرار کند."
+            "ready": "FastDownload می‌تواند با aria2 ارتباط برقرار کند."
           },
           "confirmForce": {
             "action": "توقف اجباری و بازیابی",
-            "description": "PID {{pid}} با فایل اجرایی همراه Motrix، رمز محرمانهٔ خصوصی RPC و مسیرهای داده مطابقت دارد. فوراً متوقف می‌شود، سپس aria2 روی درگاه RPC متعلق به Motrix دوباره راه‌اندازی می‌شود.",
+            "description": "PID {{pid}} با فایل اجرایی همراه FastDownload، رمز محرمانهٔ خصوصی RPC و مسیرهای داده مطابقت دارد. فوراً متوقف می‌شود، سپس aria2 روی درگاه RPC متعلق به FastDownload دوباره راه‌اندازی می‌شود.",
             "title": "فرایند باقی‌ماندهٔ aria2 به‌اجبار متوقف شود؟"
           },
           "copied": "کپی شد",
           "copy": "کپی اطلاعات عیب‌یابی",
           "copyFailed": "کپی اطلاعات عیب‌یابی ممکن نشد. دوباره تلاش کنید.",
           "currentStatus": "وضعیت فعلی",
-          "description": "موتور را بررسی کنید، فرایندی را که از درگاه RPC متعلق به Motrix استفاده می‌کند شناسایی کنید و با روش ایمن بازیابی کنید.",
+          "description": "موتور را بررسی کنید، فرایندی را که از درگاه RPC متعلق به FastDownload استفاده می‌کند شناسایی کنید و با روش ایمن بازیابی کنید.",
           "details": "جزئیات عیب‌یابی",
           "fallback": {
-            "available": "درگاه پیش‌فرض Motrix، {{port}}، آزاد است و اکنون می‌توان آن را بازگرداند.",
-            "blocked": "فرایند PID {{pid}} ({{name}}) از درگاه پیش‌فرض {{port}} استفاده می‌کند، اما Motrix نمی‌تواند مالکیت آن را تأیید کند. فرایند متوقف نخواهد شد.",
+            "available": "درگاه پیش‌فرض FastDownload، {{port}}، آزاد است و اکنون می‌توان آن را بازگرداند.",
+            "blocked": "فرایند PID {{pid}} ({{name}}) از درگاه پیش‌فرض {{port}} استفاده می‌کند، اما FastDownload نمی‌تواند مالکیت آن را تأیید کند. فرایند متوقف نخواهد شد.",
             "confirm": {
               "action": "توقف و بازگرداندن درگاه {{port}}",
-              "description": "PID {{pid}} به‌عنوان فرایند باقی‌ماندهٔ aria2 متعلق به Motrix تأیید شده است. متوقف می‌شود، درگاه پیش‌فرض {{port}} ذخیره می‌شود و aria2 دوباره راه‌اندازی می‌شود.",
+              "description": "PID {{pid}} به‌عنوان فرایند باقی‌ماندهٔ aria2 متعلق به FastDownload تأیید شده است. متوقف می‌شود، درگاه پیش‌فرض {{port}} ذخیره می‌شود و aria2 دوباره راه‌اندازی می‌شود.",
               "title": "فرایند باقی‌مانده متوقف و درگاه {{port}} بازگردانده شود؟"
             },
-            "restore": "بازگرداندن درگاه پیش‌فرض Motrix، {{port}}",
-            "restoredDefault": "درگاه RPC پیش‌فرض Motrix، {{port}}، بازگردانده شد.",
-            "restoring": "در حال بازگرداندن درگاه پیش‌فرض Motrix، {{port}}…",
-            "unidentified": "شناسایی فرایندی که از درگاه پیش‌فرض {{port}} استفاده می‌کند ممکن نشد. Motrix همچنان از درگاه فعلی استفاده خواهد کرد.",
-            "verifiedOrphan": "فرایند باقی‌مانده و تأییدشدهٔ aria2 متعلق به Motrix (PID {{pid}}) از درگاه پیش‌فرض {{port}} استفاده می‌کند. Motrix می‌تواند پیش از بازگرداندن درگاه، آن را به‌طور ایمن متوقف کند."
+            "restore": "بازگرداندن درگاه پیش‌فرض FastDownload، {{port}}",
+            "restoredDefault": "درگاه RPC پیش‌فرض FastDownload، {{port}}، بازگردانده شد.",
+            "restoring": "در حال بازگرداندن درگاه پیش‌فرض FastDownload، {{port}}…",
+            "unidentified": "شناسایی فرایندی که از درگاه پیش‌فرض {{port}} استفاده می‌کند ممکن نشد. FastDownload همچنان از درگاه فعلی استفاده خواهد کرد.",
+            "verifiedOrphan": "فرایند باقی‌مانده و تأییدشدهٔ aria2 متعلق به FastDownload (PID {{pid}}) از درگاه پیش‌فرض {{port}} استفاده می‌کند. FastDownload می‌تواند پیش از بازگرداندن درگاه، آن را به‌طور ایمن متوقف کند."
           },
           "features": {
             "none": "گزارش نشده",
@@ -568,25 +568,25 @@
             "occupied": "{{port}} (در حال استفاده)"
           },
           "process": {
-            "current_app": "PID {{pid}} ({{name}})، تحت مدیریت Motrix",
+            "current_app": "PID {{pid}} ({{name}})، تحت مدیریت FastDownload",
             "external_aria2": "PID {{pid}} ({{name}})، مالکیت تأیید نشده؛ متوقف نخواهد شد",
             "none": "تداخلی در درگاه وجود ندارد",
             "other": "PID {{pid}} ({{name}})، مالکیت تأیید نشده؛ متوقف نخواهد شد",
             "unidentified": "شناسایی نشده؛ متوقف نخواهد شد",
             "unknown": "PID {{pid}}، شناسایی نشده؛ متوقف نخواهد شد",
-            "verified_orphan": "PID {{pid}} ({{name}})، فرایند باقی‌ماندهٔ Motrix تأیید شده؛ توقف آن ایمن است"
+            "verified_orphan": "PID {{pid}} ({{name}})، فرایند باقی‌ماندهٔ FastDownload تأیید شده؛ توقف آن ایمن است"
           },
           "reason": {
             "binary_unavailable": "فایل اجرایی aria2 همراه برنامه موجود نیست یا در دسترس نیست.",
-            "health_check_failed": "aria2 دیگر به Motrix پاسخ نمی‌دهد.",
-            "port_in_use": "درگاه RPC متعلق به Motrix اشغال است، بنابراین موتور aria2 راه‌اندازی نشد.",
-            "rpc_unavailable": "موتور aria2 شروع شد، اما اتصال‌های RPC متعلق به Motrix را نپذیرفت.",
+            "health_check_failed": "aria2 دیگر به FastDownload پاسخ نمی‌دهد.",
+            "port_in_use": "درگاه RPC متعلق به FastDownload اشغال است، بنابراین موتور aria2 راه‌اندازی نشد.",
+            "rpc_unavailable": "موتور aria2 شروع شد، اما اتصال‌های RPC متعلق به FastDownload را نپذیرفت.",
             "spawn_failed": "ساخت فرایند aria2 ممکن نشد.",
             "unexpected_exit": "موتور aria2 به‌طور غیرمنتظره متوقف شد.",
             "unknown": "راه‌اندازی موتور aria2 به دلیلی نامشخص ممکن نشد."
           },
           "recommendation": {
-            "force_terminate": "تأیید شده است که این فرایند متعلق به Motrix است. PID {{pid}} را به‌اجبار متوقف کنید، سپس aria2 را روی درگاه RPC متعلق به Motrix، {{rpcPort}}، دوباره راه‌اندازی کنید.",
+            "force_terminate": "تأیید شده است که این فرایند متعلق به FastDownload است. PID {{pid}} را به‌اجبار متوقف کنید، سپس aria2 را روی درگاه RPC متعلق به FastDownload، {{rpcPort}}، دوباره راه‌اندازی کنید.",
             "retry": "درگاه آزاد است. بدون تغییر تنظیمات، اجرای aria2 را دوباره امتحان کنید.",
             "switch_port": "پایان دادن ایمن به فرایند ممکن نیست. فقط به‌عنوان راه جایگزین از درگاه {{port}} استفاده کنید، یا خودتان فرایند متداخل را ببندید.",
             "title": "روش بازیابی پیشنهادی"
@@ -865,7 +865,7 @@
         "revealInFileStation": "Show in File Station",
         "nasFileUnavailable": "File access could not be authorized. Check the account and folder permissions.",
         "fileStationWindowBlocked": "The browser blocked the File Station window. Allow popups for this site and try again.",
-        "fnosHostRequired": "برای استفاده از این عملیات فایل، Motrix را از دسکتاپ fnOS یا برنامهٔ موبایل باز کنید.",
+        "fnosHostRequired": "برای استفاده از این عملیات فایل، FastDownload را از دسکتاپ fnOS یا برنامهٔ موبایل باز کنید.",
         "checkFileStatus": "بررسی وضعیت فایل",
         "checkAllFiles": "بررسی همه فایل‌های تکمیل‌شده",
         "cancelFileCheck": "لغو بررسی فایل‌ها"
@@ -1327,7 +1327,7 @@
       "settings": "تنظیمات",
       "uninstall": "حذف نصب",
       "uninstallConfirm": "این افزونه حذف نصب شود؟ داده‌های آن حذف خواهند شد.",
-      "uninstallConfirmDesc": "افزونه و تنظیمات ذخیره‌شدهٔ آن از Motrix حذف می‌شوند.",
+      "uninstallConfirmDesc": "افزونه و تنظیمات ذخیره‌شدهٔ آن از FastDownload حذف می‌شوند.",
       "uninstallConfirmTitle": "{{name}} حذف نصب شود؟",
       "viewIssue": "مشاهدهٔ مشکل",
       "operations": "Operations",
@@ -1610,7 +1610,7 @@
       "permissionsTitle": "مجوزها",
       "refresh": "بررسی به‌روزرسانی‌ها",
       "requires": "نیازمند Motrix {{range}}",
-      "restartRequired": "به‌روزرسانی نصب شد. برای تکمیل اعمال آن، Motrix را دوباره راه‌اندازی کنید.",
+      "restartRequired": "به‌روزرسانی نصب شد. برای تکمیل اعمال آن، FastDownload را دوباره راه‌اندازی کنید.",
       "revertToBundled": "بازگشت به نسخهٔ همراه برنامه",
       "updateAvailable": "به‌روزرسانی موجود است",
       "updateInstalled": "به‌روزرسانی نصب شد.",
@@ -1669,7 +1669,7 @@
   },
   "settings": {
     "about": {
-      "appIconAlt": "آیکون برنامهٔ Motrix",
+      "appIconAlt": "آیکون برنامهٔ FastDownload",
       "details": {
         "createdBy": "ساخته‌شده توسط",
         "license": "مجوز",
@@ -1687,11 +1687,11 @@
       "tagline": "پیش از آنکه محتوا ناپدید شود، آنچه واقعاً مهم است حفظ کنید و برای زیبایی در مجموعهٔ خود جایی بسازید.",
       "update": {
         "automaticChecks": "بررسی خودکار",
-        "automaticChecksDescription": "هنگام باز شدن Motrix",
+        "automaticChecksDescription": "هنگام باز شدن FastDownload",
         "automaticChecksError": "ذخیرهٔ این تنظیم ممکن نشد",
-        "available": "Motrix {{version}} در دسترس است.",
+        "available": "FastDownload {{version}} در دسترس است.",
         "availableDescription": "اکنون دانلود کنید و زمان راه‌اندازی دوباره و نصب را انتخاب کنید.",
-        "availableTitle": "Motrix {{version}} در دسترس است",
+        "availableTitle": "FastDownload {{version}} در دسترس است",
         "cancelled": "دانلود به‌روزرسانی لغو شد.",
         "cancelledDescription": "هر وقت آماده بودید، دانلود را دوباره امتحان کنید.",
         "cancelledTitle": "دانلود لغو شد",
@@ -1704,19 +1704,19 @@
         "check": "بررسی به‌روزرسانی‌ها",
         "checkAction": "بررسی",
         "checking": "در حال بررسی…",
-        "checkingDescription": "در حال اتصال به سرویس به‌روزرسانی Motrix…",
+        "checkingDescription": "در حال اتصال به سرویس به‌روزرسانی FastDownload…",
         "checkingTitle": "در حال بررسی به‌روزرسانی‌ها…",
         "download": "دانلود به‌روزرسانی",
-        "downloaded": "Motrix {{version}} آمادهٔ نصب است.",
+        "downloaded": "FastDownload {{version}} آمادهٔ نصب است.",
         "downloadedTitle": "به‌روزرسانی آمادهٔ نصب است",
         "downloading": "در حال دانلود…",
         "downloadingDescription": "می‌توانید این پنجره را ببندید. دانلود در پس‌زمینه ادامه می‌یابد.",
-        "downloadingTitle": "در حال دانلود Motrix {{version}}",
+        "downloadingTitle": "در حال دانلود FastDownload {{version}}",
         "error": "به‌روزرسانی ناموفق بود: {{message}}",
         "errorDescription": "اتصال را بررسی کنید و دوباره تلاش کنید.",
-        "errorTitle": "به‌روزرسانی Motrix ممکن نشد",
-        "idle": "نسخهٔ {{version}} نصب شده است. اکنون بررسی کنید یا اجازه دهید Motrix هنگام باز شدن بررسی کند.",
-        "idleTitle": "Motrix را به‌روز نگه دارید",
+        "errorTitle": "به‌روزرسانی FastDownload ممکن نشد",
+        "idle": "نسخهٔ {{version}} نصب شده است. اکنون بررسی کنید یا اجازه دهید FastDownload هنگام باز شدن بررسی کند.",
+        "idleTitle": "FastDownload را به‌روز نگه دارید",
         "restart": "راه‌اندازی دوباره و نصب",
         "title": "به‌روزرسانی‌های برنامه",
         "unsupported": "این نسخه خودکار به‌روز نمی‌شود. آخرین نسخه را از وب‌سایت رسمی دانلود کنید.",
@@ -1724,12 +1724,12 @@
         "managedDescription": "این نسخهٔ بسته‌بندی‌شدهٔ ویندوز از طریق منبع اصلی نصب به‌روزرسانی می‌شود. به‌روزرسانی درون برنامه در دسترس نیست.",
         "unsupportedTitle": "به‌روزرسانی خودکار در دسترس نیست",
         "upToDate": "نسخهٔ {{version}} آخرین نسخهٔ موجود است.",
-        "upToDateTitle": "Motrix به‌روز است",
+        "upToDateTitle": "FastDownload به‌روز است",
         "installing": "در حال نصب…",
-        "installingDescription": "در حال آماده‌سازی به‌روزرسانی. Motrix پس از آماده شدن دوباره راه‌اندازی می‌شود.",
+        "installingDescription": "در حال آماده‌سازی به‌روزرسانی. FastDownload پس از آماده شدن دوباره راه‌اندازی می‌شود.",
         "manualDownload": "دانلود دستی",
-        "manualInstall": "نسخه جدید را دانلود کنید، Motrix را ببندید و برنامه نصب‌شده را جایگزین کنید.",
-        "manualCrossVolume": "نصب خودکار بین دیسک‌ها در حال حاضر در دسترس نیست. نسخه جدید را دانلود کنید و Motrix را به‌صورت دستی جایگزین کنید."
+        "manualInstall": "نسخه جدید را دانلود کنید، FastDownload را ببندید و برنامه نصب‌شده را جایگزین کنید.",
+        "manualCrossVolume": "نصب خودکار بین دیسک‌ها در حال حاضر در دسترس نیست. نسخه جدید را دانلود کنید و FastDownload را به‌صورت دستی جایگزین کنید."
       },
       "version": "نسخهٔ {{version}}",
       "webVersionNote": "این نسخهٔ وب را مدیر استقرار آن به‌روز می‌کند."
@@ -1787,11 +1787,11 @@
       "reduceMotion": "کاهش حرکت",
       "reduceMotionDesc": "از پویانمایی‌های کمتری در برنامه استفاده شود.",
       "hardwareAcceleration": "شتاب‌دهی سخت‌افزاری",
-      "hardwareAccelerationDesc": "برای نمایش روان‌تر از کارت گرافیک استفاده می‌کند. اگر پنجره چشمک می‌زند یا Motrix از کار می‌افتد، آن را خاموش کنید. تغییرات پس از راه‌اندازی مجدد Motrix اعمال می‌شوند.",
+      "hardwareAccelerationDesc": "برای نمایش روان‌تر از کارت گرافیک استفاده می‌کند. اگر پنجره چشمک می‌زند یا FastDownload از کار می‌افتد، آن را خاموش کنید. تغییرات پس از راه‌اندازی مجدد FastDownload اعمال می‌شوند.",
       "hardwareAccelerationRecoveryTitle": "شتاب‌دهی سخت‌افزاری خاموش شد",
-      "hardwareAccelerationRecoveryBody": "Motrix پس از خرابی‌های پی‌درپی نمایش، شتاب‌دهی سخت‌افزاری را خاموش کرد. می‌توانید آن را در تنظیمات → ظاهر دوباره روشن کنید و Motrix را راه‌اندازی مجدد کنید.",
+      "hardwareAccelerationRecoveryBody": "FastDownload پس از خرابی‌های پی‌درپی نمایش، شتاب‌دهی سخت‌افزاری را خاموش کرد. می‌توانید آن را در تنظیمات → ظاهر دوباره روشن کنید و FastDownload را راه‌اندازی مجدد کنید.",
       "runMode": "نمایش برنامه در",
-      "runModeLaunch": "هنگام باز کردن Motrix",
+      "runModeLaunch": "هنگام باز کردن FastDownload",
       "runModeLinuxDesc": "دسترسی به سینی سیستم و نحوهٔ فعال شدن آن به محیط دسکتاپ شما بستگی دارد.",
       "runModeStandard": "Dock و نوار منو",
       "runModeStandardDesktop": "باز کردن پنجرهٔ اصلی",
@@ -2059,7 +2059,7 @@
         "altUpload": "بارگذاری",
         "autoSection": "قواعد خودکار",
         "bandwidthPending": "برای اعمال این محدودیت، هر دو سرعت اتصال را وارد کنید.",
-        "bandwidthUsed": "Motrix می‌تواند حداکثر از {{motrix}}٪ استفاده کند.",
+        "bandwidthUsed": "FastDownload می‌تواند حداکثر از {{motrix}}٪ استفاده کند.",
         "baseDownload": "دانلود",
         "unitFor": "واحد {{field}}",
         "baseSection": "محدودیت‌های استاندارد",
@@ -2122,8 +2122,8 @@
       }
     },
     "feedback": {
-      "appRestartBody": "تنظیمات شما ذخیره شد. در زمان مناسب Motrix را دوباره راه‌اندازی کنید.",
-      "appRestartTitle": "برای اعمال تنظیمات، Motrix را دوباره راه‌اندازی کنید",
+      "appRestartBody": "تنظیمات شما ذخیره شد. در زمان مناسب FastDownload را دوباره راه‌اندازی کنید.",
+      "appRestartTitle": "برای اعمال تنظیمات، FastDownload را دوباره راه‌اندازی کنید",
       "applyFailedBody": "پیکربندی ذخیره‌شده حفظ شده است. گزارش‌های برنامه را بررسی کنید و پس از رفع مشکل، سرویس مربوط را دوباره راه‌اندازی کنید.",
       "applyFailedTitle": "تنظیمات ذخیره شد؛ برخی تغییرات اعمال نشدند",
       "retrySync": "تلاش دوباره برای همگام‌سازی",
@@ -2142,7 +2142,7 @@
       "inAppNotifications": "اعلان‌های درون برنامه",
       "inAppNotificationsDesc": "انتخاب کنید کدام اعلان‌های دانلود نمایش داده شوند. هشدارهای برنامه فعال می‌مانند.",
       "launchAtStartup": "باز شدن هنگام ورود به سیستم",
-      "launchAtStartupDesc": "هنگام ورود به سیستم، Motrix خودکار اجرا شود.",
+      "launchAtStartupDesc": "هنگام ورود به سیستم، FastDownload خودکار اجرا شود.",
       "linuxAutostartDesc": "اجرای خودکار هنگام ورود را در محیط دسکتاپ تنظیم کنید.",
       "linuxAutostartGuide": "مشاهدهٔ راهنمای تنظیم",
       "lightweightMode": "کاهش مصرف حافظه هنگام بسته بودن پنجره",
@@ -2183,24 +2183,24 @@
         "masterSwitchDesc": "Approve each client before it can manage downloads."
       },
       "appimage": {
-        "desc": "این AppImage مربوط به Motrix را در دسکتاپ ثبت کنید تا مرورگرها و پیوندهای magnet بتوانند دانلودها را به آن بسپارند.",
+        "desc": "این AppImage مربوط به FastDownload را در دسکتاپ ثبت کنید تا مرورگرها و پیوندهای magnet بتوانند دانلودها را به آن بسپارند.",
         "enable": "فعال کردن یکپارچگی با دسکتاپ",
-        "movedHint": "اگر AppImage را هنگام بسته بودن Motrix جابه‌جا کنید، ممکن است پیوندها نتوانند آن را اجرا کنند تا یک بار Motrix را از مکان جدید اجرا کنید.",
+        "movedHint": "اگر AppImage را هنگام بسته بودن FastDownload جابه‌جا کنید، ممکن است پیوندها نتوانند آن را اجرا کنند تا یک بار FastDownload را از مکان جدید اجرا کنید.",
         "prompt": {
           "accept": "یکپارچه‌سازی",
           "decline": "فعلاً نه",
-          "detail": "Motrix ورودی دسکتاپ و آیکونی در پوشهٔ دادهٔ کاربر اضافه می‌کند و خود را برای باز کردن پیوندهای motrix:، پیوندهای magnet و فایل‌های .torrent ثبت می‌کند. این کار به مرورگر و افزونهٔ Motrix اجازه می‌دهد Motrix را اجرا کنند و دانلودها را به آن بسپارند. چیزی خارج از پوشهٔ خانهٔ شما نوشته نمی‌شود و می‌توانید از تنظیمات این کار را برگردانید.",
-          "message": "اجازه می‌دهید این AppImage مربوط به Motrix در محیط دسکتاپ ثبت شود؟",
-          "title": "Motrix با دسکتاپ یکپارچه شود؟"
+          "detail": "FastDownload ورودی دسکتاپ و آیکونی در پوشهٔ دادهٔ کاربر اضافه می‌کند و خود را برای باز کردن پیوندهای motrix:، پیوندهای magnet و فایل‌های .torrent ثبت می‌کند. این کار به مرورگر و افزونهٔ Motrix اجازه می‌دهد FastDownload را اجرا کنند و دانلودها را به آن بسپارند. چیزی خارج از پوشهٔ خانهٔ شما نوشته نمی‌شود و می‌توانید از تنظیمات این کار را برگردانید.",
+          "message": "اجازه می‌دهید این AppImage مربوط به FastDownload در محیط دسکتاپ ثبت شود؟",
+          "title": "FastDownload با دسکتاپ یکپارچه شود؟"
         },
         "remove": "حذف یکپارچگی با دسکتاپ",
         "status": {
-          "externalManaged": "یکپارچگی با دسکتاپ توسط نصب دیگری از Motrix فراهم شده است.",
-          "failedDetail": "Motrix نتوانست خود را برای باز کردن پیوندهایش ثبت کند. تا فعال‌سازی دوبارهٔ یکپارچگی با دسکتاپ، سپردن دانلود از مرورگر ممکن است کار نکند.",
+          "externalManaged": "یکپارچگی با دسکتاپ توسط نصب دیگری از FastDownload فراهم شده است.",
+          "failedDetail": "FastDownload نتوانست خود را برای باز کردن پیوندهایش ثبت کند. تا فعال‌سازی دوبارهٔ یکپارچگی با دسکتاپ، سپردن دانلود از مرورگر ممکن است کار نکند.",
           "failedTitle": "یکپارچگی با دسکتاپ کامل نیست",
           "healthy": "با این دسکتاپ یکپارچه شده است.",
           "notIntegrated": "با این دسکتاپ یکپارچه نشده است.",
-          "removeBlockedDetail": "Motrix نتوانست ارتباط با برنامهٔ بازکنندهٔ قبلی و تأییدشده را ایمن بازگرداند، بنابراین ورودی دسکتاپ خود را نگه داشت تا پیش‌فرض خراب باقی نماند. برنامهٔ پیش‌فرض دیگری در تنظیمات دسکتاپ انتخاب کنید، سپس حذف یکپارچگی را دوباره امتحان کنید."
+          "removeBlockedDetail": "FastDownload نتوانست ارتباط با برنامهٔ بازکنندهٔ قبلی و تأییدشده را ایمن بازگرداند، بنابراین ورودی دسکتاپ خود را نگه داشت تا پیش‌فرض خراب باقی نماند. برنامهٔ پیش‌فرض دیگری در تنظیمات دسکتاپ انتخاب کنید، سپس حذف یکپارچگی را دوباره امتحان کنید."
         },
         "title": "یکپارچگی با دسکتاپ"
       },
@@ -2233,7 +2233,7 @@
           "labelPlaceholder": "برچسب (اختیاری)"
         },
         "degradedPort": {
-          "description": "درگاه‌های 16802 تا 16806 در دسترس نبودند، بنابراین پل ارتباطی از درگاه {{port}} استفاده کرد. افزونه‌های مرورگر با جستجوی محدودهٔ استاندارد آن را پیدا نمی‌کنند؛ از طریق native messaging جفت‌سازی کنید یا درگاه ثابتی تنظیم کنید. ابزار خط فرمان Motrix و میزبان بومی تغییری نمی‌کنند.",
+          "description": "درگاه‌های 16802 تا 16806 در دسترس نبودند، بنابراین پل ارتباطی از درگاه {{port}} استفاده کرد. افزونه‌های مرورگر با جستجوی محدودهٔ استاندارد آن را پیدا نمی‌کنند؛ از طریق native messaging جفت‌سازی کنید یا درگاه ثابتی تنظیم کنید. ابزار خط فرمان FastDownload و میزبان بومی تغییری نمی‌کنند.",
           "title": "پل ارتباطی روی درگاه جایگزین اجرا می‌شود"
         },
         "disconnecting": "در حال قطع اتصال…",
@@ -2251,7 +2251,7 @@
         },
         "lastActive": "آخرین فعالیت",
         "masterSwitch": "اتصال افزونه‌های مرورگر",
-        "masterSwitchDesc": "با افزونهٔ مرورگر، دانلودهای صفحات وب را به Motrix بفرستید.",
+        "masterSwitchDesc": "با افزونهٔ مرورگر، دانلودهای صفحات وب را به FastDownload بفرستید.",
         "pairToast": {
           "copyCode": "کپی کد جفت‌سازی",
           "deny": "اجازه ندادن",
@@ -2264,7 +2264,7 @@
           "identityUnverifiedWarning": "هویت این افزونه تأیید نشد. فقط اگر به آن اعتماد دارید ادامه دهید.",
           "pairCode": "کد جفت‌سازی",
           "pairCodeHint": "این کد را در افزونه وارد کنید",
-          "title": "یک افزونهٔ {{browser}} می‌خواهد به Motrix متصل شود",
+          "title": "یک افزونهٔ {{browser}} می‌خواهد به FastDownload متصل شود",
           "claim": "جفت‌سازی با حساب فعلی",
           "claimDesc": "افزونه از مجوزهای این حساب استفاده خواهد کرد. سپس برای تکمیل جفت‌سازی، کد را در افزونه وارد کنید.",
           "account": "حساب فعلی: {{name}}"
@@ -2279,7 +2279,7 @@
         "pendingEmpty": "Start pairing in your extension.",
         "pairedTitle": "افزونه‌های متصل",
         "pairingStateDegraded": {
-          "description": "Motrix نتوانست سوابق افزونه‌های جفت‌شده را ایمن به‌روز کند. نشست‌های فعلی افزونه‌ها بسته شده‌اند و دسترسی جدید در این اجرای برنامه مسدود است. برای تلاش دوباره جهت ترمیم، Motrix را دوباره راه‌اندازی کنید؛ تا رفع این پیام به فهرست زیر اتکا نکنید.",
+          "description": "FastDownload نتوانست سوابق افزونه‌های جفت‌شده را ایمن به‌روز کند. نشست‌های فعلی افزونه‌ها بسته شده‌اند و دسترسی جدید در این اجرای برنامه مسدود است. برای تلاش دوباره جهت ترمیم، FastDownload را دوباره راه‌اندازی کنید؛ تا رفع این پیام به فهرست زیر اتکا نکنید.",
           "title": "دسترسی افزونه‌های مرورگر موقتاً بسته است"
         },
         "revoke": "قطع اتصال",
@@ -2306,7 +2306,7 @@
           "allow": "اجازه دادن",
           "code": "کد تأیید: {{code}}",
           "deny": "اجازه ندادن",
-          "title": "{{name}} می‌خواهد با Motrix جفت شود"
+          "title": "{{name}} می‌خواهد با FastDownload جفت شود"
         },
         "pairUnavailable": "این درخواست جفت‌سازی دیگر در انتظار نیست؛ motrix pair را دوباره اجرا کنید.",
         "remote": {
@@ -2358,9 +2358,9 @@
             "permission": "مدیر بسته نمی‌تواند در محل نصب سراسری خود بنویسد. از مدیر نسخهٔ Node.js یا پیشوند نصب قابل نوشتن برای کاربر استفاده کنید؛ از sudo استفاده نکنید.",
             "sandboxed": "نصب با یک کلیک در این بستهٔ ایزوله در دسترس نیست. فرمان را کپی کنید و در پایانه اجرا کنید.",
             "timeout": "نصب بیش از حد طول کشید و متوقف شد. شبکه را بررسی کنید، سپس دوباره تلاش کنید.",
-            "unknown": "Motrix نتوانست ابزار خط فرمان را بررسی کند. دوباره تلاش کنید یا فرمان کپی‌شده را دستی اجرا کنید.",
-            "unsupportedWeb": "نصب با یک کلیک فقط در برنامهٔ دسکتاپ در دسترس است. فرمان را کپی کنید و روی میزبان Motrix اجرا کنید.",
-            "verifyFailed": "نصب‌کننده تمام شد، اما Motrix نتوانست فایل اجرایی فعال motrix را تأیید کند."
+            "unknown": "FastDownload نتوانست ابزار خط فرمان را بررسی کند. دوباره تلاش کنید یا فرمان کپی‌شده را دستی اجرا کنید.",
+            "unsupportedWeb": "نصب با یک کلیک فقط در برنامهٔ دسکتاپ در دسترس است. فرمان را کپی کنید و روی میزبان FastDownload اجرا کنید.",
+            "verifyFailed": "نصب‌کننده تمام شد، اما FastDownload نتوانست فایل اجرایی فعال motrix را تأیید کند."
           },
           "status": {
             "checking": "در حال بررسی",
@@ -2372,7 +2372,7 @@
             "ready": "آمادهٔ نصب"
           },
           "successGuidance": "پایانهٔ جدیدی باز کنید، سپس motrix --help را اجرا کنید.",
-          "title": "ابزار خط فرمان Motrix"
+          "title": "ابزار خط فرمان FastDownload"
         }
       },
       "description": "مرورگرها، برنامه‌های پیش‌فرض و ابزارها",
@@ -2383,12 +2383,12 @@
           "env": "MOTRIX_FFMPEG_BIN",
           "manual": "مسیر سفارشی",
           "path": "PATH سیستم",
-          "userData": "پوشهٔ دادهٔ Motrix"
+          "userData": "پوشهٔ دادهٔ FastDownload"
         },
         "desc": "فایل‌های رسانه‌ای را ادغام یا قالب آن‌ها را تبدیل می‌کند.",
-        "desktopSavedHint": "دانلودهای رسانهٔ جدید از مسیر ذخیره‌شده استفاده می‌کنند. برای شناسایی تغییر توسط افزونه‌های فعال، Motrix را دوباره راه‌اندازی کنید.",
+        "desktopSavedHint": "دانلودهای رسانهٔ جدید از مسیر ذخیره‌شده استفاده می‌کنند. برای شناسایی تغییر توسط افزونه‌های فعال، FastDownload را دوباره راه‌اندازی کنید.",
         "detection": {
-          "copyManagedPath": "کپی مسیر FFmpeg متعلق به Motrix",
+          "copyManagedPath": "کپی مسیر FFmpeg متعلق به FastDownload",
           "editCustomPath": "ویرایش مسیر سفارشی FFmpeg",
           "finishEditingCustomPath": "پایان ویرایش مسیر سفارشی FFmpeg",
           "location": "مکان بررسی‌شده",
@@ -2424,7 +2424,7 @@
           "bytes": "{{received}} / {{total}} بایت",
           "directory": "پوشهٔ نصب: {{path}}",
           "detectionRefreshFailed": "تشخیص FFmpeg به‌روزرسانی نشد. دوباره روی تازه‌سازی کلیک کنید.",
-          "restartPluginHint": "Motrix را دوباره راه‌اندازی کنید تا افزونه‌های فعال نصب را تشخیص دهند.",
+          "restartPluginHint": "FastDownload را دوباره راه‌اندازی کنید تا افزونه‌های فعال نصب را تشخیص دهند.",
           "phases": {
             "idle": "در حال آماده‌سازی بارگیری…",
             "metadata": "در حال یافتن نسخهٔ FFmpeg…",
@@ -2451,7 +2451,7 @@
         "opTimeoutSecDesc": "۶۰ تا ۳۶۰۰ ثانیه برای هر عملیات.",
         "pipelineUnavailable": "پشتیبانی دانلود رسانه در دسترس نیست.",
         "refresh": "تازه‌سازی",
-        "restartHint": "ذخیره شد. برای شناسایی تغییرات توسط افزونه‌های فعال، Motrix را دوباره راه‌اندازی کنید.",
+        "restartHint": "ذخیره شد. برای شناسایی تغییرات توسط افزونه‌های فعال، FastDownload را دوباره راه‌اندازی کنید.",
         "savedTitle": "تنظیمات FFmpeg ذخیره شد",
         "stagingMB": "حد فضای فایل‌های موقت (MB)",
         "stagingMBDesc": "برای هر افزونه و هر کار جداگانه محاسبه می‌شود.",
@@ -2472,7 +2472,7 @@
           "refresh": "Re-detect yt-dlp",
           "pendingPath": "برای بررسی مسیر جدید، تغییرات را ذخیره کنید.",
           "binaryPath": "yt-dlp path",
-          "binaryPathDesc": "این کادر را خالی بگذارید تا Motrix به‌طور خودکار yt-dlp را پیدا کند.",
+          "binaryPathDesc": "این کادر را خالی بگذارید تا FastDownload به‌طور خودکار yt-dlp را پیدا کند.",
           "binaryPathPlaceholder": "شناسایی خودکار",
           "format": "قالب بارگیری",
           "formatPresets": {
@@ -2507,16 +2507,16 @@
         "associationStatusLabelLinux": "وضعیت فعلی ارتباط فایل‌ها و پیوندها در Linux",
         "associationUnavailable": "تأیید ممکن نشد",
         "defaultAssociationsLinux": "ارتباط فایل‌ها و پیوندها با برنامه‌ها در Linux",
-        "defaultAssociationsLinuxAppImageDesc": "برای ثبت یا لغو ثبت ایمن این AppImage، از «یکپارچگی با دسکتاپ» در زیر استفاده کنید. Motrix پیش از حذف ورودی دسکتاپ خود، ارتباط با برنامه‌های قبلی تأییدشده را بازمی‌گرداند.",
+        "defaultAssociationsLinuxAppImageDesc": "برای ثبت یا لغو ثبت ایمن این AppImage، از «یکپارچگی با دسکتاپ» در زیر استفاده کنید. FastDownload پیش از حذف ورودی دسکتاپ خود، ارتباط با برنامه‌های قبلی تأییدشده را بازمی‌گرداند.",
         "defaultAssociationsLinuxCheckingDesc": "در حال بررسی این بستهٔ Linux و ارتباط‌های فعلی آن در دسکتاپ…",
-        "defaultAssociationsLinuxDesc": "Motrix در نسخهٔ نصب‌شده از بستهٔ deb یا rpm می‌تواند خود را پیش‌فرض فایل‌های .torrent قرار دهد. تغییرات magnet هنگام اعمال تنظیمات این پنجره اجرا می‌شوند.",
-        "defaultAssociationsLinuxSandboxDesc": "این بسته Motrix را به‌عنوان برنامهٔ بازکننده معرفی می‌کند، اما محیط دسکتاپ شما برنامهٔ پیش‌فرض را انتخاب می‌کند. حذف بسته ممکن است پیش‌فرض قبلی را خودکار بازنگرداند.",
+        "defaultAssociationsLinuxDesc": "FastDownload در نسخهٔ نصب‌شده از بستهٔ deb یا rpm می‌تواند خود را پیش‌فرض فایل‌های .torrent قرار دهد. تغییرات magnet هنگام اعمال تنظیمات این پنجره اجرا می‌شوند.",
+        "defaultAssociationsLinuxSandboxDesc": "این بسته FastDownload را به‌عنوان برنامهٔ بازکننده معرفی می‌کند، اما محیط دسکتاپ شما برنامهٔ پیش‌فرض را انتخاب می‌کند. حذف بسته ممکن است پیش‌فرض قبلی را خودکار بازنگرداند.",
         "defaultAssociationsLinuxUnavailableDesc": "وضعیت ارتباط‌های دسکتاپ از این محیط برنامه در دسترس نیست.",
         "defaultAssociationsWindows": "برنامهٔ پیش‌فرض برای تورنت و پیوندهای magnet",
-        "defaultAssociationsWindowsDesc": "در تنظیمات Windows، Motrix را برای فایل‌های .torrent و پیوندهای magnet انتخاب کنید. به نسخهٔ نصب‌شدهٔ Motrix نیاز دارد.",
+        "defaultAssociationsWindowsDesc": "در تنظیمات Windows، FastDownload را برای فایل‌های .torrent و پیوندهای magnet انتخاب کنید. به نسخهٔ نصب‌شدهٔ FastDownload نیاز دارد.",
         "linuxActionFailed": "به‌روزرسانی پیش‌فرض Linux ممکن نشد. تنظیمات محیط دسکتاپ را بررسی کنید.",
         "linuxActionFallback": "راه‌اندازی خودکار برای این بسته در دسترس نیست. به‌جای آن، راهنمای راه‌اندازی باز شد.",
-        "linuxActionSet": "اکنون Motrix برنامهٔ پیش‌فرض فایل‌های .torrent است.",
+        "linuxActionSet": "اکنون FastDownload برنامهٔ پیش‌فرض فایل‌های .torrent است.",
         "linuxPackage": {
           "appimage": "AppImage",
           "flatpak": "Flatpak",
@@ -2527,17 +2527,17 @@
         "linuxPackageDetected": "بسته: {{package}}",
         "magnetLinks": "پیوندهای magnet",
         "openWindowsSettings": "باز کردن تنظیمات Windows",
-        "protocolMagnet": "باز کردن پیوندهای magnet با Motrix",
+        "protocolMagnet": "باز کردن پیوندهای magnet با FastDownload",
         "protocolMagnetAppImageDesc": "وقتی یکپارچگی با دسکتاپ فعال باشد، بلافاصله پس از ذخیره اعمال می‌شود.",
         "protocolMagnetApplyFailed": "تنظیم ذخیره شد، اما تغییر ارتباط دسکتاپ ممکن نشد. برنامهٔ پیش‌فرض را در تنظیمات سیستم انتخاب کنید.",
-        "protocolMagnetDesc": "پیوندهای magnet مرورگر در Motrix باز شوند.",
-        "protocolMagnetSandboxDesc": "Motrix هنگام ذخیره درخواست تغییر می‌دهد، اما محیط ایزوله یا دسکتاپ ممکن است انتخاب دستی برنامهٔ پیش‌فرض را لازم بداند.",
+        "protocolMagnetDesc": "پیوندهای magnet مرورگر در FastDownload باز شوند.",
+        "protocolMagnetSandboxDesc": "FastDownload هنگام ذخیره درخواست تغییر می‌دهد، اما محیط ایزوله یا دسکتاپ ممکن است انتخاب دستی برنامهٔ پیش‌فرض را لازم بداند.",
         "repairLinuxAssociations": "ترمیم ارتباط‌ها",
         "setTorrentDefaultLinux": "تنظیم پیش‌فرض .torrent",
         "title": "برنامهٔ پیش‌فرض",
-        "torrentAssociation": "باز کردن فایل‌های .torrent با Motrix",
-        "torrentAssociationDesc": "برای باز کردن فایل .torrent در Motrix، روی آن دوبار کلیک کنید.",
-        "torrentAssociationMacDesc": "در Finder، روی هر فایل .torrent راست‌کلیک کنید ← Get Info (دریافت اطلاعات) ← Open with (باز کردن با) ← Motrix را انتخاب کنید ← Change All… (تغییر همه).",
+        "torrentAssociation": "باز کردن فایل‌های .torrent با FastDownload",
+        "torrentAssociationDesc": "برای باز کردن فایل .torrent در FastDownload، روی آن دوبار کلیک کنید.",
+        "torrentAssociationMacDesc": "در Finder، روی هر فایل .torrent راست‌کلیک کنید ← Get Info (دریافت اطلاعات) ← Open with (باز کردن با) ← FastDownload را انتخاب کنید ← Change All… (تغییر همه).",
         "torrentFiles": "فایل‌های .torrent",
         "viewLinuxInstructions": "مشاهدهٔ مراحل راه‌اندازی"
       }
@@ -2640,11 +2640,11 @@
     },
     "portable": {
       "title": "Portable mode",
-      "startupError": "Motrix could not open its portable data directory. Check that the data folder beside Motrix.exe is writable and that no external profile override is set. Motrix has not switched to the system profile.",
+      "startupError": "FastDownload could not open its portable data directory. Check that the data folder beside FastDownload.exe is writable and that no external profile override is set. FastDownload has not switched to the system profile.",
       "integrationUnavailable": "Portable mode keeps system settings unchanged. Startup registration, file associations, and system tool installation are unavailable.",
-      "browserDescription": "The local bridge remains available while Motrix is running. Portable mode does not register a browser launcher or change existing browser integration.",
-      "updateDescription": "Download the Windows ZIP, exit Motrix, and move the entire data folder to the new version. Portable mode never runs the installer.",
-      "recoveryError": "Portable data could not be recovered safely. Keep the data folder and check the logs and directory permissions before retrying. Motrix has stopped without using the system profile.",
+      "browserDescription": "The local bridge remains available while FastDownload is running. Portable mode does not register a browser launcher or change existing browser integration.",
+      "updateDescription": "Download the Windows ZIP, exit FastDownload, and move the entire data folder to the new version. Portable mode never runs the installer.",
+      "recoveryError": "Portable data could not be recovered safely. Keep the data folder and check the logs and directory permissions before retrying. FastDownload has stopped without using the system profile.",
       "enginePathDescription": "Portable mode manages engine state inside the data folder for the current application location."
     },
     "nas": {
@@ -2736,9 +2736,9 @@
       "duplicate": {
         "active-info-hash": "{{name}} از قبل فعال است. aria2 نمی‌تواند محتوای یک تورنت را هم‌زمان دو بار اجرا کند.",
         "createCopy": "ساخت نسخهٔ جداگانه",
-        "existing-files": "{{name}} از قبل در این مقصد وجود دارد، اما سابقهٔ کار آن در دسترس نیست. Motrix روی آن نمی‌نویسد.",
+        "existing-files": "{{name}} از قبل در این مقصد وجود دارد، اما سابقهٔ کار آن در دسترس نیست. FastDownload روی آن نمی‌نویسد.",
         "filesOnDisk": "فایل‌های تورنت",
-        "selection-mismatch": "{{name}} با انتخاب فایل‌های متفاوتی از همین مقصد استفاده می‌کند. Motrix روی آن نمی‌نویسد و بدون اطلاع، نسخه‌ای با نام دیگر نمی‌سازد.",
+        "selection-mismatch": "{{name}} با انتخاب فایل‌های متفاوتی از همین مقصد استفاده می‌کند. FastDownload روی آن نمی‌نویسد و بدون اطلاع، نسخه‌ای با نام دیگر نمی‌سازد.",
         "showExisting": "نمایش کار موجود",
         "title": "این تورنت از قبل وجود دارد"
       },
@@ -2874,7 +2874,7 @@
         "resumePathInvalid": "فایل ناقص حفظ شد، زیرا مسیر خروجی ذخیره‌شدهٔ آن نامعتبر است.",
         "resumeRangeUnsupported": "فایل ناقص حفظ شد، زیرا سرور از ادامهٔ ایمن دانلود با درخواست محدوده پشتیبانی نمی‌کند.",
         "resumeSourceChanged": "فایل ناقص حفظ شد، زیرا فایل روی سرور از زمان شروع دانلود تغییر کرده است.",
-        "resumeValidationFailed": "فایل ناقص حفظ شد، زیرا Motrix نتوانست تأیید کند فایل روی سرور تغییر نکرده است.",
+        "resumeValidationFailed": "فایل ناقص حفظ شد، زیرا FastDownload نتوانست تأیید کند فایل روی سرور تغییر نکرده است.",
         "torrentMetaMissing": "بازیابی این کار BitTorrent ممکن نیست: فایل فرادادهٔ .torrent موجود نیست. کار را حذف و دوباره اضافه کنید.",
         "portableExternalPath": "This task uses a location outside the portable folder. The application moved or the original directory is unavailable. Check the download location before retrying."
       },
@@ -2901,7 +2901,7 @@
       "locate": "Find existing files…",
       "recheck": "Check files…",
       "moveDescription": "Choose a new folder for your downloaded files. Seeding pauses while they move.",
-      "locateDescription": "Choose where your downloaded files are now. Motrix will check them so you can continue seeding.",
+      "locateDescription": "Choose where your downloaded files are now. FastDownload will check them so you can continue seeding.",
       "recheckDescription": "Check that your downloaded files are complete. This will not change the files or download them again.",
       "directory": "Folder",
       "name": "File or folder name",
@@ -2921,8 +2921,8 @@
         "busy": "Another file operation is still running. Please wait for it to finish.",
         "destination": "Choose a different folder or file name. The location may already contain these files or be inside the current folder.",
         "conflict": "Another download is using these files. Open that task to change their location.",
-        "engine": "Motrix could not stop this task. Please try again.",
-        "failed": "Motrix could not access or move the files. Check the folder, available space, and permission to use it.",
+        "engine": "FastDownload could not stop this task. Please try again.",
+        "failed": "FastDownload could not access or move the files. Check the folder, available space, and permission to use it.",
         "cancelled": "Check cancelled."
       }
     }
@@ -3043,9 +3043,9 @@
     "perSecond": "{{value}}/ثانیه"
   },
   "protocol": {
-    "title": "Motrix",
+    "title": "FastDownload",
     "deprecatedScheme": "پروتکل mo:// کنار گذاشته شده است. از motrix:// استفاده کنید.",
-    "deprecatedCommand": "این عملکرد پیوند کنار گذاشته شده است. از کنترل‌های داخل Motrix استفاده کنید.",
+    "deprecatedCommand": "این عملکرد پیوند کنار گذاشته شده است. از کنترل‌های داخل FastDownload استفاده کنید.",
     "unsupportedCommand": "این فرمان پیوند پشتیبانی نمی‌شود.",
     "unsupportedParameters": "پیوند دارای پارامترهای پشتیبانی‌نشده است. چیزی باز یا تغییر داده نشد.",
     "invalidLink": "این پیوند Motrix نامعتبر است.",
@@ -3084,13 +3084,13 @@
     "retry": "Migrate remaining",
     "viewTasks": "View downloads",
     "freshDownload": "Download again…",
-    "freshDescription": "Choose where to save the new download. Motrix will create a separate folder and open the download form for you to confirm. It will start from the beginning and leave your old files untouched.",
+    "freshDescription": "Choose where to save the new download. FastDownload will create a separate folder and open the download form for you to confirm. It will start from the beginning and leave your old files untouched.",
     "freshDestination": "Choose where to save the new download",
     "chooseDestination": "Choose another location…",
     "requestSettingsHelp": "برای فایل‌های کوکی قبلی، سرآیند Cookie موردنیاز را وارد کنید. برای نام کاربری و گذرواژهٔ HTTP، سرآیند Authorization معادل را وارد کنید. اطلاعات ورود پروکسی را در نشانی URL پروکسی وارد کنید.",
     "unsupportedOptions": "گزینه‌های پشتیبانی‌نشده: {{options}}",
     "ignoredOptions": "گزینه‌های پشتیبانی‌نشده حذف شدند: {{options}}",
-    "currentProxyDescription": "دانلودهای منتقل‌شده از تنظیمات فعلی پراکسی دانلود Motrix استفاده می‌کنند. تنظیمات قدیمی پراکسی حفظ نمی‌شوند.",
+    "currentProxyDescription": "دانلودهای منتقل‌شده از تنظیمات فعلی پراکسی دانلود FastDownload استفاده می‌کنند. تنظیمات قدیمی پراکسی حفظ نمی‌شوند.",
     "requestOptions": "تنظیمات ذخیره‌شدهٔ درخواست: {{options}}",
     "requestSettingsDescription": "تنظیمات قدیمی درخواست کپی نشده‌اند. پیش از دانلود در پوشه‌ای جدید، آن‌ها را دوباره در بخش پیشرفته وارد کنید.",
     "reconfigureDownload": "تنظیم دوباره و دانلود…",
@@ -3113,14 +3113,14 @@
       "commit-failed": "Import failed. You can try again."
     },
     "errors": {
-      "pageUnavailable": "Migration couldn’t open. Restart Motrix and try again. Downloads already imported are kept.",
+      "pageUnavailable": "Migration couldn’t open. Restart FastDownload and try again. Downloads already imported are kept.",
       "failed": "The operation couldn’t be completed. Please try again.",
       "consentRequired": "Accept the agreement before opening migration.",
       "invalidSource": "No Motrix v1 data was found here. Choose its original data folder.",
       "unsafeSource": "This data folder can’t be read safely. Choose the original Motrix v1 folder.",
       "unsafeBackup": "A safe backup couldn’t be created, so importing has stopped.",
       "tooLarge": "This task list is too large to import.",
-      "tooManySources": "Too many folders have been opened. Restart Motrix and try again.",
+      "tooManySources": "Too many folders have been opened. Restart FastDownload and try again.",
       "sourceNotAuthorized": "Select the old data folder using the folder picker.",
       "expiredPreview": "This task list needs refreshing. Check again before importing.",
       "changedSource": "The old task data has changed. Check again before importing.",
@@ -3134,8 +3134,8 @@
       "metadataRequired": "Choose this task’s original torrent file first.",
       "unsafePath": "Choose a folder you can access.",
       "mirrorsUnsupported": "This task uses multiple download links. Copy the link you want to use and add a new download.",
-      "stopping": "Motrix is closing. Reopen it to continue importing.",
-      "desktopOnly": "Open migration in the Motrix desktop app.",
+      "stopping": "FastDownload is closing. Reopen it to continue importing.",
+      "desktopOnly": "Open migration in the FastDownload desktop app.",
       "metadataMismatch": "This torrent does not match the old task. Choose its original torrent file.",
       "checkpointUnavailable": "This version can’t resume the old files. You can download again in a new folder.",
       "activationSourceMissing": "Some original task information is missing. Download again in a new folder.",
@@ -3144,7 +3144,7 @@
       "payloadMissing": "Some original files are missing, including files previously left unselected. All are needed to resume this task. Download again in a new folder.",
       "payloadUnsafe": "The original files can’t be updated safely because of file links or permissions. Keep them and download again in a new folder.",
       "controlRequired": "The saved download progress is missing. Download again in a new folder.",
-      "activationUncertain": "Motrix couldn’t safely resume this task. The original files are protected. You can download again in a new folder.",
+      "activationUncertain": "FastDownload couldn’t safely resume this task. The original files are protected. You can download again in a new folder.",
       "httpContentChanged": "داده‌های دانلودشده با محتوای سرور متفاوت‌اند.",
       "httpRangeUnsupported": "سرور از بازه‌های بایتی موردنیاز پشتیبانی نمی‌کند.",
       "httpValidatorRequired": "سرور شناسهٔ قابل‌اعتمادی برای نسخهٔ منبع ارائه نمی‌کند.",
@@ -3159,7 +3159,7 @@
     "chooseTorrent": "Choose torrent…",
     "torrentFile": "Torrent file",
     "verifyAndContinue": "بررسی و ادامه",
-    "verifyDescription": "Motrix will verify the original files, then continue with your previous file selection. While downloading, it may upload data and write shared pieces to unselected files. It won’t seed automatically when finished.",
+    "verifyDescription": "FastDownload will verify the original files, then continue with your previous file selection. While downloading, it may upload data and write shared pieces to unselected files. It won’t seed automatically when finished.",
     "authorizeOriginalDirectory": "Choose the original download folder",
     "verifyReady": "Verify your existing files to continue this download, or start again in a new folder.",
     "trackersReadOnly": "This download keeps its original trackers. They can’t be changed here.",
@@ -3175,7 +3175,7 @@
       },
       "pathUnavailable": "Download location unavailable",
       "footerNote": "Imported tasks will stay paused.",
-      "introduction": "Choose the downloads you’d like to add to Motrix.",
+      "introduction": "Choose the downloads you’d like to add to FastDownload.",
       "selectionTitle": "Choose what to migrate",
       "searchEmpty": "No matching downloads.",
       "resultEmptyTitle": "No new downloads",
@@ -3235,7 +3235,7 @@
       }
     },
     "importSelected": "Migrate",
-    "httpResumeDescription": "Motrix همهٔ بازه‌های دانلودشده را با سرور مقایسه می‌کند و در پوشهٔ اصلی ادامه می‌دهد. بررسی، این بازه‌ها را دوباره منتقل می‌کند؛ تنظیمات ذخیره‌شدهٔ درخواست در حافظه می‌مانند.",
+    "httpResumeDescription": "FastDownload همهٔ بازه‌های دانلودشده را با سرور مقایسه می‌کند و در پوشهٔ اصلی ادامه می‌دهد. بررسی، این بازه‌ها را دوباره منتقل می‌کند؛ تنظیمات ذخیره‌شدهٔ درخواست در حافظه می‌مانند.",
     "httpVerifying": "در حال آماده‌سازی یا بررسی…",
     "httpOriginalFilesKept": "فایل‌های موجود حفظ شدند."
   },

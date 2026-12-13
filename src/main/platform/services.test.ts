@@ -216,7 +216,7 @@ describe('createElectronPlatformServices', () => {
 
   describe('Windows package profile', () => {
     const appData = 'C:\\Users\\Test User\\AppData\\Roaming'
-    const storeProfile = `${appData}\\Motrix-Store`
+    const storeProfile = `${appData}\\FastDownload-Store`
 
     beforeEach(() => {
       mocks.state.isPackaged = true
@@ -341,11 +341,11 @@ describe('createElectronPlatformServices', () => {
     it.each([
       [
         'C:\\Users\\测试 用户\\AppData\\Roaming',
-        'C:\\Users\\测试 用户\\AppData\\Roaming\\Motrix-Store',
+        'C:\\Users\\测试 用户\\AppData\\Roaming\\FastDownload-Store',
       ],
       [
         '\\\\server\\profiles\\tester',
-        '\\\\server\\profiles\\tester\\Motrix-Store',
+        '\\\\server\\profiles\\tester\\FastDownload-Store',
       ],
     ])(
       'preserves the AppData root selected by Electron: %s',

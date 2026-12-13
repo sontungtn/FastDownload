@@ -70,7 +70,7 @@ describe('<AboutDialog>', () => {
     renderDialog()
 
     expect(
-      screen.getByRole('img', { name: 'Motrix app icon' })
+      screen.getByRole('img', { name: 'FastDownload app icon' })
     ).toBeInTheDocument()
     expect(screen.getByText(packageJson.productName)).toBeInTheDocument()
     expect(
@@ -119,11 +119,11 @@ describe('<AboutDialog>', () => {
     renderDialog()
 
     expect(
-      await screen.findByText('Keep Motrix up to date')
+      await screen.findByText('Keep FastDownload up to date')
     ).toBeInTheDocument()
     expect(
       screen.getByText(
-        `Version ${packageJson.version} is installed. Check now, or let Motrix check when it opens.`
+        `Version ${packageJson.version} is installed. Check now, or let FastDownload check when it opens.`
       )
     ).toBeInTheDocument()
     const checkButton = screen.getByRole('button', {
@@ -214,7 +214,9 @@ describe('<AboutDialog>', () => {
         )
       ).toBeInTheDocument()
       expectNoUpdateControls()
-      expect(screen.queryByText('Motrix is up to date')).not.toBeInTheDocument()
+      expect(
+        screen.queryByText('FastDownload is up to date')
+      ).not.toBeInTheDocument()
       expect(transport.invoke).not.toHaveBeenCalledWith(Queries.GetSettings)
       expect(transport.invoke).not.toHaveBeenCalledWith(
         Commands.CheckForUpdates
@@ -309,7 +311,9 @@ describe('<AboutDialog>', () => {
       availableVersion: '2.0.1',
     })
 
-    expect(screen.getByText('Motrix 2.0.1 is available')).toBeInTheDocument()
+    expect(
+      screen.getByText('FastDownload 2.0.1 is available')
+    ).toBeInTheDocument()
     await userEvent.click(
       screen.getByRole('button', { name: 'Download update' })
     )

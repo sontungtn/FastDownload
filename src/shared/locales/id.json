@@ -160,7 +160,7 @@
         "listenPort": "Port penerima",
         "diagnostics": {
           "title": "Diagnostik mesin",
-          "description": "Periksa mesin, identifikasi proses yang menggunakan port RPC Motrix, dan pulihkan dengan aman.",
+          "description": "Periksa mesin, identifikasi proses yang menggunakan port RPC FastDownload, dan pulihkan dengan aman.",
           "open": "Diagnosis",
           "checking": "Memeriksa mesin…",
           "runAgain": "Jalankan lagi",
@@ -190,28 +190,28 @@
           "process": {
             "none": "Tidak ada konflik port",
             "unidentified": "Tidak teridentifikasi, tidak akan dihentikan",
-            "current_app": "PID {{pid}} ({{name}}), dikelola oleh Motrix",
-            "verified_orphan": "PID {{pid}} ({{name}}), terverifikasi sebagai proses sisa Motrix; aman untuk dihentikan",
+            "current_app": "PID {{pid}} ({{name}}), dikelola oleh FastDownload",
+            "verified_orphan": "PID {{pid}} ({{name}}), terverifikasi sebagai proses sisa FastDownload; aman untuk dihentikan",
             "external_aria2": "PID {{pid}} ({{name}}), kepemilikan belum terverifikasi; tidak akan dihentikan",
             "other": "PID {{pid}} ({{name}}), kepemilikan belum terverifikasi; tidak akan dihentikan",
             "unknown": "PID {{pid}}, tidak teridentifikasi; tidak akan dihentikan"
           },
           "communication": {
-            "ready": "Motrix dapat berkomunikasi dengan aria2."
+            "ready": "FastDownload dapat berkomunikasi dengan aria2."
           },
           "reason": {
-            "port_in_use": "Port RPC Motrix sedang digunakan, sehingga mesin aria2 tidak dapat dimulai.",
+            "port_in_use": "Port RPC FastDownload sedang digunakan, sehingga mesin aria2 tidak dapat dimulai.",
             "binary_unavailable": "Berkas eksekusi aria2 bawaan tidak ditemukan atau tidak tersedia.",
             "spawn_failed": "Proses aria2 tidak dapat dibuat.",
-            "rpc_unavailable": "Mesin aria2 telah dimulai, tetapi tidak menerima koneksi RPC Motrix.",
+            "rpc_unavailable": "Mesin aria2 telah dimulai, tetapi tidak menerima koneksi RPC FastDownload.",
             "unexpected_exit": "Mesin aria2 berhenti secara tak terduga.",
-            "health_check_failed": "aria2 berhenti merespons Motrix.",
+            "health_check_failed": "aria2 berhenti merespons FastDownload.",
             "unknown": "Mesin aria2 tidak dapat dimulai karena alasan yang tidak diketahui."
           },
           "recommendation": {
             "title": "Pemulihan yang disarankan",
             "retry": "Port tersedia. Coba jalankan aria2 lagi tanpa mengubah pengaturan.",
-            "force_terminate": "Proses ini terverifikasi sebagai milik Motrix. Hentikan paksa proses dengan PID {{pid}}, lalu mulai ulang aria2 pada port RPC Motrix {{rpcPort}}.",
+            "force_terminate": "Proses ini terverifikasi sebagai milik FastDownload. Hentikan paksa proses dengan PID {{pid}}, lalu mulai ulang aria2 pada port RPC FastDownload {{rpcPort}}.",
             "switch_port": "Proses tidak dapat dihentikan dengan aman. Gunakan port {{port}} hanya sebagai alternatif, atau tutup sendiri proses yang berkonflik."
           },
           "technicalDetails": "Detail teknis",
@@ -223,22 +223,22 @@
           "recoveredOnPort": "Mesin aria2 dipulihkan pada port RPC {{port}}.",
           "recoveryFailed": "Pemulihan mesin gagal. Jalankan diagnostik lagi untuk melihat status terbaru.",
           "fallback": {
-            "available": "Port bawaan Motrix {{port}} tersedia dan dapat dipulihkan sekarang.",
-            "verifiedOrphan": "Proses sisa aria2 Motrix yang terverifikasi (PID {{pid}}) menggunakan port bawaan {{port}}. Motrix dapat menghentikannya dengan aman sebelum memulihkan port.",
-            "blocked": "Port bawaan {{port}} digunakan oleh PID {{pid}} ({{name}}), tetapi Motrix tidak dapat memverifikasi kepemilikannya. Proses tidak akan dihentikan.",
-            "unidentified": "Proses yang menggunakan port bawaan {{port}} tidak dapat diidentifikasi. Motrix akan tetap menggunakan port saat ini.",
-            "restore": "Pulihkan port bawaan Motrix {{port}}",
-            "restoring": "Memulihkan port bawaan Motrix {{port}}…",
-            "restoredDefault": "Port RPC bawaan Motrix {{port}} telah dipulihkan.",
+            "available": "Port bawaan FastDownload {{port}} tersedia dan dapat dipulihkan sekarang.",
+            "verifiedOrphan": "Proses sisa aria2 FastDownload yang terverifikasi (PID {{pid}}) menggunakan port bawaan {{port}}. FastDownload dapat menghentikannya dengan aman sebelum memulihkan port.",
+            "blocked": "Port bawaan {{port}} digunakan oleh PID {{pid}} ({{name}}), tetapi FastDownload tidak dapat memverifikasi kepemilikannya. Proses tidak akan dihentikan.",
+            "unidentified": "Proses yang menggunakan port bawaan {{port}} tidak dapat diidentifikasi. FastDownload akan tetap menggunakan port saat ini.",
+            "restore": "Pulihkan port bawaan FastDownload {{port}}",
+            "restoring": "Memulihkan port bawaan FastDownload {{port}}…",
+            "restoredDefault": "Port RPC bawaan FastDownload {{port}} telah dipulihkan.",
             "confirm": {
               "title": "Hentikan proses sisa dan pulihkan port {{port}}?",
-              "description": "Proses dengan PID {{pid}} terverifikasi sebagai proses sisa aria2 Motrix. Proses akan dihentikan, port bawaan {{port}} akan disimpan, lalu aria2 akan dimulai ulang.",
+              "description": "Proses dengan PID {{pid}} terverifikasi sebagai proses sisa aria2 FastDownload. Proses akan dihentikan, port bawaan {{port}} akan disimpan, lalu aria2 akan dimulai ulang.",
               "action": "Hentikan dan pulihkan port {{port}}"
             }
           },
           "confirmForce": {
             "title": "Hentikan paksa proses sisa aria2?",
-            "description": "Proses dengan PID {{pid}} cocok dengan berkas eksekusi bawaan, rahasia RPC privat, dan jalur data Motrix. Proses akan segera dihentikan, lalu aria2 dimulai ulang pada port RPC Motrix.",
+            "description": "Proses dengan PID {{pid}} cocok dengan berkas eksekusi bawaan, rahasia RPC privat, dan jalur data FastDownload. Proses akan segera dihentikan, lalu aria2 dimulai ulang pada port RPC FastDownload.",
             "action": "Hentikan paksa dan pulihkan"
           },
           "details": "Detail diagnostik",
@@ -852,7 +852,7 @@
         "revealInFileStation": "Show in File Station",
         "nasFileUnavailable": "File access could not be authorized. Check the account and folder permissions.",
         "fileStationWindowBlocked": "The browser blocked the File Station window. Allow popups for this site and try again.",
-        "fnosHostRequired": "Buka Motrix dari desktop fnOS atau aplikasi seluler untuk menggunakan tindakan berkas ini.",
+        "fnosHostRequired": "Buka FastDownload dari desktop fnOS atau aplikasi seluler untuk menggunakan tindakan berkas ini.",
         "checkFileStatus": "Periksa status berkas",
         "checkAllFiles": "Periksa semua berkas selesai",
         "cancelFileCheck": "Batalkan pemeriksaan berkas"
@@ -1025,8 +1025,8 @@
       "duplicate": {
         "title": "Torrent ini sudah ada",
         "active-info-hash": "{{name}} sudah aktif. aria2 tidak dapat menjalankan konten torrent yang sama dua kali secara bersamaan.",
-        "selection-mismatch": "{{name}} menggunakan tujuan yang sama dengan pilihan berkas yang berbeda. Motrix tidak akan menimpanya atau membuat salinan dengan nama lain tanpa pemberitahuan.",
-        "existing-files": "{{name}} sudah ada di tujuan ini, tetapi catatan tugasnya tidak tersedia. Motrix tidak akan menimpanya.",
+        "selection-mismatch": "{{name}} menggunakan tujuan yang sama dengan pilihan berkas yang berbeda. FastDownload tidak akan menimpanya atau membuat salinan dengan nama lain tanpa pemberitahuan.",
+        "existing-files": "{{name}} sudah ada di tujuan ini, tetapi catatan tugasnya tidak tersedia. FastDownload tidak akan menimpanya.",
         "filesOnDisk": "Berkas torrent",
         "showExisting": "Tampilkan tugas yang sudah ada",
         "createCopy": "Buat salinan terpisah"
@@ -1111,7 +1111,7 @@
         "resumePathInvalid": "Berkas parsial tetap disimpan karena jalur keluaran yang tersimpan tidak valid.",
         "resumeSourceChanged": "Berkas parsial tetap disimpan karena berkas di server telah berubah sejak unduhan dimulai.",
         "resumeRangeUnsupported": "Berkas parsial tetap disimpan karena server tidak mendukung pelanjutan unduhan berdasarkan rentang byte secara aman.",
-        "resumeValidationFailed": "Berkas parsial tetap disimpan karena Motrix tidak dapat memastikan bahwa berkas di server belum berubah.",
+        "resumeValidationFailed": "Berkas parsial tetap disimpan karena FastDownload tidak dapat memastikan bahwa berkas di server belum berubah.",
         "mediaInterrupted": "Unduhan media ini terputus saat aplikasi dimulai ulang dan tidak dapat dilanjutkan. Tambahkan kembali untuk mencoba lagi.",
         "portableExternalPath": "This task uses a location outside the portable folder. The application moved or the original directory is unavailable. Check the download location before retrying."
       }
@@ -1165,7 +1165,7 @@
       "locate": "Find existing files…",
       "recheck": "Check files…",
       "moveDescription": "Choose a new folder for your downloaded files. Seeding pauses while they move.",
-      "locateDescription": "Choose where your downloaded files are now. Motrix will check them so you can continue seeding.",
+      "locateDescription": "Choose where your downloaded files are now. FastDownload will check them so you can continue seeding.",
       "recheckDescription": "Check that your downloaded files are complete. This will not change the files or download them again.",
       "directory": "Folder",
       "name": "File or folder name",
@@ -1185,8 +1185,8 @@
         "busy": "Another file operation is still running. Please wait for it to finish.",
         "destination": "Choose a different folder or file name. The location may already contain these files or be inside the current folder.",
         "conflict": "Another download is using these files. Open that task to change their location.",
-        "engine": "Motrix could not stop this task. Please try again.",
-        "failed": "Motrix could not access or move the files. Check the folder, available space, and permission to use it.",
+        "engine": "FastDownload could not stop this task. Please try again.",
+        "failed": "FastDownload could not access or move the files. Check the folder, available space, and permission to use it.",
         "cancelled": "Check cancelled."
       }
     }
@@ -1233,7 +1233,7 @@
     },
     "general": {
       "launchAtStartup": "Buka saat login",
-      "launchAtStartupDesc": "Jalankan Motrix secara otomatis saat Anda login.",
+      "launchAtStartupDesc": "Jalankan FastDownload secara otomatis saat Anda login.",
       "linuxAutostartDesc": "Atur peluncuran saat masuk melalui lingkungan desktop Anda.",
       "linuxAutostartGuide": "Lihat panduan pengaturan",
       "showMainWindowAtLogin": "Tampilkan jendela saat login",
@@ -1298,16 +1298,16 @@
       "reduceMotion": "Kurangi gerakan",
       "reduceMotionDesc": "Gunakan lebih sedikit animasi dalam aplikasi.",
       "hardwareAcceleration": "Akselerasi perangkat keras",
-      "hardwareAccelerationDesc": "Menggunakan kartu grafis agar tampilan lebih lancar. Matikan jika jendela berkedip atau Motrix berhenti mendadak. Perubahan berlaku setelah Motrix dimulai ulang.",
+      "hardwareAccelerationDesc": "Menggunakan kartu grafis agar tampilan lebih lancar. Matikan jika jendela berkedip atau FastDownload berhenti mendadak. Perubahan berlaku setelah FastDownload dimulai ulang.",
       "hardwareAccelerationRecoveryTitle": "Akselerasi perangkat keras dimatikan",
-      "hardwareAccelerationRecoveryBody": "Motrix mematikan akselerasi perangkat keras setelah tampilan berulang kali mengalami gangguan. Anda dapat mengaktifkannya kembali di Pengaturan → Tampilan, lalu memulai ulang Motrix.",
+      "hardwareAccelerationRecoveryBody": "FastDownload mematikan akselerasi perangkat keras setelah tampilan berulang kali mengalami gangguan. Anda dapat mengaktifkannya kembali di Pengaturan → Tampilan, lalu memulai ulang FastDownload.",
       "liquidGlassEffect": "Liquid Glass",
       "liquidGlassEffectDesc": "Terapkan efek kaca semitransparan pada bilah alat unduhan.",
       "liquidGlassEffectMacDesc": "Juga diterapkan pada jendela di macOS 26 ke atas. Jendela akan dibuka ulang saat opsi ini diubah.",
       "runMode": "Tampilkan aplikasi di",
       "runModeStandard": "Dock dan bar menu",
       "runModeTray": "Hanya bar menu",
-      "runModeLaunch": "Saat membuka Motrix",
+      "runModeLaunch": "Saat membuka FastDownload",
       "runModeStandardDesktop": "Buka jendela utama",
       "runModeTrayDesktop": "Mulai di baki sistem",
       "runModeLinuxDesc": "Ketersediaan baki sistem dan perilaku aktivasinya bergantung pada lingkungan desktop.",
@@ -1372,14 +1372,14 @@
       }
     },
     "about": {
-      "appIconAlt": "Ikon aplikasi Motrix",
+      "appIconAlt": "Ikon aplikasi FastDownload",
       "version": "Versi {{version}}",
       "tagline": "Sebelum konten lenyap, simpan yang benar-benar berarti dan hadirkan keindahan dalam koleksi Anda.",
       "webVersionNote": "Edisi web ini diperbarui oleh administrator yang mengelolanya.",
       "update": {
         "title": "Pembaruan aplikasi",
-        "idleTitle": "Pastikan Motrix selalu terbaru",
-        "idle": "Versi {{version}} terpasang. Periksa sekarang atau izinkan Motrix memeriksa saat dibuka.",
+        "idleTitle": "Pastikan FastDownload selalu terbaru",
+        "idle": "Versi {{version}} terpasang. Periksa sekarang atau izinkan FastDownload memeriksa saat dibuka.",
         "managedTitle": "Pembaruan melalui sumber instalasi",
         "managedDescription": "Edisi Windows dalam paket ini diperbarui melalui sumber instalasi aslinya. Pembaruan di dalam aplikasi tidak tersedia.",
         "unsupportedTitle": "Pembaruan otomatis tidak tersedia",
@@ -1388,27 +1388,27 @@
         "checkAction": "Periksa",
         "checking": "Memeriksa…",
         "checkingTitle": "Memeriksa pembaruan…",
-        "checkingDescription": "Menghubungi layanan pembaruan Motrix…",
-        "upToDateTitle": "Motrix sudah terbaru",
+        "checkingDescription": "Menghubungi layanan pembaruan FastDownload…",
+        "upToDateTitle": "FastDownload sudah terbaru",
         "upToDate": "Versi {{version}} adalah rilis terbaru yang tersedia.",
-        "available": "Motrix {{version}} tersedia.",
-        "availableTitle": "Motrix {{version}} tersedia",
+        "available": "FastDownload {{version}} tersedia.",
+        "availableTitle": "FastDownload {{version}} tersedia",
         "availableDescription": "Unduh sekarang dan pilih kapan memulai ulang untuk memasangnya.",
         "download": "Unduh pembaruan",
         "downloading": "Mengunduh…",
-        "downloadingTitle": "Mengunduh Motrix {{version}}",
+        "downloadingTitle": "Mengunduh FastDownload {{version}}",
         "downloadingDescription": "Anda dapat menutup jendela ini. Unduhan akan berlanjut di latar belakang.",
         "downloadedTitle": "Pembaruan siap dipasang",
-        "downloaded": "Motrix {{version}} siap dipasang.",
+        "downloaded": "FastDownload {{version}} siap dipasang.",
         "restart": "Mulai ulang dan pasang",
         "cancelledTitle": "Unduhan dibatalkan",
         "cancelled": "Unduhan pembaruan dibatalkan.",
         "cancelledDescription": "Coba unduh lagi saat Anda siap.",
-        "errorTitle": "Motrix tidak dapat diperbarui",
+        "errorTitle": "FastDownload tidak dapat diperbarui",
         "errorDescription": "Periksa koneksi dan coba lagi.",
         "error": "Pembaruan gagal: {{message}}",
         "automaticChecks": "Periksa secara otomatis",
-        "automaticChecksDescription": "Saat Motrix dibuka",
+        "automaticChecksDescription": "Saat FastDownload dibuka",
         "automaticChecksError": "Pengaturan ini tidak dapat disimpan",
         "channelLabel": "Saluran pembaruan",
         "channelDescription": "Pilih rilis stabil atau coba fitur baru dalam versi beta.",
@@ -1417,10 +1417,10 @@
         "channelBetaWarning": "Versi beta mungkin kurang stabil. Anda juga akan menerima rilis stabil yang lebih baru. Beralih kembali menghentikan pembaruan beta tanpa menurunkan versi.",
         "channelSaveError": "Saluran pembaruan tidak dapat disimpan. Coba lagi.",
         "installing": "Memasang…",
-        "installingDescription": "Menyiapkan pembaruan. Motrix akan dimulai ulang setelah siap.",
+        "installingDescription": "Menyiapkan pembaruan. FastDownload akan dimulai ulang setelah siap.",
         "manualDownload": "Unduh manual",
-        "manualInstall": "Unduh versi baru, tutup Motrix, lalu ganti aplikasi yang terpasang.",
-        "manualCrossVolume": "Pemasangan otomatis antar disk saat ini tidak tersedia. Unduh versi baru dan ganti Motrix secara manual."
+        "manualInstall": "Unduh versi baru, tutup FastDownload, lalu ganti aplikasi yang terpasang.",
+        "manualCrossVolume": "Pemasangan otomatis antar disk saat ini tidak tersedia. Unduh versi baru dan ganti FastDownload secara manual."
       },
       "details": {
         "createdBy": "Dibuat oleh",
@@ -1664,7 +1664,7 @@
         "effect": {
           "profileSelection": "Batas mode yang dipilih berlaku. Batas kecepatan rendah yang kosong mengikuti batas standar; mode otomatis dapat menambahkan batas adaptif."
         },
-        "bandwidthUsed": "Motrix dapat menggunakan hingga {{motrix}}%.",
+        "bandwidthUsed": "FastDownload dapat menggunakan hingga {{motrix}}%.",
         "bandwidthPending": "Masukkan kedua kecepatan koneksi untuk menerapkan batas ini."
       },
       "newTasks": "Tugas baru",
@@ -1762,13 +1762,13 @@
       },
       "system": {
         "title": "Aplikasi bawaan",
-        "protocolMagnet": "Buka tautan magnet dengan Motrix",
-        "protocolMagnetDesc": "Buka tautan magnet dari browser di Motrix.",
-        "torrentAssociation": "Buka berkas .torrent dengan Motrix",
-        "torrentAssociationDesc": "Klik dua kali berkas .torrent untuk membukanya di Motrix.",
-        "torrentAssociationMacDesc": "Di Finder, klik kanan berkas .torrent → Dapatkan Info → Buka Dengan → pilih Motrix → Ubah Semua…",
+        "protocolMagnet": "Buka tautan magnet dengan FastDownload",
+        "protocolMagnetDesc": "Buka tautan magnet dari browser di FastDownload.",
+        "torrentAssociation": "Buka berkas .torrent dengan FastDownload",
+        "torrentAssociationDesc": "Klik dua kali berkas .torrent untuk membukanya di FastDownload.",
+        "torrentAssociationMacDesc": "Di Finder, klik kanan berkas .torrent → Dapatkan Info → Buka Dengan → pilih FastDownload → Ubah Semua…",
         "defaultAssociationsWindows": "Aplikasi bawaan untuk torrent dan tautan magnet",
-        "defaultAssociationsWindowsDesc": "Pilih Motrix untuk berkas .torrent dan tautan magnet di pengaturan Windows. Motrix harus sudah terpasang.",
+        "defaultAssociationsWindowsDesc": "Pilih FastDownload untuk berkas .torrent dan tautan magnet di pengaturan Windows. FastDownload harus sudah terpasang.",
         "torrentFiles": "Berkas .torrent",
         "magnetLinks": "Tautan magnet",
         "associationStatusLabel": "Status aplikasi bawaan Windows saat ini",
@@ -1782,9 +1782,9 @@
         "defaultAssociationsLinux": "Asosiasi berkas dan tautan Linux",
         "defaultAssociationsLinuxCheckingDesc": "Memeriksa paket Linux ini dan asosiasinya pada desktop…",
         "defaultAssociationsLinuxUnavailableDesc": "Status asosiasi desktop tidak tersedia dari lingkungan aplikasi ini.",
-        "defaultAssociationsLinuxDesc": "Motrix dapat menjadikan dirinya aplikasi bawaan untuk .torrent jika dipasang melalui paket deb atau rpm. Perubahan magnet berlaku saat Anda menerapkan perubahan dalam dialog ini.",
-        "defaultAssociationsLinuxAppImageDesc": "Gunakan Integrasi desktop di bawah untuk mendaftarkan atau menghapus pendaftaran AppImage ini dengan aman. Motrix memulihkan asosiasi aplikasi sebelumnya yang telah diverifikasi sebelum menghapus entri desktopnya.",
-        "defaultAssociationsLinuxSandboxDesc": "Paket ini mendaftarkan Motrix sebagai aplikasi pembuka, tetapi lingkungan desktop Anda yang menentukan aplikasi bawaan. Menghapus paket mungkin tidak memulihkan aplikasi bawaan sebelumnya secara otomatis.",
+        "defaultAssociationsLinuxDesc": "FastDownload dapat menjadikan dirinya aplikasi bawaan untuk .torrent jika dipasang melalui paket deb atau rpm. Perubahan magnet berlaku saat Anda menerapkan perubahan dalam dialog ini.",
+        "defaultAssociationsLinuxAppImageDesc": "Gunakan Integrasi desktop di bawah untuk mendaftarkan atau menghapus pendaftaran AppImage ini dengan aman. FastDownload memulihkan asosiasi aplikasi sebelumnya yang telah diverifikasi sebelum menghapus entri desktopnya.",
+        "defaultAssociationsLinuxSandboxDesc": "Paket ini mendaftarkan FastDownload sebagai aplikasi pembuka, tetapi lingkungan desktop Anda yang menentukan aplikasi bawaan. Menghapus paket mungkin tidak memulihkan aplikasi bawaan sebelumnya secara otomatis.",
         "associationStatusLabelLinux": "Status asosiasi berkas dan tautan Linux saat ini",
         "linuxPackageDetected": "Paket: {{package}}",
         "linuxPackage": {
@@ -1795,19 +1795,19 @@
           "unknown": "Paket tidak dikenal"
         },
         "protocolMagnetAppImageDesc": "Langsung diterapkan setelah disimpan jika Integrasi desktop aktif.",
-        "protocolMagnetSandboxDesc": "Motrix akan meminta perubahan saat Anda menyimpan, tetapi sandbox atau lingkungan desktop mungkin mengharuskan Anda memilih aplikasi bawaan secara manual.",
+        "protocolMagnetSandboxDesc": "FastDownload akan meminta perubahan saat Anda menyimpan, tetapi sandbox atau lingkungan desktop mungkin mengharuskan Anda memilih aplikasi bawaan secara manual.",
         "protocolMagnetApplyFailed": "Preferensi disimpan, tetapi asosiasi desktop tidak dapat diubah. Pilih aplikasi bawaan dalam pengaturan sistem.",
         "setTorrentDefaultLinux": "Jadikan bawaan untuk .torrent",
         "repairLinuxAssociations": "Perbaiki asosiasi",
         "viewLinuxInstructions": "Lihat langkah penyiapan",
-        "linuxActionSet": "Motrix kini menjadi aplikasi bawaan untuk berkas .torrent.",
+        "linuxActionSet": "FastDownload kini menjadi aplikasi bawaan untuk berkas .torrent.",
         "linuxActionFallback": "Penyiapan otomatis tidak tersedia untuk paket ini. Petunjuk penyiapan telah dibuka.",
         "linuxActionFailed": "Aplikasi bawaan Linux tidak dapat diperbarui. Periksa pengaturan lingkungan desktop Anda."
       },
       "browser": {
         "title": "Ekstensi browser",
         "masterSwitch": "Hubungkan ekstensi browser",
-        "masterSwitchDesc": "Kirim unduhan halaman web ke Motrix dengan ekstensi browser.",
+        "masterSwitchDesc": "Kirim unduhan halaman web ke FastDownload dengan ekstensi browser.",
         "install": {
           "chrome": "Chrome",
           "edge": "Microsoft Edge",
@@ -1837,7 +1837,7 @@
           "addAction": "Tambahkan"
         },
         "pairToast": {
-          "title": "Ekstensi {{browser}} ingin terhubung ke Motrix",
+          "title": "Ekstensi {{browser}} ingin terhubung ke FastDownload",
           "extensionId": "ID: {{id}}",
           "deny": "Jangan izinkan",
           "pairCode": "Kode pemasangan",
@@ -1868,17 +1868,17 @@
         },
         "degradedPort": {
           "title": "Jembatan koneksi berjalan pada port alternatif",
-          "description": "Port 16802–16806 tidak tersedia, sehingga jembatan koneksi menggunakan port {{port}}. Ekstensi browser tidak akan menemukannya dengan memeriksa rentang standar — pasangkan melalui native messaging atau tentukan port tetap. CLI dan host native Motrix tidak terpengaruh."
+          "description": "Port 16802–16806 tidak tersedia, sehingga jembatan koneksi menggunakan port {{port}}. Ekstensi browser tidak akan menemukannya dengan memeriksa rentang standar — pasangkan melalui native messaging atau tentukan port tetap. CLI dan host native FastDownload tidak terpengaruh."
         },
         "pairingStateDegraded": {
           "title": "Akses ekstensi ditutup sementara",
-          "description": "Motrix tidak dapat memperbarui catatan ekstensi yang dipasangkan dengan aman. Sesi ekstensi yang ada ditutup dan akses baru diblokir selama aplikasi berjalan kali ini. Mulai ulang Motrix untuk mencoba perbaikan lagi; jangan mengandalkan daftar di bawah hingga pesan ini hilang."
+          "description": "FastDownload tidak dapat memperbarui catatan ekstensi yang dipasangkan dengan aman. Sesi ekstensi yang ada ditutup dan akses baru diblokir selama aplikasi berjalan kali ini. Mulai ulang FastDownload untuk mencoba perbaikan lagi; jangan mengandalkan daftar di bawah hingga pesan ini hilang."
         }
       },
       "cli": {
         "title": "Alat baris perintah",
         "tool": {
-          "title": "Alat baris perintah Motrix",
+          "title": "Alat baris perintah FastDownload",
           "description": "Jalankan motrix di terminal untuk mengontrol aplikasi ini.",
           "managerLabel": "Pengelola paket",
           "commandLabel": "Perintah pemasangan",
@@ -1922,15 +1922,15 @@
             "nodeTooOld": "Diperlukan Node.js 22 atau yang lebih baru. Versi terdeteksi: {{version}}.",
             "managerMissing": "Tidak ditemukan pengelola paket yang didukung. Pasang npm, pnpm, Yarn Classic, Bun, atau Volta, lalu periksa lagi.",
             "sandboxed": "Pemasangan sekali klik tidak tersedia dalam paket sandbox ini. Salin perintah dan jalankan di terminal.",
-            "unsupportedWeb": "Pemasangan sekali klik hanya tersedia di aplikasi desktop. Salin perintah dan jalankan pada host Motrix.",
+            "unsupportedWeb": "Pemasangan sekali klik hanya tersedia di aplikasi desktop. Salin perintah dan jalankan pada host FastDownload.",
             "permission": "Pengelola paket tidak dapat menulis ke lokasi pemasangan globalnya. Gunakan pengelola versi Node.js atau prefiks yang dapat ditulis oleh akun Anda; jangan gunakan sudo.",
             "network": "Pengelola paket tidak dapat menjangkau registri. Periksa jaringan atau konfigurasi registri, lalu coba lagi.",
             "timeout": "Pemasangan terlalu lama dan telah dihentikan. Periksa jaringan, lalu coba lagi.",
             "pathMissing": "Paket telah dipasang, tetapi motrix tidak ada dalam PATH. Buka terminal baru atau tambahkan direktori pemasangan yang dilaporkan ke PATH.",
             "pathShadowed": "Berkas eksekusi motrix lain ditemukan lebih awal dalam PATH. Hapus entri lama atau perbaiki PATH, lalu periksa lagi.",
-            "verifyFailed": "Pemasang selesai, tetapi Motrix tidak dapat memverifikasi berkas eksekusi motrix yang aktif.",
+            "verifyFailed": "Pemasang selesai, tetapi FastDownload tidak dapat memverifikasi berkas eksekusi motrix yang aktif.",
             "installFailed": "Pengelola paket tidak dapat memasang @motrix/cli. Periksa detailnya, lalu coba lagi atau jalankan perintah secara manual.",
-            "unknown": "Motrix tidak dapat memeriksa alat baris perintah. Coba lagi atau jalankan perintah yang disalin secara manual."
+            "unknown": "FastDownload tidak dapat memeriksa alat baris perintah. Coba lagi atau jalankan perintah yang disalin secara manual."
           }
         },
         "remote": {
@@ -1942,7 +1942,7 @@
           "revoke": "Cabut akses"
         },
         "pairToast": {
-          "title": "{{name}} ingin dipasangkan dengan Motrix",
+          "title": "{{name}} ingin dipasangkan dengan FastDownload",
           "code": "Kode verifikasi: {{code}}",
           "allow": "Izinkan",
           "deny": "Jangan izinkan"
@@ -1976,7 +1976,7 @@
           "bytes": "{{received}} / {{total}} byte",
           "directory": "Direktori pemasangan: {{path}}",
           "detectionRefreshFailed": "Deteksi FFmpeg tidak dapat diperbarui. Klik Segarkan lagi.",
-          "restartPluginHint": "Mulai ulang Motrix agar plugin aktif mendeteksi pemasangan.",
+          "restartPluginHint": "Mulai ulang FastDownload agar plugin aktif mendeteksi pemasangan.",
           "phases": {
             "idle": "Menyiapkan unduhan…",
             "metadata": "Mencari rilis FFmpeg…",
@@ -2006,7 +2006,7 @@
           "source": "Sumber",
           "location": "Lokasi yang diperiksa",
           "result": "Hasil",
-          "copyManagedPath": "Salin jalur FFmpeg Motrix",
+          "copyManagedPath": "Salin jalur FFmpeg FastDownload",
           "editCustomPath": "Edit jalur FFmpeg khusus",
           "finishEditingCustomPath": "Selesai mengedit jalur FFmpeg khusus",
           "notConfigured": "Belum diatur",
@@ -2021,7 +2021,7 @@
         },
         "candidateKind": {
           "manual": "Jalur khusus",
-          "userData": "Direktori data Motrix",
+          "userData": "Direktori data FastDownload",
           "env": "MOTRIX_FFMPEG_BIN",
           "path": "PATH sistem"
         },
@@ -2038,10 +2038,10 @@
         "stagingMBDesc": "Berlaku untuk tiap plugin dan tiap tugas.",
         "opTimeoutSec": "Batas waktu FFmpeg (detik)",
         "opTimeoutSecDesc": "60–3.600 detik per operasi.",
-        "restartHint": "Disimpan. Mulai ulang Motrix agar plugin aktif mendeteksi perubahan.",
+        "restartHint": "Disimpan. Mulai ulang FastDownload agar plugin aktif mendeteksi perubahan.",
         "applyHint": "Setelah menyimpan, pindai ulang di ekstensi browser.",
         "savedTitle": "Pengaturan FFmpeg disimpan",
-        "desktopSavedHint": "Unduhan media baru menggunakan jalur yang disimpan. Mulai ulang Motrix agar plugin aktif mendeteksi perubahan.",
+        "desktopSavedHint": "Unduhan media baru menggunakan jalur yang disimpan. Mulai ulang FastDownload agar plugin aktif mendeteksi perubahan.",
         "pipelineUnavailable": "Dukungan unduhan media tidak tersedia.",
         "ffmpegRequired": "Unduhan ini memerlukan FFmpeg. Atur di Pengaturan → Integrasi → Alat media, simpan, lalu coba lagi.",
         "advanced": "Opsi lanjutan",
@@ -2051,7 +2051,7 @@
           "refresh": "Re-detect yt-dlp",
           "pendingPath": "Simpan untuk memeriksa lokasi baru.",
           "binaryPath": "yt-dlp path",
-          "binaryPathDesc": "Kosongkan agar Motrix mencari yt-dlp secara otomatis.",
+          "binaryPathDesc": "Kosongkan agar FastDownload mencari yt-dlp secara otomatis.",
           "binaryPathPlaceholder": "Deteksi otomatis",
           "format": "Format unduhan",
           "formatPresets": {
@@ -2078,13 +2078,13 @@
       "pairResolveFailed": "Keputusan Anda tidak dapat dikirim — coba lagi.",
       "appimage": {
         "title": "Integrasi desktop",
-        "desc": "Daftarkan AppImage Motrix ini pada desktop agar browser dan tautan magnet dapat meneruskan unduhan kepadanya.",
+        "desc": "Daftarkan AppImage FastDownload ini pada desktop agar browser dan tautan magnet dapat meneruskan unduhan kepadanya.",
         "enable": "Aktifkan integrasi desktop",
         "remove": "Hapus integrasi desktop",
         "prompt": {
-          "title": "Integrasikan Motrix dengan desktop?",
-          "message": "Izinkan AppImage Motrix ini mendaftar pada lingkungan desktop Anda?",
-          "detail": "Motrix akan menambahkan entri desktop dan ikon dalam direktori data pengguna, lalu mendaftarkan dirinya untuk membuka tautan motrix:, tautan magnet, dan berkas .torrent. Dengan demikian, browser dan ekstensi Motrix dapat menjalankan Motrix dan meneruskan unduhan kepadanya. Tidak ada yang ditulis di luar direktori home Anda, dan tindakan ini dapat dibatalkan dari Pengaturan.",
+          "title": "Integrasikan FastDownload dengan desktop?",
+          "message": "Izinkan AppImage FastDownload ini mendaftar pada lingkungan desktop Anda?",
+          "detail": "FastDownload akan menambahkan entri desktop dan ikon dalam direktori data pengguna, lalu mendaftarkan dirinya untuk membuka tautan motrix:, tautan magnet, dan berkas .torrent. Dengan demikian, browser dan ekstensi Motrix dapat menjalankan FastDownload dan meneruskan unduhan kepadanya. Tidak ada yang ditulis di luar direktori home Anda, dan tindakan ini dapat dibatalkan dari Pengaturan.",
           "accept": "Integrasikan",
           "decline": "Nanti saja"
         },
@@ -2092,11 +2092,11 @@
           "healthy": "Terintegrasi dengan desktop ini.",
           "notIntegrated": "Belum terintegrasi dengan desktop ini.",
           "failedTitle": "Integrasi desktop belum lengkap",
-          "failedDetail": "Motrix tidak dapat mendaftarkan dirinya sebagai pembuka tautannya. Penerusan unduhan dari browser mungkin tidak berfungsi hingga Anda mengaktifkan kembali integrasi desktop.",
-          "removeBlockedDetail": "Motrix tidak dapat memulihkan asosiasi aplikasi sebelumnya yang terverifikasi dengan aman, sehingga entri desktopnya dipertahankan agar tidak meninggalkan asosiasi bawaan yang rusak. Pilih aplikasi bawaan lain di pengaturan desktop, lalu coba hapus integrasi lagi.",
-          "externalManaged": "Integrasi desktop disediakan oleh instalasi Motrix lain."
+          "failedDetail": "FastDownload tidak dapat mendaftarkan dirinya sebagai pembuka tautannya. Penerusan unduhan dari browser mungkin tidak berfungsi hingga Anda mengaktifkan kembali integrasi desktop.",
+          "removeBlockedDetail": "FastDownload tidak dapat memulihkan asosiasi aplikasi sebelumnya yang terverifikasi dengan aman, sehingga entri desktopnya dipertahankan agar tidak meninggalkan asosiasi bawaan yang rusak. Pilih aplikasi bawaan lain di pengaturan desktop, lalu coba hapus integrasi lagi.",
+          "externalManaged": "Integrasi desktop disediakan oleh instalasi FastDownload lain."
         },
-        "movedHint": "Jika Anda memindahkan AppImage saat Motrix ditutup, tautan mungkin gagal menjalankannya hingga Anda membuka Motrix sekali dari lokasi barunya."
+        "movedHint": "Jika Anda memindahkan AppImage saat FastDownload ditutup, tautan mungkin gagal menjalankannya hingga Anda membuka FastDownload sekali dari lokasi barunya."
       },
       "appimageHost": {
         "title": "Jalankan AppImage dari browser",
@@ -2152,8 +2152,8 @@
       "retrySync": "Coba sinkronkan lagi",
       "applyFailedTitle": "Pengaturan disimpan; beberapa perubahan tidak dapat diterapkan",
       "applyFailedBody": "Konfigurasi yang disimpan tetap dipertahankan. Periksa log aplikasi dan mulai ulang layanan yang terdampak setelah menyelesaikan masalahnya.",
-      "appRestartTitle": "Mulai ulang Motrix untuk menerapkan pengaturan",
-      "appRestartBody": "Pengaturan Anda telah disimpan. Mulai ulang Motrix saat Anda siap."
+      "appRestartTitle": "Mulai ulang FastDownload untuk menerapkan pengaturan",
+      "appRestartBody": "Pengaturan Anda telah disimpan. Mulai ulang FastDownload saat Anda siap."
     },
     "connection": {
       "originMismatchTitle": "Alamat akses server tidak cocok.",
@@ -2163,11 +2163,11 @@
     },
     "portable": {
       "title": "Portable mode",
-      "startupError": "Motrix could not open its portable data directory. Check that the data folder beside Motrix.exe is writable and that no external profile override is set. Motrix has not switched to the system profile.",
+      "startupError": "FastDownload could not open its portable data directory. Check that the data folder beside FastDownload.exe is writable and that no external profile override is set. FastDownload has not switched to the system profile.",
       "integrationUnavailable": "Portable mode keeps system settings unchanged. Startup registration, file associations, and system tool installation are unavailable.",
-      "browserDescription": "The local bridge remains available while Motrix is running. Portable mode does not register a browser launcher or change existing browser integration.",
-      "updateDescription": "Download the Windows ZIP, exit Motrix, and move the entire data folder to the new version. Portable mode never runs the installer.",
-      "recoveryError": "Portable data could not be recovered safely. Keep the data folder and check the logs and directory permissions before retrying. Motrix has stopped without using the system profile.",
+      "browserDescription": "The local bridge remains available while FastDownload is running. Portable mode does not register a browser launcher or change existing browser integration.",
+      "updateDescription": "Download the Windows ZIP, exit FastDownload, and move the entire data folder to the new version. Portable mode never runs the installer.",
+      "recoveryError": "Portable data could not be recovered safely. Keep the data folder and check the logs and directory permissions before retrying. FastDownload has stopped without using the system profile.",
       "enginePathDescription": "Portable mode manages engine state inside the data folder for the current application location."
     },
     "nas": {
@@ -2213,15 +2213,15 @@
   },
   "menu": {
     "app": {
-      "title": "Motrix",
-      "about": "Tentang Motrix",
+      "title": "FastDownload",
+      "about": "Tentang FastDownload",
       "preferences": "Pengaturan…",
       "checkForUpdates": "Periksa pembaruan",
-      "show": "Tampilkan Motrix",
-      "hide": "Sembunyikan Motrix",
+      "show": "Tampilkan FastDownload",
+      "hide": "Sembunyikan FastDownload",
       "hideOthers": "Sembunyikan lainnya",
       "unhide": "Tampilkan semua",
-      "quit": "Keluar dari Motrix"
+      "quit": "Keluar dari FastDownload"
     },
     "file": {
       "title": "Berkas"
@@ -2466,7 +2466,7 @@
       "attentionGeneric": "Lihat log untuk detailnya.",
       "viewIssue": "Lihat masalah",
       "uninstallConfirmTitle": "Copot {{name}}?",
-      "uninstallConfirmDesc": "Plugin dan pengaturannya yang tersimpan akan dihapus dari Motrix.",
+      "uninstallConfirmDesc": "Plugin dan pengaturannya yang tersimpan akan dihapus dari FastDownload.",
       "operations": "Operations",
       "operationsFailed": "The operation panel could not load. Try again."
     },
@@ -2515,7 +2515,7 @@
       "builtinUpdateTitle": "Perbarui plugin bawaan",
       "builtinConsentLead": "Pembaruan ini meminta akses baru:",
       "revertToBundled": "Kembalikan ke versi bawaan",
-      "restartRequired": "Pembaruan terpasang. Mulai ulang Motrix untuk menyelesaikan penerapannya.",
+      "restartRequired": "Pembaruan terpasang. Mulai ulang FastDownload untuk menyelesaikan penerapannya.",
       "updateInstalled": "Pembaruan terpasang.",
       "actionFailed": "Tindakan tidak dapat diselesaikan."
     },
@@ -2793,7 +2793,7 @@
       "error": {
         "invalidPayload": "Permintaan dari ekstensi tidak valid",
         "invalidUrlScheme": "URL harus menggunakan http: atau https:",
-        "unsupportedKind": "Unduhan {{kind}} tidak didukung di versi Motrix ini",
+        "unsupportedKind": "Unduhan {{kind}} tidak didukung di versi FastDownload ini",
         "unsupportedLive": "Siaran langsung tidak dapat diunduh",
         "unsupportedMaster": "Ekstensi mengirim daftar putar master; yang diperlukan adalah daftar putar varian",
         "unsupportedEncryption": "Konten yang dilindungi DRM tidak dapat diunduh",
@@ -2815,7 +2815,7 @@
       "title": "Pemberitahuan penggunaan",
       "language": "Bahasa",
       "summary": "Baca informasi berikut sebelum melanjutkan.",
-      "body": "Motrix hanya menyediakan pengelolaan unduhan. Motrix tidak menyediakan, menyimpan, menghosting, atau merekomendasikan konten untuk diunduh. Anda harus memastikan bahwa setiap tindakan mengakses, menggunakan, atau membagikan konten melalui Motrix memiliki izin yang sah dan mematuhi hukum hak cipta serta hukum lain yang berlaku. Anda bertanggung jawab atas segala konsekuensi dari mengunduh, menggunakan, atau membagikan konten. Dengan memilih “Setuju dan lanjutkan”, Anda menyatakan telah membaca dan memahami pemberitahuan ini.",
+      "body": "FastDownload hanya menyediakan pengelolaan unduhan. FastDownload tidak menyediakan, menyimpan, menghosting, atau merekomendasikan konten untuk diunduh. Anda harus memastikan bahwa setiap tindakan mengakses, menggunakan, atau membagikan konten melalui FastDownload memiliki izin yang sah dan mematuhi hukum hak cipta serta hukum lain yang berlaku. Anda bertanggung jawab atas segala konsekuensi dari mengunduh, menggunakan, atau membagikan konten. Dengan memilih “Setuju dan lanjutkan”, Anda menyatakan telah membaca dan memahami pemberitahuan ini.",
       "highlights": {
         "downloadManagement": "hanya menyediakan pengelolaan unduhan",
         "authorized": "memiliki izin yang sah",
@@ -2849,7 +2849,7 @@
     },
     "dnsFallback": {
       "title": "{{name}} dicoba ulang dengan DNS sistem",
-      "body": "Motrix tidak dapat menjangkau server DNS, sehingga beralih ke DNS sistem untuk sesi ini."
+      "body": "FastDownload tidak dapat menjangkau server DNS, sehingga beralih ke DNS sistem untuk sesi ini."
     },
     "center": {
       "title": "Notifikasi",
@@ -2943,7 +2943,7 @@
     },
     "openFileTitle": "Select a file",
     "saveFileTitle": "Save a file",
-    "fileDescription": "Browse files on the Motrix server.",
+    "fileDescription": "Browse files on the FastDownload server.",
     "selectFile": "Select file",
     "saveFile": "Use this filename",
     "files": "Files and folders",
@@ -3023,9 +3023,9 @@
     "perSecond": "{{value}}/dtk"
   },
   "protocol": {
-    "title": "Motrix",
+    "title": "FastDownload",
     "deprecatedScheme": "Protokol mo:// telah dihentikan. Gunakan motrix://.",
-    "deprecatedCommand": "Tindakan tautan ini telah dihentikan. Gunakan kontrol di Motrix.",
+    "deprecatedCommand": "Tindakan tautan ini telah dihentikan. Gunakan kontrol di FastDownload.",
     "unsupportedCommand": "Perintah tautan ini tidak didukung.",
     "unsupportedParameters": "Tautan berisi parameter yang tidak didukung. Tidak ada yang dibuka atau diubah.",
     "invalidLink": "Tautan Motrix ini tidak valid.",
@@ -3064,13 +3064,13 @@
     "retry": "Migrate remaining",
     "viewTasks": "View downloads",
     "freshDownload": "Download again…",
-    "freshDescription": "Choose where to save the new download. Motrix will create a separate folder and open the download form for you to confirm. It will start from the beginning and leave your old files untouched.",
+    "freshDescription": "Choose where to save the new download. FastDownload will create a separate folder and open the download form for you to confirm. It will start from the beginning and leave your old files untouched.",
     "freshDestination": "Choose where to save the new download",
     "chooseDestination": "Choose another location…",
     "requestSettingsHelp": "Untuk file cookie lama, masukkan header Cookie yang diperlukan. Untuk nama pengguna dan kata sandi HTTP, masukkan header Authorization yang setara. Masukkan kredensial proksi di URL proksi.",
     "unsupportedOptions": "Opsi yang tidak didukung: {{options}}",
     "ignoredOptions": "Opsi yang tidak didukung diabaikan: {{options}}",
-    "currentProxyDescription": "Unduhan yang dimigrasikan menggunakan pengaturan proxy unduhan Motrix saat ini. Pengaturan proxy lama tidak dipertahankan.",
+    "currentProxyDescription": "Unduhan yang dimigrasikan menggunakan pengaturan proxy unduhan FastDownload saat ini. Pengaturan proxy lama tidak dipertahankan.",
     "requestOptions": "Pengaturan permintaan tersimpan: {{options}}",
     "requestSettingsDescription": "Pengaturan permintaan lama tidak disalin. Masukkan kembali di bagian Lanjutan sebelum mengunduh ke folder baru.",
     "reconfigureDownload": "Atur ulang dan unduh…",
@@ -3093,14 +3093,14 @@
       "commit-failed": "Import failed. You can try again."
     },
     "errors": {
-      "pageUnavailable": "Migration couldn’t open. Restart Motrix and try again. Downloads already imported are kept.",
+      "pageUnavailable": "Migration couldn’t open. Restart FastDownload and try again. Downloads already imported are kept.",
       "failed": "The operation couldn’t be completed. Please try again.",
       "consentRequired": "Accept the agreement before opening migration.",
       "invalidSource": "No Motrix v1 data was found here. Choose its original data folder.",
       "unsafeSource": "This data folder can’t be read safely. Choose the original Motrix v1 folder.",
       "unsafeBackup": "A safe backup couldn’t be created, so importing has stopped.",
       "tooLarge": "This task list is too large to import.",
-      "tooManySources": "Too many folders have been opened. Restart Motrix and try again.",
+      "tooManySources": "Too many folders have been opened. Restart FastDownload and try again.",
       "sourceNotAuthorized": "Select the old data folder using the folder picker.",
       "expiredPreview": "This task list needs refreshing. Check again before importing.",
       "changedSource": "The old task data has changed. Check again before importing.",
@@ -3114,8 +3114,8 @@
       "metadataRequired": "Choose this task’s original torrent file first.",
       "unsafePath": "Choose a folder you can access.",
       "mirrorsUnsupported": "This task uses multiple download links. Copy the link you want to use and add a new download.",
-      "stopping": "Motrix is closing. Reopen it to continue importing.",
-      "desktopOnly": "Open migration in the Motrix desktop app.",
+      "stopping": "FastDownload is closing. Reopen it to continue importing.",
+      "desktopOnly": "Open migration in the FastDownload desktop app.",
       "metadataMismatch": "This torrent does not match the old task. Choose its original torrent file.",
       "checkpointUnavailable": "This version can’t resume the old files. You can download again in a new folder.",
       "activationSourceMissing": "Some original task information is missing. Download again in a new folder.",
@@ -3124,7 +3124,7 @@
       "payloadMissing": "Some original files are missing, including files previously left unselected. All are needed to resume this task. Download again in a new folder.",
       "payloadUnsafe": "The original files can’t be updated safely because of file links or permissions. Keep them and download again in a new folder.",
       "controlRequired": "The saved download progress is missing. Download again in a new folder.",
-      "activationUncertain": "Motrix couldn’t safely resume this task. The original files are protected. You can download again in a new folder.",
+      "activationUncertain": "FastDownload couldn’t safely resume this task. The original files are protected. You can download again in a new folder.",
       "httpContentChanged": "Data yang diunduh berbeda dari konten server.",
       "httpRangeUnsupported": "Server tidak mendukung rentang byte yang diperlukan.",
       "httpValidatorRequired": "Server tidak menyediakan pengenal versi sumber daya yang andal.",
@@ -3139,7 +3139,7 @@
     "chooseTorrent": "Choose torrent…",
     "torrentFile": "Torrent file",
     "verifyAndContinue": "Verifikasi dan lanjutkan",
-    "verifyDescription": "Motrix will verify the original files, then continue with your previous file selection. While downloading, it may upload data and write shared pieces to unselected files. It won’t seed automatically when finished.",
+    "verifyDescription": "FastDownload will verify the original files, then continue with your previous file selection. While downloading, it may upload data and write shared pieces to unselected files. It won’t seed automatically when finished.",
     "authorizeOriginalDirectory": "Choose the original download folder",
     "verifyReady": "Verify your existing files to continue this download, or start again in a new folder.",
     "trackersReadOnly": "This download keeps its original trackers. They can’t be changed here.",
@@ -3155,7 +3155,7 @@
       },
       "pathUnavailable": "Download location unavailable",
       "footerNote": "Imported tasks will stay paused.",
-      "introduction": "Choose the downloads you’d like to add to Motrix.",
+      "introduction": "Choose the downloads you’d like to add to FastDownload.",
       "selectionTitle": "Choose what to migrate",
       "searchEmpty": "No matching downloads.",
       "resultEmptyTitle": "No new downloads",
@@ -3213,7 +3213,7 @@
       }
     },
     "importSelected": "Migrate",
-    "httpResumeDescription": "Motrix akan membandingkan semua rentang yang diunduh dengan server, lalu melanjutkan di folder asli. Verifikasi mentransfer ulang rentang tersebut; pengaturan permintaan tersimpan tetap di memori.",
+    "httpResumeDescription": "FastDownload akan membandingkan semua rentang yang diunduh dengan server, lalu melanjutkan di folder asli. Verifikasi mentransfer ulang rentang tersebut; pengaturan permintaan tersimpan tetap di memori.",
     "httpVerifying": "Menyiapkan atau memverifikasi…",
     "httpOriginalFilesKept": "Berkas yang ada dipertahankan."
   },

@@ -598,7 +598,7 @@ describe('MediaToolsSection', () => {
     )
     expect(
       screen.getByText(
-        'Restart Motrix for active plugins to detect the installation.'
+        'Restart FastDownload for active plugins to detect the installation.'
       )
     ).toBeInTheDocument()
     expect(
@@ -707,7 +707,7 @@ describe('MediaToolsSection', () => {
     expect(screen.getByText(source, { exact: false })).toBeVisible()
     expect(screen.getByText(count, { exact: false })).toBeVisible()
     const managedPathButton = await screen.findByRole('button', {
-      name: 'Copy Motrix FFmpeg path',
+      name: 'Copy FastDownload FFmpeg path',
     })
     const managedRow = screen.getByTestId('candidate-row-userData')
     expect(within(managedRow).getByTitle(managedPath)).toHaveAttribute(
@@ -741,7 +741,7 @@ describe('MediaToolsSection', () => {
     )
     expect(within(row).getByText('Installed directory:')).toBeVisible()
     fireEvent.click(
-      within(row).getByRole('button', { name: 'Copy Motrix FFmpeg path' })
+      within(row).getByRole('button', { name: 'Copy FastDownload FFmpeg path' })
     )
     await waitFor(() =>
       expect(navigator.clipboard.writeText).toHaveBeenCalledWith(directory)

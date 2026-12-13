@@ -161,7 +161,7 @@
         "listenPort": "Dinleme bağlantı noktası",
         "diagnostics": {
           "title": "Motor tanılama",
-          "description": "Motoru kontrol edin, Motrix’in RPC bağlantı noktasını kullanan işlemi belirleyin ve motoru güvenle kurtarın.",
+          "description": "Motoru kontrol edin, FastDownload’in RPC bağlantı noktasını kullanan işlemi belirleyin ve motoru güvenle kurtarın.",
           "open": "Tanıla",
           "checking": "Motor kontrolleri çalıştırılıyor…",
           "runAgain": "Yeniden çalıştır",
@@ -191,28 +191,28 @@
           "process": {
             "none": "Bağlantı noktası çakışması yok",
             "unidentified": "Tanımlanamadı, durdurulmayacak",
-            "current_app": "PID {{pid}} ({{name}}), Motrix tarafından yönetiliyor",
-            "verified_orphan": "PID {{pid}} ({{name}}), Motrix’ten kalan işlem olduğu doğrulandı; güvenle durdurulabilir",
+            "current_app": "PID {{pid}} ({{name}}), FastDownload tarafından yönetiliyor",
+            "verified_orphan": "PID {{pid}} ({{name}}), FastDownload’ten kalan işlem olduğu doğrulandı; güvenle durdurulabilir",
             "external_aria2": "PID {{pid}} ({{name}}), hangi uygulamaya ait olduğu doğrulanamadı; durdurulmayacak",
             "other": "PID {{pid}} ({{name}}), hangi uygulamaya ait olduğu doğrulanamadı; durdurulmayacak",
             "unknown": "PID {{pid}}, tanımlanamadı; durdurulmayacak"
           },
           "communication": {
-            "ready": "Motrix, aria2 ile iletişim kurabiliyor."
+            "ready": "FastDownload, aria2 ile iletişim kurabiliyor."
           },
           "reason": {
-            "port_in_use": "Motrix’in RPC bağlantı noktası kullanımda olduğu için aria2 motoru başlatılamadı.",
+            "port_in_use": "FastDownload’in RPC bağlantı noktası kullanımda olduğu için aria2 motoru başlatılamadı.",
             "binary_unavailable": "Uygulamayla gelen aria2 yürütülebilir dosyası eksik veya kullanılamıyor.",
             "spawn_failed": "aria2 işlemi oluşturulamadı.",
-            "rpc_unavailable": "aria2 motoru başlatıldı ancak Motrix’in RPC bağlantılarını kabul etmedi.",
+            "rpc_unavailable": "aria2 motoru başlatıldı ancak FastDownload’in RPC bağlantılarını kabul etmedi.",
             "unexpected_exit": "aria2 motoru beklenmedik şekilde kapandı.",
-            "health_check_failed": "aria2, Motrix’e yanıt vermeyi durdurdu.",
+            "health_check_failed": "aria2, FastDownload’e yanıt vermeyi durdurdu.",
             "unknown": "aria2 motoru bilinmeyen bir nedenle başlatılamadı."
           },
           "recommendation": {
             "title": "Önerilen kurtarma işlemi",
             "retry": "Bağlantı noktası boş. Ayarlarınızı değiştirmeden aria2’yi yeniden başlatmayı deneyin.",
-            "force_terminate": "Bu işlemin Motrix’e ait olduğu doğrulandı. PID {{pid}} işlemini zorla durdurun, ardından aria2’yi Motrix’in {{rpcPort}} RPC bağlantı noktasında yeniden başlatın.",
+            "force_terminate": "Bu işlemin FastDownload’e ait olduğu doğrulandı. PID {{pid}} işlemini zorla durdurun, ardından aria2’yi FastDownload’in {{rpcPort}} RPC bağlantı noktasında yeniden başlatın.",
             "switch_port": "İşlem güvenle sonlandırılamıyor. {{port}} bağlantı noktasını yalnızca alternatif olarak kullanın veya çakışan işlemi kendiniz kapatın."
           },
           "technicalDetails": "Teknik ayrıntılar",
@@ -224,22 +224,22 @@
           "recoveredOnPort": "aria2 motoru {{port}} RPC bağlantı noktasında kurtarıldı.",
           "recoveryFailed": "Motor kurtarılamadı. Güncel durum için tanılamayı yeniden çalıştırın.",
           "fallback": {
-            "available": "Motrix’in varsayılan {{port}} bağlantı noktası kullanılabilir ve şimdi geri yüklenebilir.",
-            "verifiedOrphan": "Motrix’ten kaldığı doğrulanmış bir aria2 işlemi (PID {{pid}}), varsayılan {{port}} bağlantı noktasını kullanıyor. Motrix, bağlantı noktasını geri yüklemeden önce bu işlemi güvenle durdurabilir.",
-            "blocked": "Varsayılan {{port}} bağlantı noktasını PID {{pid}} ({{name}}) kullanıyor ancak Motrix bu işlemin kendisine ait olduğunu doğrulayamıyor. İşlem sonlandırılmayacak.",
-            "unidentified": "Varsayılan {{port}} bağlantı noktasını kullanan işlem tanımlanamadı. Motrix mevcut bağlantı noktasını kullanmaya devam edecek.",
-            "restore": "Motrix’in varsayılan {{port}} bağlantı noktasını geri yükle",
-            "restoring": "Motrix’in varsayılan {{port}} bağlantı noktası geri yükleniyor…",
-            "restoredDefault": "Motrix’in varsayılan {{port}} RPC bağlantı noktası geri yüklendi.",
+            "available": "FastDownload’in varsayılan {{port}} bağlantı noktası kullanılabilir ve şimdi geri yüklenebilir.",
+            "verifiedOrphan": "FastDownload’ten kaldığı doğrulanmış bir aria2 işlemi (PID {{pid}}), varsayılan {{port}} bağlantı noktasını kullanıyor. FastDownload, bağlantı noktasını geri yüklemeden önce bu işlemi güvenle durdurabilir.",
+            "blocked": "Varsayılan {{port}} bağlantı noktasını PID {{pid}} ({{name}}) kullanıyor ancak FastDownload bu işlemin kendisine ait olduğunu doğrulayamıyor. İşlem sonlandırılmayacak.",
+            "unidentified": "Varsayılan {{port}} bağlantı noktasını kullanan işlem tanımlanamadı. FastDownload mevcut bağlantı noktasını kullanmaya devam edecek.",
+            "restore": "FastDownload’in varsayılan {{port}} bağlantı noktasını geri yükle",
+            "restoring": "FastDownload’in varsayılan {{port}} bağlantı noktası geri yükleniyor…",
+            "restoredDefault": "FastDownload’in varsayılan {{port}} RPC bağlantı noktası geri yüklendi.",
             "confirm": {
               "title": "Kalan işlem durdurulup {{port}} bağlantı noktası geri yüklensin mi?",
-              "description": "PID {{pid}} işleminin Motrix’ten kalan bir aria2 işlemi olduğu doğrulandı. İşlem durdurulacak, varsayılan {{port}} bağlantı noktası kaydedilecek ve aria2 yeniden başlatılacak.",
+              "description": "PID {{pid}} işleminin FastDownload’ten kalan bir aria2 işlemi olduğu doğrulandı. İşlem durdurulacak, varsayılan {{port}} bağlantı noktası kaydedilecek ve aria2 yeniden başlatılacak.",
               "action": "Durdur ve {{port}} bağlantı noktasını geri yükle"
             }
           },
           "confirmForce": {
             "title": "Kalan aria2 işlemi zorla durdurulsun mu?",
-            "description": "PID {{pid}}, Motrix’le gelen yürütülebilir dosya, özel RPC gizli anahtarı ve veri yollarıyla eşleşiyor. İşlem hemen sonlandırılacak, ardından aria2 Motrix’in RPC bağlantı noktasında yeniden başlatılacak.",
+            "description": "PID {{pid}}, FastDownload’le gelen yürütülebilir dosya, özel RPC gizli anahtarı ve veri yollarıyla eşleşiyor. İşlem hemen sonlandırılacak, ardından aria2 FastDownload’in RPC bağlantı noktasında yeniden başlatılacak.",
             "action": "Zorla durdur ve kurtar"
           },
           "details": "Tanılama ayrıntıları",
@@ -862,7 +862,7 @@
         "revealInFileStation": "Show in File Station",
         "nasFileUnavailable": "File access could not be authorized. Check the account and folder permissions.",
         "fileStationWindowBlocked": "The browser blocked the File Station window. Allow popups for this site and try again.",
-        "fnosHostRequired": "Bu dosya işlemini kullanmak için Motrix’i fnOS masaüstünden veya mobil uygulamadan açın.",
+        "fnosHostRequired": "Bu dosya işlemini kullanmak için FastDownload’i fnOS masaüstünden veya mobil uygulamadan açın.",
         "checkFileStatus": "Dosya durumunu denetle",
         "checkAllFiles": "Tamamlanan tüm dosyaları denetle",
         "cancelFileCheck": "Dosya denetimini iptal et"
@@ -1036,8 +1036,8 @@
       "duplicate": {
         "title": "Bu torrent zaten var",
         "active-info-hash": "{{name}} zaten etkin. aria2 aynı torrent içeriğini aynı anda iki kez çalıştıramaz.",
-        "selection-mismatch": "{{name}}, farklı bir dosya seçimiyle aynı hedefi kullanıyor. Motrix mevcut dosyaların üzerine yazmaz veya size bildirmeden farklı adla bir kopya oluşturmaz.",
-        "existing-files": "{{name}} bu hedefte zaten var ancak görev kaydı kullanılamıyor. Motrix mevcut dosyaların üzerine yazmaz.",
+        "selection-mismatch": "{{name}}, farklı bir dosya seçimiyle aynı hedefi kullanıyor. FastDownload mevcut dosyaların üzerine yazmaz veya size bildirmeden farklı adla bir kopya oluşturmaz.",
+        "existing-files": "{{name}} bu hedefte zaten var ancak görev kaydı kullanılamıyor. FastDownload mevcut dosyaların üzerine yazmaz.",
         "filesOnDisk": "Torrent dosyaları",
         "showExisting": "Mevcut görevi göster",
         "createCopy": "Ayrı kopya oluştur"
@@ -1123,7 +1123,7 @@
         "resumePathInvalid": "Kayıtlı çıktı yolu geçersiz olduğu için kısmen indirilen dosya korundu.",
         "resumeSourceChanged": "İndirme başladıktan sonra uzak dosya değiştiği için kısmen indirilen dosya korundu.",
         "resumeRangeUnsupported": "Sunucu, kalan dosya aralığından güvenle devam etmeyi desteklemediği için kısmen indirilen dosya korundu.",
-        "resumeValidationFailed": "Motrix uzak dosyanın değişmediğini doğrulayamadığı için kısmen indirilen dosya korundu.",
+        "resumeValidationFailed": "FastDownload uzak dosyanın değişmediğini doğrulayamadığı için kısmen indirilen dosya korundu.",
         "mediaInterrupted": "Uygulama yeniden başlatıldığı için bu medya indirmesi kesintiye uğradı ve sürdürülemiyor. Tekrar denemek için yeniden ekleyin.",
         "portableExternalPath": "This task uses a location outside the portable folder. The application moved or the original directory is unavailable. Check the download location before retrying."
       }
@@ -1177,7 +1177,7 @@
       "locate": "Find existing files…",
       "recheck": "Check files…",
       "moveDescription": "Choose a new folder for your downloaded files. Seeding pauses while they move.",
-      "locateDescription": "Choose where your downloaded files are now. Motrix will check them so you can continue seeding.",
+      "locateDescription": "Choose where your downloaded files are now. FastDownload will check them so you can continue seeding.",
       "recheckDescription": "Check that your downloaded files are complete. This will not change the files or download them again.",
       "directory": "Folder",
       "name": "File or folder name",
@@ -1197,8 +1197,8 @@
         "busy": "Another file operation is still running. Please wait for it to finish.",
         "destination": "Choose a different folder or file name. The location may already contain these files or be inside the current folder.",
         "conflict": "Another download is using these files. Open that task to change their location.",
-        "engine": "Motrix could not stop this task. Please try again.",
-        "failed": "Motrix could not access or move the files. Check the folder, available space, and permission to use it.",
+        "engine": "FastDownload could not stop this task. Please try again.",
+        "failed": "FastDownload could not access or move the files. Check the folder, available space, and permission to use it.",
         "cancelled": "Check cancelled."
       }
     }
@@ -1245,7 +1245,7 @@
     },
     "general": {
       "launchAtStartup": "Oturum açıldığında aç",
-      "launchAtStartupDesc": "Oturum açtığınızda Motrix’i otomatik olarak başlatın.",
+      "launchAtStartupDesc": "Oturum açtığınızda FastDownload’i otomatik olarak başlatın.",
       "linuxAutostartDesc": "Oturum açıldığında başlatmayı masaüstü ortamınızda yapılandırın.",
       "linuxAutostartGuide": "Kurulum kılavuzunu görüntüle",
       "showMainWindowAtLogin": "Oturum açıldığında pencereyi göster",
@@ -1310,16 +1310,16 @@
       "reduceMotion": "Hareketi azalt",
       "reduceMotionDesc": "Uygulama genelinde daha az animasyon kullanın.",
       "hardwareAcceleration": "Donanım hızlandırma",
-      "hardwareAccelerationDesc": "Daha akıcı görüntü için ekran kartını kullanır. Pencere titriyorsa veya Motrix çöküyorsa kapatın. Değişiklikler Motrix yeniden başlatılınca uygulanır.",
+      "hardwareAccelerationDesc": "Daha akıcı görüntü için ekran kartını kullanır. Pencere titriyorsa veya FastDownload çöküyorsa kapatın. Değişiklikler FastDownload yeniden başlatılınca uygulanır.",
       "hardwareAccelerationRecoveryTitle": "Donanım hızlandırma kapatıldı",
-      "hardwareAccelerationRecoveryBody": "Tekrarlanan görüntü çökmeleri nedeniyle Motrix donanım hızlandırmayı kapattı. Ayarlar → Görünüm bölümünden yeniden açıp Motrix’i yeniden başlatabilirsiniz.",
+      "hardwareAccelerationRecoveryBody": "Tekrarlanan görüntü çökmeleri nedeniyle FastDownload donanım hızlandırmayı kapattı. Ayarlar → Görünüm bölümünden yeniden açıp FastDownload’i yeniden başlatabilirsiniz.",
       "liquidGlassEffect": "Liquid Glass",
       "liquidGlassEffectDesc": "İndirme araç çubuğuna yarı saydam cam efekti uygulayın.",
       "liquidGlassEffectMacDesc": "macOS 26 ve üzeri sürümlerde pencereye de uygulanır. Bu ayar değiştiğinde pencere yeniden açılır.",
       "runMode": "Uygulamanın gösterileceği yer",
       "runModeStandard": "Dock ve Menü Çubuğu",
       "runModeTray": "Yalnızca Menü Çubuğu",
-      "runModeLaunch": "Motrix açıldığında",
+      "runModeLaunch": "FastDownload açıldığında",
       "runModeStandardDesktop": "Ana Pencereyi Aç",
       "runModeTrayDesktop": "Sistem Tepsisinde Başlat",
       "runModeLinuxDesc": "Sistem tepsisinin kullanılabilirliği ve etkinleştirme davranışı masaüstü ortamınıza bağlıdır.",
@@ -1384,14 +1384,14 @@
       }
     },
     "about": {
-      "appIconAlt": "Motrix uygulama simgesi",
+      "appIconAlt": "FastDownload uygulama simgesi",
       "version": "Sürüm {{version}}",
       "tagline": "İçerik yok olmadan önce gerçekten önemli olanı koruyun; güzelliği koruma yörüngenize alın.",
       "webVersionNote": "Bu web sürümü, dağıtım yöneticisi tarafından güncellenir.",
       "update": {
         "title": "Uygulama güncellemeleri",
-        "idleTitle": "Motrix’i güncel tutun",
-        "idle": "{{version}} sürümü yüklü. Şimdi denetleyin veya Motrix açıldığında denetlemesine izin verin.",
+        "idleTitle": "FastDownload’i güncel tutun",
+        "idle": "{{version}} sürümü yüklü. Şimdi denetleyin veya FastDownload açıldığında denetlemesine izin verin.",
         "managedTitle": "Yükleme kaynağından güncellemeler",
         "managedDescription": "Bu paketlenmiş Windows sürümü, ilk yükleme kaynağı üzerinden güncellenir. Uygulama içi güncellemeler kullanılamaz.",
         "unsupportedTitle": "Otomatik güncellemeler kullanılamıyor",
@@ -1400,27 +1400,27 @@
         "checkAction": "Denetle",
         "checking": "Denetleniyor…",
         "checkingTitle": "Güncellemeler denetleniyor…",
-        "checkingDescription": "Motrix güncelleme hizmetine bağlanılıyor…",
-        "upToDateTitle": "Motrix güncel",
+        "checkingDescription": "FastDownload güncelleme hizmetine bağlanılıyor…",
+        "upToDateTitle": "FastDownload güncel",
         "upToDate": "{{version}}, kullanıma sunulan en son sürümdür.",
-        "available": "Motrix {{version}} kullanıma sunuldu.",
-        "availableTitle": "Motrix {{version}} kullanıma sunuldu",
+        "available": "FastDownload {{version}} kullanıma sunuldu.",
+        "availableTitle": "FastDownload {{version}} kullanıma sunuldu",
         "availableDescription": "Şimdi indirin; yeniden başlatıp yüklemek için uygun zamanı kendiniz seçin.",
         "download": "Güncellemeyi indir",
         "downloading": "İndiriliyor…",
-        "downloadingTitle": "Motrix {{version}} indiriliyor",
+        "downloadingTitle": "FastDownload {{version}} indiriliyor",
         "downloadingDescription": "Bu pencereyi kapatabilirsiniz. İndirme arka planda devam edecek.",
         "downloadedTitle": "Güncelleme yüklenmeye hazır",
-        "downloaded": "Motrix {{version}} yüklenmeye hazır.",
+        "downloaded": "FastDownload {{version}} yüklenmeye hazır.",
         "restart": "Yeniden başlat ve yükle",
         "cancelledTitle": "İndirme iptal edildi",
         "cancelled": "Güncelleme indirmesi iptal edildi.",
         "cancelledDescription": "Hazır olduğunuzda indirmeyi tekrar deneyin.",
-        "errorTitle": "Motrix güncellenemedi",
+        "errorTitle": "FastDownload güncellenemedi",
         "errorDescription": "Bağlantınızı kontrol edip tekrar deneyin.",
         "error": "Güncelleme başarısız oldu: {{message}}",
         "automaticChecks": "Otomatik denetle",
-        "automaticChecksDescription": "Motrix açıldığında",
+        "automaticChecksDescription": "FastDownload açıldığında",
         "automaticChecksError": "Bu ayar kaydedilemedi",
         "channelLabel": "Güncelleme kanalı",
         "channelDescription": "Kararlı sürümleri seçin veya beta sürümündeki yeni özellikleri deneyin.",
@@ -1429,10 +1429,10 @@
         "channelBetaWarning": "Beta daha az kararlı olabilir. Yeni kararlı sürümleri de alırsınız. Kararlı kanala dönmek, sürümü düşürmeden beta güncellemelerini durdurur.",
         "channelSaveError": "Güncelleme kanalı kaydedilemedi. Tekrar deneyin.",
         "installing": "Yükleniyor…",
-        "installingDescription": "Güncelleme hazırlanıyor. Hazır olduğunda Motrix yeniden başlatılacak.",
+        "installingDescription": "Güncelleme hazırlanıyor. Hazır olduğunda FastDownload yeniden başlatılacak.",
         "manualDownload": "Elle indir",
-        "manualInstall": "Yeni sürümü indirin, Motrix’i kapatın ve yüklü uygulamayı değiştirin.",
-        "manualCrossVolume": "Diskler arasında otomatik yükleme şu anda kullanılamıyor. Yeni sürümü indirin ve Motrix’i elle değiştirin."
+        "manualInstall": "Yeni sürümü indirin, FastDownload’i kapatın ve yüklü uygulamayı değiştirin.",
+        "manualCrossVolume": "Diskler arasında otomatik yükleme şu anda kullanılamıyor. Yeni sürümü indirin ve FastDownload’i elle değiştirin."
       },
       "details": {
         "createdBy": "Geliştiren",
@@ -1676,7 +1676,7 @@
         "effect": {
           "profileSelection": "Seçilen modun sınırları uygulanır. Boş bırakılan düşük hız sınırları standart değerleri kullanır; otomatik mod ek bir uyarlanabilir sınır uygulayabilir."
         },
-        "bandwidthUsed": "Motrix en fazla %{{motrix}} kullanabilir.",
+        "bandwidthUsed": "FastDownload en fazla %{{motrix}} kullanabilir.",
         "bandwidthPending": "Bu sınırı uygulamak için her iki bağlantı hızını da girin."
       },
       "newTasks": "Yeni görevler",
@@ -1774,13 +1774,13 @@
       },
       "system": {
         "title": "Varsayılan uygulama",
-        "protocolMagnet": "Magnet bağlantılarını Motrix ile aç",
-        "protocolMagnetDesc": "Tarayıcınızdaki magnet bağlantılarını Motrix’te açın.",
-        "torrentAssociation": ".torrent dosyalarını Motrix ile aç",
-        "torrentAssociationDesc": "Bir .torrent dosyasını Motrix’te açmak için çift tıklayın.",
-        "torrentAssociationMacDesc": "Finder’da herhangi bir .torrent dosyasına sağ tıklayın → Bilgi Ver → Şununla Aç → Motrix’i seçin → Tümünü Değiştir…",
+        "protocolMagnet": "Magnet bağlantılarını FastDownload ile aç",
+        "protocolMagnetDesc": "Tarayıcınızdaki magnet bağlantılarını FastDownload’te açın.",
+        "torrentAssociation": ".torrent dosyalarını FastDownload ile aç",
+        "torrentAssociationDesc": "Bir .torrent dosyasını FastDownload’te açmak için çift tıklayın.",
+        "torrentAssociationMacDesc": "Finder’da herhangi bir .torrent dosyasına sağ tıklayın → Bilgi Ver → Şununla Aç → FastDownload’i seçin → Tümünü Değiştir…",
         "defaultAssociationsWindows": "Torrent ve magnet bağlantıları için varsayılan uygulama",
-        "defaultAssociationsWindowsDesc": "Windows ayarlarında .torrent dosyaları ve magnet bağlantıları için Motrix’i seçin. Motrix’in kurulu olması gerekir.",
+        "defaultAssociationsWindowsDesc": "Windows ayarlarında .torrent dosyaları ve magnet bağlantıları için FastDownload’i seçin. FastDownload’in kurulu olması gerekir.",
         "torrentFiles": ".torrent dosyaları",
         "magnetLinks": "Magnet bağlantıları",
         "associationStatusLabel": "Windows’ta geçerli varsayılan uygulama durumu",
@@ -1794,9 +1794,9 @@
         "defaultAssociationsLinux": "Linux dosya ve bağlantı ilişkilendirmeleri",
         "defaultAssociationsLinuxCheckingDesc": "Bu Linux paketi ve geçerli masaüstü ilişkilendirmeleri kontrol ediliyor…",
         "defaultAssociationsLinuxUnavailableDesc": "Bu uygulama ortamında masaüstü ilişkilendirme durumu kullanılamıyor.",
-        "defaultAssociationsLinuxDesc": "deb veya rpm paketi kuruluysa Motrix kendisini .torrent için varsayılan uygulama yapabilir. Magnet değişiklikleri bu iletişim kutusundaki ayarları uyguladığınızda geçerli olur.",
-        "defaultAssociationsLinuxAppImageDesc": "Bu AppImage’i güvenle kaydetmek veya kaydını kaldırmak için aşağıdaki Masaüstü entegrasyonu bölümünü kullanın. Motrix, masaüstü kaydını silmeden önce doğrulanmış önceki uygulama ilişkilendirmelerini geri yükler.",
-        "defaultAssociationsLinuxSandboxDesc": "Bu paket Motrix’i dosya ve bağlantıları açabilecek bir uygulama olarak kaydeder ancak varsayılan uygulamayı masaüstü ortamınız seçer. Paket kaldırıldığında önceki varsayılan otomatik olarak geri yüklenmeyebilir.",
+        "defaultAssociationsLinuxDesc": "deb veya rpm paketi kuruluysa FastDownload kendisini .torrent için varsayılan uygulama yapabilir. Magnet değişiklikleri bu iletişim kutusundaki ayarları uyguladığınızda geçerli olur.",
+        "defaultAssociationsLinuxAppImageDesc": "Bu AppImage’i güvenle kaydetmek veya kaydını kaldırmak için aşağıdaki Masaüstü entegrasyonu bölümünü kullanın. FastDownload, masaüstü kaydını silmeden önce doğrulanmış önceki uygulama ilişkilendirmelerini geri yükler.",
+        "defaultAssociationsLinuxSandboxDesc": "Bu paket FastDownload’i dosya ve bağlantıları açabilecek bir uygulama olarak kaydeder ancak varsayılan uygulamayı masaüstü ortamınız seçer. Paket kaldırıldığında önceki varsayılan otomatik olarak geri yüklenmeyebilir.",
         "associationStatusLabelLinux": "Linux’ta geçerli dosya ve bağlantı ilişkilendirme durumu",
         "linuxPackageDetected": "Paket: {{package}}",
         "linuxPackage": {
@@ -1807,19 +1807,19 @@
           "unknown": "Bilinmeyen paket"
         },
         "protocolMagnetAppImageDesc": "Masaüstü entegrasyonu etkinken kaydettikten hemen sonra uygulanır.",
-        "protocolMagnetSandboxDesc": "Kaydettiğinizde Motrix değişikliği isteyecek ancak korumalı alan veya masaüstü ortamı varsayılan uygulamayı elle seçmenizi gerektirebilir.",
+        "protocolMagnetSandboxDesc": "Kaydettiğinizde FastDownload değişikliği isteyecek ancak korumalı alan veya masaüstü ortamı varsayılan uygulamayı elle seçmenizi gerektirebilir.",
         "protocolMagnetApplyFailed": "Tercih kaydedildi ancak masaüstü ilişkilendirmesi değiştirilemedi. Sistem ayarlarınızdan varsayılan uygulamayı seçin.",
         "setTorrentDefaultLinux": ".torrent için varsayılan yap",
         "repairLinuxAssociations": "İlişkilendirmeleri onar",
         "viewLinuxInstructions": "Kurulum adımlarını göster",
-        "linuxActionSet": "Motrix artık .torrent dosyaları için varsayılan uygulama.",
+        "linuxActionSet": "FastDownload artık .torrent dosyaları için varsayılan uygulama.",
         "linuxActionFallback": "Bu paket için otomatik kurulum kullanılamıyor. Bunun yerine kurulum yönergeleri açıldı.",
         "linuxActionFailed": "Linux varsayılanı güncellenemedi. Masaüstü ortamınızın ayarlarını kontrol edin."
       },
       "browser": {
         "title": "Tarayıcı uzantıları",
         "masterSwitch": "Tarayıcı uzantılarını bağla",
-        "masterSwitchDesc": "Tarayıcı uzantısıyla web sayfası indirmelerini Motrix’e gönderin.",
+        "masterSwitchDesc": "Tarayıcı uzantısıyla web sayfası indirmelerini FastDownload’e gönderin.",
         "install": {
           "chrome": "Chrome",
           "edge": "Microsoft Edge",
@@ -1849,7 +1849,7 @@
           "addAction": "Ekle"
         },
         "pairToast": {
-          "title": "Bir {{browser}} uzantısı Motrix’e bağlanmak istiyor",
+          "title": "Bir {{browser}} uzantısı FastDownload’e bağlanmak istiyor",
           "extensionId": "Kimlik: {{id}}",
           "deny": "İzin verme",
           "pairCode": "Eşleştirme kodu",
@@ -1880,17 +1880,17 @@
         },
         "degradedPort": {
           "title": "Köprü alternatif bir bağlantı noktasında çalışıyor",
-          "description": "16802–16806 bağlantı noktaları kullanılamadığı için köprü {{port}} bağlantı noktasını kullanıyor. Tarayıcı uzantıları standart aralığı tarayarak köprüyü bulamaz. Yerel mesajlaşma ile eşleştirin veya sabit bir bağlantı noktası ayarlayın. Motrix CLI ve yerel mesajlaşma bileşeni etkilenmez."
+          "description": "16802–16806 bağlantı noktaları kullanılamadığı için köprü {{port}} bağlantı noktasını kullanıyor. Tarayıcı uzantıları standart aralığı tarayarak köprüyü bulamaz. Yerel mesajlaşma ile eşleştirin veya sabit bir bağlantı noktası ayarlayın. FastDownload CLI ve yerel mesajlaşma bileşeni etkilenmez."
         },
         "pairingStateDegraded": {
           "title": "Uzantı erişimi geçici olarak kapalı",
-          "description": "Motrix, eşleştirilmiş uzantı kayıtlarını güvenle güncelleyemedi. Mevcut uzantı oturumları kapatıldı ve bu çalıştırmada yeni erişim engellendi. Onarımı yeniden denemek için Motrix’i yeniden başlatın; bu ileti kaybolana kadar aşağıdaki listeye güvenmeyin."
+          "description": "FastDownload, eşleştirilmiş uzantı kayıtlarını güvenle güncelleyemedi. Mevcut uzantı oturumları kapatıldı ve bu çalıştırmada yeni erişim engellendi. Onarımı yeniden denemek için FastDownload’i yeniden başlatın; bu ileti kaybolana kadar aşağıdaki listeye güvenmeyin."
         }
       },
       "cli": {
         "title": "Komut satırı araçları",
         "tool": {
-          "title": "Motrix komut satırı aracı",
+          "title": "FastDownload komut satırı aracı",
           "description": "Bu uygulamayı kontrol etmek için terminalde motrix komutunu çalıştırın.",
           "managerLabel": "Paket yöneticisi",
           "commandLabel": "Yükleme komutu",
@@ -1934,15 +1934,15 @@
             "nodeTooOld": "Node.js 22 veya üzeri gerekli. Algılanan sürüm: {{version}}.",
             "managerMissing": "Desteklenen bir paket yöneticisi bulunamadı. npm, pnpm, Yarn Classic, Bun veya Volta yükleyip yeniden kontrol edin.",
             "sandboxed": "Bu korumalı paket içinde tek tıklamayla yükleme kullanılamıyor. Komutu kopyalayıp terminalde çalıştırın.",
-            "unsupportedWeb": "Tek tıklamayla yükleme yalnızca masaüstü uygulamasında kullanılabilir. Komutu kopyalayıp Motrix’in çalıştığı makinede çalıştırın.",
+            "unsupportedWeb": "Tek tıklamayla yükleme yalnızca masaüstü uygulamasında kullanılabilir. Komutu kopyalayıp FastDownload’in çalıştığı makinede çalıştırın.",
             "permission": "Paket yöneticisi genel yükleme konumuna yazamıyor. Node.js sürüm yöneticisi veya kullanıcının yazabildiği bir yükleme konumu kullanın; sudo kullanmayın.",
             "network": "Paket yöneticisi paket deposuna ulaşamadı. Ağınızı veya depo yapılandırmanızı kontrol edip tekrar deneyin.",
             "timeout": "Yükleme çok uzun sürdüğü için durduruldu. Ağınızı kontrol edip tekrar deneyin.",
             "pathMissing": "Paket yüklendi ancak motrix, PATH üzerinde bulunmuyor. Yeni bir terminal açın veya bildirilen yükleme klasörünü PATH değişkenine ekleyin.",
             "pathShadowed": "PATH üzerinde başka bir motrix yürütülebilir dosyası daha önce geliyor. Eski kaydı kaldırın veya PATH değişkenini düzeltip yeniden kontrol edin.",
-            "verifyFailed": "Yükleyici tamamlandı ancak Motrix etkin motrix yürütülebilir dosyasını doğrulayamadı.",
+            "verifyFailed": "Yükleyici tamamlandı ancak FastDownload etkin motrix yürütülebilir dosyasını doğrulayamadı.",
             "installFailed": "Paket yöneticisi @motrix/cli paketini yükleyemedi. Ayrıntıları inceleyip tekrar deneyin veya komutu elle çalıştırın.",
-            "unknown": "Motrix komut satırı aracını kontrol edemedi. Tekrar deneyin veya kopyalanan komutu elle çalıştırın."
+            "unknown": "FastDownload komut satırı aracını kontrol edemedi. Tekrar deneyin veya kopyalanan komutu elle çalıştırın."
           }
         },
         "remote": {
@@ -1954,7 +1954,7 @@
           "revoke": "Erişimi iptal et"
         },
         "pairToast": {
-          "title": "{{name}}, Motrix ile eşleşmek istiyor",
+          "title": "{{name}}, FastDownload ile eşleşmek istiyor",
           "code": "Doğrulama kodu: {{code}}",
           "allow": "İzin ver",
           "deny": "İzin verme"
@@ -1988,7 +1988,7 @@
           "bytes": "{{received}} / {{total}} bayt",
           "directory": "Kurulum dizini: {{path}}",
           "detectionRefreshFailed": "FFmpeg algılama durumu yenilenemedi. Yenile’ye tekrar tıklayın.",
-          "restartPluginHint": "Etkin eklentilerin kurulumu algılaması için Motrix’i yeniden başlatın.",
+          "restartPluginHint": "Etkin eklentilerin kurulumu algılaması için FastDownload’i yeniden başlatın.",
           "phases": {
             "idle": "İndirme hazırlanıyor…",
             "metadata": "FFmpeg sürümü aranıyor…",
@@ -2019,7 +2019,7 @@
           "source": "Kaynak",
           "location": "Kontrol edilen konum",
           "result": "Sonuç",
-          "copyManagedPath": "Motrix FFmpeg yolunu kopyala",
+          "copyManagedPath": "FastDownload FFmpeg yolunu kopyala",
           "editCustomPath": "Özel FFmpeg yolunu düzenle",
           "finishEditingCustomPath": "Özel FFmpeg yolunu düzenlemeyi bitir",
           "notConfigured": "Ayarlanmadı",
@@ -2034,7 +2034,7 @@
         },
         "candidateKind": {
           "manual": "Özel yol",
-          "userData": "Motrix veri klasörü",
+          "userData": "FastDownload veri klasörü",
           "env": "MOTRIX_FFMPEG_BIN",
           "path": "Sistem PATH değişkeni"
         },
@@ -2051,10 +2051,10 @@
         "stagingMBDesc": "Her eklenti ve görev için ayrı uygulanır.",
         "opTimeoutSec": "FFmpeg zaman aşımı (saniye)",
         "opTimeoutSecDesc": "İşlem başına 60–3.600 saniye.",
-        "restartHint": "Kaydedildi. Etkin eklentilerin değişiklikleri algılaması için Motrix’i yeniden başlatın.",
+        "restartHint": "Kaydedildi. Etkin eklentilerin değişiklikleri algılaması için FastDownload’i yeniden başlatın.",
         "applyHint": "Kaydettikten sonra tarayıcı uzantısında yeniden tarayın.",
         "savedTitle": "FFmpeg ayarları kaydedildi",
-        "desktopSavedHint": "Yeni medya indirmeleri kaydedilen yolu kullanır. Etkin eklentilerin değişikliği algılaması için Motrix’i yeniden başlatın.",
+        "desktopSavedHint": "Yeni medya indirmeleri kaydedilen yolu kullanır. Etkin eklentilerin değişikliği algılaması için FastDownload’i yeniden başlatın.",
         "pipelineUnavailable": "Medya indirme desteği kullanılamıyor.",
         "ffmpegRequired": "Bu indirme FFmpeg gerektirir. Ayarlar → Entegrasyon → Medya araçları bölümünden yapılandırın, kaydedin ve tekrar deneyin.",
         "advanced": "Gelişmiş seçenekler",
@@ -2064,7 +2064,7 @@
           "refresh": "Re-detect yt-dlp",
           "pendingPath": "Yeni yolu denetlemek için kaydedin.",
           "binaryPath": "yt-dlp path",
-          "binaryPathDesc": "Motrix’in yt-dlp’yi otomatik olarak bulması için boş bırakın.",
+          "binaryPathDesc": "FastDownload’in yt-dlp’yi otomatik olarak bulması için boş bırakın.",
           "binaryPathPlaceholder": "Otomatik algıla",
           "format": "İndirme biçimi",
           "formatPresets": {
@@ -2091,13 +2091,13 @@
       "pairResolveFailed": "Kararınız gönderilemedi. Tekrar deneyin.",
       "appimage": {
         "title": "Masaüstü entegrasyonu",
-        "desc": "Tarayıcıların ve magnet bağlantılarının indirmeleri bu Motrix AppImage’e gönderebilmesi için onu masaüstünüze kaydedin.",
+        "desc": "Tarayıcıların ve magnet bağlantılarının indirmeleri bu FastDownload AppImage’e gönderebilmesi için onu masaüstünüze kaydedin.",
         "enable": "Masaüstü entegrasyonunu etkinleştir",
         "remove": "Masaüstü entegrasyonunu kaldır",
         "prompt": {
-          "title": "Motrix masaüstünüzle entegre edilsin mi?",
-          "message": "Bu Motrix AppImage’in masaüstü ortamınıza kaydolmasına izin verilsin mi?",
-          "detail": "Motrix, kullanıcı veri klasörünüze bir masaüstü kaydı ve simge ekler; motrix: bağlantılarını, magnet bağlantılarını ve .torrent dosyalarını açabilecek bir uygulama olarak kaydolur. Böylece tarayıcınız ve Motrix uzantısı Motrix’i başlatıp indirmeleri ona gönderebilir. Ev klasörünüzün dışına hiçbir şey yazılmaz ve bu işlemi Ayarlar’dan geri alabilirsiniz.",
+          "title": "FastDownload masaüstünüzle entegre edilsin mi?",
+          "message": "Bu FastDownload AppImage’in masaüstü ortamınıza kaydolmasına izin verilsin mi?",
+          "detail": "FastDownload, kullanıcı veri klasörünüze bir masaüstü kaydı ve simge ekler; motrix: bağlantılarını, magnet bağlantılarını ve .torrent dosyalarını açabilecek bir uygulama olarak kaydolur. Böylece tarayıcınız ve Motrix uzantısı FastDownload’i başlatıp indirmeleri ona gönderebilir. Ev klasörünüzün dışına hiçbir şey yazılmaz ve bu işlemi Ayarlar’dan geri alabilirsiniz.",
           "accept": "Entegre et",
           "decline": "Şimdi değil"
         },
@@ -2105,11 +2105,11 @@
           "healthy": "Bu masaüstüyle entegre edildi.",
           "notIntegrated": "Bu masaüstüyle entegre edilmedi.",
           "failedTitle": "Masaüstü entegrasyonu tamamlanmadı",
-          "failedDetail": "Motrix, kendi bağlantılarını açacak uygulama olarak kaydolamadı. Masaüstü entegrasyonunu yeniden etkinleştirene kadar tarayıcıdan aktarım çalışmayabilir.",
-          "removeBlockedDetail": "Motrix, doğrulanmış önceki uygulama ilişkilendirmesini güvenle geri yükleyemedi. Bozuk bir varsayılan bırakmamak için kendi masaüstü kaydını korudu. Masaüstü ayarlarınızdan başka bir varsayılan uygulama seçip entegrasyonu kaldırmayı yeniden deneyin.",
-          "externalManaged": "Masaüstü entegrasyonu başka bir Motrix kurulumu tarafından sağlanıyor."
+          "failedDetail": "FastDownload, kendi bağlantılarını açacak uygulama olarak kaydolamadı. Masaüstü entegrasyonunu yeniden etkinleştirene kadar tarayıcıdan aktarım çalışmayabilir.",
+          "removeBlockedDetail": "FastDownload, doğrulanmış önceki uygulama ilişkilendirmesini güvenle geri yükleyemedi. Bozuk bir varsayılan bırakmamak için kendi masaüstü kaydını korudu. Masaüstü ayarlarınızdan başka bir varsayılan uygulama seçip entegrasyonu kaldırmayı yeniden deneyin.",
+          "externalManaged": "Masaüstü entegrasyonu başka bir FastDownload kurulumu tarafından sağlanıyor."
         },
-        "movedHint": "Motrix kapalıyken AppImage’i taşırsanız yeni konumundan Motrix’i bir kez başlatana kadar bağlantılar uygulamayı açamayabilir."
+        "movedHint": "FastDownload kapalıyken AppImage’i taşırsanız yeni konumundan FastDownload’i bir kez başlatana kadar bağlantılar uygulamayı açamayabilir."
       },
       "appimageHost": {
         "title": "AppImage’i tarayıcıdan başlatma",
@@ -2165,8 +2165,8 @@
       "retrySync": "Eşzamanlamayı tekrar dene",
       "applyFailedTitle": "Ayarlar kaydedildi; bazı değişiklikler uygulanamadı",
       "applyFailedBody": "Kaydedilen yapılandırma korundu. Uygulama günlüklerini kontrol edin ve sorunu çözdükten sonra etkilenen hizmeti yeniden başlatın.",
-      "appRestartTitle": "Ayarları uygulamak için Motrix’i yeniden başlatın",
-      "appRestartBody": "Ayarlarınız kaydedildi. Uygun olduğunda Motrix’i yeniden başlatın."
+      "appRestartTitle": "Ayarları uygulamak için FastDownload’i yeniden başlatın",
+      "appRestartBody": "Ayarlarınız kaydedildi. Uygun olduğunda FastDownload’i yeniden başlatın."
     },
     "connection": {
       "originMismatchTitle": "Sunucu erişim adresi eşleşmiyor.",
@@ -2176,11 +2176,11 @@
     },
     "portable": {
       "title": "Portable mode",
-      "startupError": "Motrix could not open its portable data directory. Check that the data folder beside Motrix.exe is writable and that no external profile override is set. Motrix has not switched to the system profile.",
+      "startupError": "FastDownload could not open its portable data directory. Check that the data folder beside FastDownload.exe is writable and that no external profile override is set. FastDownload has not switched to the system profile.",
       "integrationUnavailable": "Portable mode keeps system settings unchanged. Startup registration, file associations, and system tool installation are unavailable.",
-      "browserDescription": "The local bridge remains available while Motrix is running. Portable mode does not register a browser launcher or change existing browser integration.",
-      "updateDescription": "Download the Windows ZIP, exit Motrix, and move the entire data folder to the new version. Portable mode never runs the installer.",
-      "recoveryError": "Portable data could not be recovered safely. Keep the data folder and check the logs and directory permissions before retrying. Motrix has stopped without using the system profile.",
+      "browserDescription": "The local bridge remains available while FastDownload is running. Portable mode does not register a browser launcher or change existing browser integration.",
+      "updateDescription": "Download the Windows ZIP, exit FastDownload, and move the entire data folder to the new version. Portable mode never runs the installer.",
+      "recoveryError": "Portable data could not be recovered safely. Keep the data folder and check the logs and directory permissions before retrying. FastDownload has stopped without using the system profile.",
       "enginePathDescription": "Portable mode manages engine state inside the data folder for the current application location."
     },
     "nas": {
@@ -2226,15 +2226,15 @@
   },
   "menu": {
     "app": {
-      "title": "Motrix",
-      "about": "Motrix Hakkında",
+      "title": "FastDownload",
+      "about": "FastDownload Hakkında",
       "preferences": "Ayarlar…",
       "checkForUpdates": "Güncellemeleri Denetle",
-      "show": "Motrix’i Göster",
-      "hide": "Motrix’i Gizle",
+      "show": "FastDownload’i Göster",
+      "hide": "FastDownload’i Gizle",
       "hideOthers": "Diğerlerini Gizle",
       "unhide": "Tümünü Göster",
-      "quit": "Motrix’ten Çık"
+      "quit": "FastDownload’ten Çık"
     },
     "file": {
       "title": "Dosya"
@@ -2482,7 +2482,7 @@
       "attentionGeneric": "Ayrıntılar için günlüklere bakın.",
       "viewIssue": "Sorunu görüntüle",
       "uninstallConfirmTitle": "{{name}} kaldırılsın mı?",
-      "uninstallConfirmDesc": "Eklenti ve kaydedilmiş ayarları Motrix’ten kaldırılacak.",
+      "uninstallConfirmDesc": "Eklenti ve kaydedilmiş ayarları FastDownload’ten kaldırılacak.",
       "operations": "Operations",
       "operationsFailed": "The operation panel could not load. Try again."
     },
@@ -2532,7 +2532,7 @@
       "builtinUpdateTitle": "Yerleşik eklentiyi güncelle",
       "builtinConsentLead": "Bu güncelleme yeni erişimler istiyor:",
       "revertToBundled": "Uygulamayla gelen sürüme dön",
-      "restartRequired": "Güncelleme yüklendi. Güncellemeyi uygulamak için Motrix’i yeniden başlatın.",
+      "restartRequired": "Güncelleme yüklendi. Güncellemeyi uygulamak için FastDownload’i yeniden başlatın.",
       "updateInstalled": "Güncelleme yüklendi.",
       "actionFailed": "İşlem tamamlanamadı."
     },
@@ -2812,7 +2812,7 @@
       "error": {
         "invalidPayload": "Uzantıdan gelen istek geçersiz",
         "invalidUrlScheme": "URL, http: veya https: ile başlamalıdır",
-        "unsupportedKind": "Bu Motrix sürümü {{kind}} indirmelerini desteklemiyor",
+        "unsupportedKind": "Bu FastDownload sürümü {{kind}} indirmelerini desteklemiyor",
         "unsupportedLive": "Canlı yayınlar indirilemez",
         "unsupportedMaster": "Uzantı ana oynatma listesi gönderdi; bir varyant listesi bekleniyordu",
         "unsupportedEncryption": "DRM korumalı içerik indirilemez",
@@ -2834,7 +2834,7 @@
       "title": "Kullanım bildirimi",
       "language": "Dil",
       "summary": "Devam etmeden önce aşağıdaki bilgileri okuyun.",
-      "body": "Motrix yalnızca indirme yönetimi sağlar. İndirilebilir içerik sunmaz, saklamaz, barındırmaz veya önermez. Motrix üzerinden içeriğe erişmek, içeriği kullanmak veya paylaşmak için yasal izne sahip olmalı ve geçerli telif hakkı yasalarına ve diğer yasalara uymalısınız. İçerik indirmenin, kullanmanın veya paylaşmanın sonuçlarından siz sorumlusunuz. “Kabul et ve devam et” seçeneğini seçerek bu bildirimi okuduğunuzu ve anladığınızı onaylarsınız.",
+      "body": "FastDownload yalnızca indirme yönetimi sağlar. İndirilebilir içerik sunmaz, saklamaz, barındırmaz veya önermez. FastDownload üzerinden içeriğe erişmek, içeriği kullanmak veya paylaşmak için yasal izne sahip olmalı ve geçerli telif hakkı yasalarına ve diğer yasalara uymalısınız. İçerik indirmenin, kullanmanın veya paylaşmanın sonuçlarından siz sorumlusunuz. “Kabul et ve devam et” seçeneğini seçerek bu bildirimi okuduğunuzu ve anladığınızı onaylarsınız.",
       "highlights": {
         "downloadManagement": "yalnızca indirme yönetimi",
         "authorized": "yasal izne sahip",
@@ -2868,7 +2868,7 @@
     },
     "dnsFallback": {
       "title": "{{name}} sistem DNS’i ile yeniden denendi",
-      "body": "Motrix bir DNS sunucusuna ulaşamadığı için bu oturumda sistem DNS’ine geçti."
+      "body": "FastDownload bir DNS sunucusuna ulaşamadığı için bu oturumda sistem DNS’ine geçti."
     },
     "center": {
       "title": "Bildirimler",
@@ -2963,7 +2963,7 @@
     },
     "openFileTitle": "Select a file",
     "saveFileTitle": "Save a file",
-    "fileDescription": "Browse files on the Motrix server.",
+    "fileDescription": "Browse files on the FastDownload server.",
     "selectFile": "Select file",
     "saveFile": "Use this filename",
     "files": "Files and folders",
@@ -3043,9 +3043,9 @@
     "perSecond": "{{value}}/sn"
   },
   "protocol": {
-    "title": "Motrix",
+    "title": "FastDownload",
     "deprecatedScheme": "mo:// protokolü kullanımdan kaldırıldı. motrix:// kullanın.",
-    "deprecatedCommand": "Bu bağlantı işlemi kaldırıldı. Motrix içindeki kontrolleri kullanın.",
+    "deprecatedCommand": "Bu bağlantı işlemi kaldırıldı. FastDownload içindeki kontrolleri kullanın.",
     "unsupportedCommand": "Bu bağlantı komutu desteklenmiyor.",
     "unsupportedParameters": "Bağlantı desteklenmeyen parametreler içeriyor. Hiçbir şey açılmadı veya değiştirilmedi.",
     "invalidLink": "Bu Motrix bağlantısı geçersiz.",
@@ -3084,13 +3084,13 @@
     "retry": "Migrate remaining",
     "viewTasks": "View downloads",
     "freshDownload": "Download again…",
-    "freshDescription": "Choose where to save the new download. Motrix will create a separate folder and open the download form for you to confirm. It will start from the beginning and leave your old files untouched.",
+    "freshDescription": "Choose where to save the new download. FastDownload will create a separate folder and open the download form for you to confirm. It will start from the beginning and leave your old files untouched.",
     "freshDestination": "Choose where to save the new download",
     "chooseDestination": "Choose another location…",
     "requestSettingsHelp": "Eski çerez dosyaları için gerekli Cookie üstbilgisini girin. HTTP kullanıcı adları ve parolaları için eşdeğer bir Authorization üstbilgisi girin. Proxy kimlik bilgilerini proxy URL’sine girin.",
     "unsupportedOptions": "Desteklenmeyen seçenekler: {{options}}",
     "ignoredOptions": "Desteklenmeyen seçenekler atlandı: {{options}}",
-    "currentProxyDescription": "Taşınan indirmeler Motrix’in geçerli indirme proxy ayarlarını kullanır. Eski proxy ayarları korunmaz.",
+    "currentProxyDescription": "Taşınan indirmeler FastDownload’in geçerli indirme proxy ayarlarını kullanır. Eski proxy ayarları korunmaz.",
     "requestOptions": "Kaydedilmiş istek ayarları: {{options}}",
     "requestSettingsDescription": "Eski istek ayarları kopyalanmadı. Yeni bir klasöre indirmeden önce Gelişmiş bölümünde yeniden girin.",
     "reconfigureDownload": "Yeniden yapılandır ve indir…",
@@ -3113,14 +3113,14 @@
       "commit-failed": "Import failed. You can try again."
     },
     "errors": {
-      "pageUnavailable": "Migration couldn’t open. Restart Motrix and try again. Downloads already imported are kept.",
+      "pageUnavailable": "Migration couldn’t open. Restart FastDownload and try again. Downloads already imported are kept.",
       "failed": "The operation couldn’t be completed. Please try again.",
       "consentRequired": "Accept the agreement before opening migration.",
       "invalidSource": "No Motrix v1 data was found here. Choose its original data folder.",
       "unsafeSource": "This data folder can’t be read safely. Choose the original Motrix v1 folder.",
       "unsafeBackup": "A safe backup couldn’t be created, so importing has stopped.",
       "tooLarge": "This task list is too large to import.",
-      "tooManySources": "Too many folders have been opened. Restart Motrix and try again.",
+      "tooManySources": "Too many folders have been opened. Restart FastDownload and try again.",
       "sourceNotAuthorized": "Select the old data folder using the folder picker.",
       "expiredPreview": "This task list needs refreshing. Check again before importing.",
       "changedSource": "The old task data has changed. Check again before importing.",
@@ -3134,8 +3134,8 @@
       "metadataRequired": "Choose this task’s original torrent file first.",
       "unsafePath": "Choose a folder you can access.",
       "mirrorsUnsupported": "This task uses multiple download links. Copy the link you want to use and add a new download.",
-      "stopping": "Motrix is closing. Reopen it to continue importing.",
-      "desktopOnly": "Open migration in the Motrix desktop app.",
+      "stopping": "FastDownload is closing. Reopen it to continue importing.",
+      "desktopOnly": "Open migration in the FastDownload desktop app.",
       "metadataMismatch": "This torrent does not match the old task. Choose its original torrent file.",
       "checkpointUnavailable": "This version can’t resume the old files. You can download again in a new folder.",
       "activationSourceMissing": "Some original task information is missing. Download again in a new folder.",
@@ -3144,7 +3144,7 @@
       "payloadMissing": "Some original files are missing, including files previously left unselected. All are needed to resume this task. Download again in a new folder.",
       "payloadUnsafe": "The original files can’t be updated safely because of file links or permissions. Keep them and download again in a new folder.",
       "controlRequired": "The saved download progress is missing. Download again in a new folder.",
-      "activationUncertain": "Motrix couldn’t safely resume this task. The original files are protected. You can download again in a new folder.",
+      "activationUncertain": "FastDownload couldn’t safely resume this task. The original files are protected. You can download again in a new folder.",
       "httpContentChanged": "İndirilen veriler sunucu içeriğinden farklı.",
       "httpRangeUnsupported": "Sunucu gerekli bayt aralıklarını desteklemiyor.",
       "httpValidatorRequired": "Sunucu güvenilir bir kaynak sürümü tanımlayıcısı sağlamıyor.",
@@ -3159,7 +3159,7 @@
     "chooseTorrent": "Choose torrent…",
     "torrentFile": "Torrent file",
     "verifyAndContinue": "Doğrula ve devam et",
-    "verifyDescription": "Motrix will verify the original files, then continue with your previous file selection. While downloading, it may upload data and write shared pieces to unselected files. It won’t seed automatically when finished.",
+    "verifyDescription": "FastDownload will verify the original files, then continue with your previous file selection. While downloading, it may upload data and write shared pieces to unselected files. It won’t seed automatically when finished.",
     "authorizeOriginalDirectory": "Choose the original download folder",
     "verifyReady": "Verify your existing files to continue this download, or start again in a new folder.",
     "trackersReadOnly": "This download keeps its original trackers. They can’t be changed here.",
@@ -3175,7 +3175,7 @@
       },
       "pathUnavailable": "Download location unavailable",
       "footerNote": "Imported tasks will stay paused.",
-      "introduction": "Choose the downloads you’d like to add to Motrix.",
+      "introduction": "Choose the downloads you’d like to add to FastDownload.",
       "selectionTitle": "Choose what to migrate",
       "searchEmpty": "No matching downloads.",
       "resultEmptyTitle": "No new downloads",
@@ -3235,7 +3235,7 @@
       }
     },
     "importSelected": "Migrate",
-    "httpResumeDescription": "Motrix indirilen tüm aralıkları sunucuyla karşılaştırıp özgün klasörde devam eder. Doğrulama bu aralıkları yeniden aktarır; kayıtlı istek ayarları bellekte kalır.",
+    "httpResumeDescription": "FastDownload indirilen tüm aralıkları sunucuyla karşılaştırıp özgün klasörde devam eder. Doğrulama bu aralıkları yeniden aktarır; kayıtlı istek ayarları bellekte kalır.",
     "httpVerifying": "Hazırlanıyor veya doğrulanıyor…",
     "httpOriginalFilesKept": "Mevcut dosyalarınız korundu."
   },

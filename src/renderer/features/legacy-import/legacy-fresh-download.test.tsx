@@ -173,7 +173,7 @@ describe('legacy HTTP activation and explicit fresh download', () => {
       screen.getByText('Saved request settings: header, all-proxy')
     ).toBeVisible()
     expect(
-      screen.getByText('Motrix will compare all downloaded ranges', {
+      screen.getByText('FastDownload will compare all downloaded ranges', {
         exact: false,
       })
     ).toHaveTextContent('saved request settings stay in memory.')

@@ -1,8 +1,8 @@
 {
   "name": "motrix-turbo",
   "type": "module",
-  "productName": "Motrix",
-  "homepage": "https://motrix.app",
+  "productName": "FastDownload",
+  "homepage": "https://github.com/sontungtn/Motrix",
   "version": "2.5.2",
   "packageManager": "pnpm@12.25.1+sha512.a6c677d7034d3d79af136f33db33cd6d4133d73fa565a06bd64a8f096d2537dd87a08d68e18ff377771ff51c18e2ec31be03b44670eb19e241890eae3aed016a",
   "description": "A full-featured download manager",
@@ -34,6 +34,7 @@
     "build:native-host": "node packages/native-host/build.mjs",
     "build:finalize-fs": "node packages/finalize-fs/build.mjs",
     "build:legal": "pnpm run ensure:electron-runtime && node scripts/generate-third-party-notices.mjs",
+    "build:app-icons": "node scripts/render-app-icons.mjs",
     "build:installer-images": "node scripts/render-installer-images.mjs",
     "generate:bridge-vectors": "node scripts/generate-bridge-pairing-vectors.mjs docs/bridge-pairing-protocol-vectors.json",
     "package:flatpak-native-host": "node packages/native-host/package-flatpak-companion.mjs",

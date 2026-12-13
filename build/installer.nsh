@@ -1,7 +1,7 @@
-!define MOTRIX_REGISTERED_APP_NAME "Motrix"
-!define MOTRIX_CAPABILITIES_KEY "Software\Motrix\Capabilities"
-!define MOTRIX_TORRENT_PROGID "Motrix.File.Torrent"
-!define MOTRIX_MAGNET_PROGID "Motrix.Url.Magnet"
+!define MOTRIX_REGISTERED_APP_NAME "FastDownload"
+!define MOTRIX_CAPABILITIES_KEY "Software\FastDownload\Capabilities"
+!define MOTRIX_TORRENT_PROGID "FastDownload.File.Torrent"
+!define MOTRIX_MAGNET_PROGID "FastDownload.Url.Magnet"
 !define MOTRIX_PROTOCOL "motrix"
 
 !macro deleteRetiredMoProtocolHandler ROOT
@@ -62,7 +62,7 @@
 
   ; motrix: is proprietary and does not need a Default Apps user choice. Keep
   ; it installer-owned so deep links work without Electron writing HKCU keys.
-  WriteRegStr SHELL_CONTEXT "Software\Classes\${MOTRIX_PROTOCOL}" "" "URL:Motrix Protocol"
+  WriteRegStr SHELL_CONTEXT "Software\Classes\${MOTRIX_PROTOCOL}" "" "URL:FastDownload Protocol"
   WriteRegStr SHELL_CONTEXT "Software\Classes\${MOTRIX_PROTOCOL}" "URL Protocol" ""
   WriteRegStr SHELL_CONTEXT "Software\Classes\${MOTRIX_PROTOCOL}\DefaultIcon" "" '"$appExe",0'
   WriteRegStr SHELL_CONTEXT "Software\Classes\${MOTRIX_PROTOCOL}\shell" "" "open"

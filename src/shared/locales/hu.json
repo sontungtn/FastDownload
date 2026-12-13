@@ -161,7 +161,7 @@
         "listenPort": "Figyelési port",
         "diagnostics": {
           "title": "Motor diagnosztikája",
-          "description": "Ellenőrzi a motort, azonosítja a Motrix RPC-portját használó folyamatot, és lehetővé teszi a biztonságos helyreállítást.",
+          "description": "Ellenőrzi a motort, azonosítja a FastDownload RPC-portját használó folyamatot, és lehetővé teszi a biztonságos helyreállítást.",
           "open": "Diagnosztika",
           "checking": "A motor ellenőrzése folyamatban…",
           "runAgain": "Újraellenőrzés",
@@ -191,20 +191,20 @@
           "process": {
             "none": "Nincs portütközés",
             "unidentified": "Nem azonosítható; nem lesz leállítva",
-            "current_app": "PID {{pid}} ({{name}}), a Motrix kezeli",
-            "verified_orphan": "PID {{pid}} ({{name}}), ellenőrzött, hátramaradt Motrix-folyamat; biztonságosan leállítható",
+            "current_app": "PID {{pid}} ({{name}}), a FastDownload kezeli",
+            "verified_orphan": "PID {{pid}} ({{name}}), ellenőrzött, hátramaradt FastDownload-folyamat; biztonságosan leállítható",
             "external_aria2": "PID {{pid}} ({{name}}), a Motrixhoz tartozása nem igazolt; nem lesz leállítva",
             "other": "PID {{pid}} ({{name}}), a Motrixhoz tartozása nem igazolt; nem lesz leállítva",
             "unknown": "PID {{pid}}, nem azonosítható; nem lesz leállítva"
           },
           "communication": {
-            "ready": "A Motrix képes kommunikálni az aria2-vel."
+            "ready": "A FastDownload képes kommunikálni az aria2-vel."
           },
           "reason": {
-            "port_in_use": "A Motrix RPC-portja foglalt, ezért az aria2 motor nem indítható el.",
+            "port_in_use": "A FastDownload RPC-portja foglalt, ezért az aria2 motor nem indítható el.",
             "binary_unavailable": "A beépített aria2 futtatható állománya hiányzik vagy nem érhető el.",
             "spawn_failed": "Az aria2 folyamatot nem sikerült létrehozni.",
-            "rpc_unavailable": "Az aria2 motor elindult, de nem fogadja a Motrix RPC-kapcsolatait.",
+            "rpc_unavailable": "Az aria2 motor elindult, de nem fogadja a FastDownload RPC-kapcsolatait.",
             "unexpected_exit": "Az aria2 motor váratlanul leállt.",
             "health_check_failed": "Az aria2 nem válaszol a Motrixnak.",
             "unknown": "Az aria2 motor ismeretlen okból nem indítható el."
@@ -212,7 +212,7 @@
           "recommendation": {
             "title": "Javasolt helyreállítás",
             "retry": "A port szabad. Próbáld újra elindítani az aria2-t a beállítások módosítása nélkül.",
-            "force_terminate": "Ez a folyamat igazoltan a Motrixhoz tartozik. Állítsd le kényszerítve a(z) {{pid}} PID-ű folyamatot, majd indítsd újra az aria2-t a Motrix {{rpcPort}} RPC-portján.",
+            "force_terminate": "Ez a folyamat igazoltan a Motrixhoz tartozik. Állítsd le kényszerítve a(z) {{pid}} PID-ű folyamatot, majd indítsd újra az aria2-t a FastDownload {{rpcPort}} RPC-portján.",
             "switch_port": "A folyamat nem állítható le biztonságosan. A(z) {{port}} portot csak tartalék megoldásként használd, vagy zárd be kézzel az ütközést okozó folyamatot."
           },
           "technicalDetails": "Technikai részletek",
@@ -224,22 +224,22 @@
           "recoveredOnPort": "Az aria2 motor helyreállt a(z) {{port}} RPC-porton.",
           "recoveryFailed": "A motor helyreállítása sikertelen. Futtasd újra a diagnosztikát a legfrissebb állapot megtekintéséhez.",
           "fallback": {
-            "available": "A Motrix alapértelmezett {{port}} portja elérhető, és most visszaállítható.",
-            "verifiedOrphan": "Egy ellenőrzött, hátramaradt Motrix aria2-folyamat (PID: {{pid}}) használja az alapértelmezett {{port}} portot. A Motrix biztonságosan leállíthatja a port visszaállítása előtt.",
-            "blocked": "Az alapértelmezett {{port}} portot a(z) {{pid}} PID-ű ({{name}}) folyamat használja, de a Motrix nem tudja ellenőrizni, hogy hozzá tartozik-e. A folyamat nem lesz leállítva.",
-            "unidentified": "Az alapértelmezett {{port}} portot használó folyamat nem azonosítható. A Motrix továbbra is a jelenlegi portot fogja használni.",
-            "restore": "A Motrix alapértelmezett {{port}} portjának visszaállítása",
-            "restoring": "A Motrix alapértelmezett {{port}} portjának visszaállítása…",
-            "restoredDefault": "A Motrix alapértelmezett {{port}} RPC-portja visszaállítva.",
+            "available": "A FastDownload alapértelmezett {{port}} portja elérhető, és most visszaállítható.",
+            "verifiedOrphan": "Egy ellenőrzött, hátramaradt FastDownload aria2-folyamat (PID: {{pid}}) használja az alapértelmezett {{port}} portot. A FastDownload biztonságosan leállíthatja a port visszaállítása előtt.",
+            "blocked": "Az alapértelmezett {{port}} portot a(z) {{pid}} PID-ű ({{name}}) folyamat használja, de a FastDownload nem tudja ellenőrizni, hogy hozzá tartozik-e. A folyamat nem lesz leállítva.",
+            "unidentified": "Az alapértelmezett {{port}} portot használó folyamat nem azonosítható. A FastDownload továbbra is a jelenlegi portot fogja használni.",
+            "restore": "A FastDownload alapértelmezett {{port}} portjának visszaállítása",
+            "restoring": "A FastDownload alapértelmezett {{port}} portjának visszaállítása…",
+            "restoredDefault": "A FastDownload alapértelmezett {{port}} RPC-portja visszaállítva.",
             "confirm": {
               "title": "Leállítod a hátramaradt folyamatot, és visszaállítod a(z) {{port}} portot?",
-              "description": "A(z) {{pid}} PID-ű folyamat igazoltan egy hátramaradt Motrix aria2-folyamat. A rendszer leállítja, menti az alapértelmezett {{port}} portot, majd újraindítja az aria2-t.",
+              "description": "A(z) {{pid}} PID-ű folyamat igazoltan egy hátramaradt FastDownload aria2-folyamat. A rendszer leállítja, menti az alapértelmezett {{port}} portot, majd újraindítja az aria2-t.",
               "action": "Leállítás és a(z) {{port}} port visszaállítása"
             }
           },
           "confirmForce": {
             "title": "Kényszerítve leállítod a hátramaradt aria2-folyamatot?",
-            "description": "A(z) {{pid}} PID-ű folyamat megfelel a Motrix beépített binárisának, privát RPC-titkának és adatútvonalainak. A rendszer azonnal leállítja, majd újraindítja az aria2-t a Motrix RPC-portján.",
+            "description": "A(z) {{pid}} PID-ű folyamat megfelel a FastDownload beépített binárisának, privát RPC-titkának és adatútvonalainak. A rendszer azonnal leállítja, majd újraindítja az aria2-t a FastDownload RPC-portján.",
             "action": "Kényszerített leállítás és helyreállítás"
           },
           "details": "Diagnosztikai részletek",
@@ -1036,8 +1036,8 @@
       "duplicate": {
         "title": "Ez a torrent már létezik",
         "active-info-hash": "A(z) {{name}} már aktív. Az aria2 nem tudja ugyanazt a torrenttartalmat egyszerre kétszer futtatni.",
-        "selection-mismatch": "A(z) {{name}} ugyanazt a célhelyet használja eltérő fájlkiválasztással. A Motrix nem írja felül, és nem hoz létre észrevétlenül átnevezett másolatot.",
-        "existing-files": "A(z) {{name}} már létezik ezen a célhelyen, de a hozzá tartozó feladat adatai nem érhetők el. A Motrix nem írja felül.",
+        "selection-mismatch": "A(z) {{name}} ugyanazt a célhelyet használja eltérő fájlkiválasztással. A FastDownload nem írja felül, és nem hoz létre észrevétlenül átnevezett másolatot.",
+        "existing-files": "A(z) {{name}} már létezik ezen a célhelyen, de a hozzá tartozó feladat adatai nem érhetők el. A FastDownload nem írja felül.",
         "filesOnDisk": "Torrentfájlok",
         "showExisting": "Meglévő feladat megjelenítése",
         "createCopy": "Külön másolat létrehozása"
@@ -1123,7 +1123,7 @@
         "resumePathInvalid": "A részleges fájl megmaradt, mert a tárolt kimeneti elérési út érvénytelen.",
         "resumeSourceChanged": "A részleges fájl megmaradt, mert a távoli fájl a letöltés megkezdése óta megváltozott.",
         "resumeRangeUnsupported": "A részleges fájl megmaradt, mert a szerver nem támogatja a biztonságos tartományalapú folytatást.",
-        "resumeValidationFailed": "A részleges fájl megmaradt, mert a Motrix nem tudta ellenőrizni, hogy a távoli fájl változatlan maradt-e.",
+        "resumeValidationFailed": "A részleges fájl megmaradt, mert a FastDownload nem tudta ellenőrizni, hogy a távoli fájl változatlan maradt-e.",
         "mediaInterrupted": "Ezt a médialetöltést az alkalmazás újraindítása megszakította, és nem folytatható. Add hozzá újra az újbóli letöltéshez.",
         "portableExternalPath": "This task uses a location outside the portable folder. The application moved or the original directory is unavailable. Check the download location before retrying."
       }
@@ -1177,7 +1177,7 @@
       "locate": "Find existing files…",
       "recheck": "Check files…",
       "moveDescription": "Choose a new folder for your downloaded files. Seeding pauses while they move.",
-      "locateDescription": "Choose where your downloaded files are now. Motrix will check them so you can continue seeding.",
+      "locateDescription": "Choose where your downloaded files are now. FastDownload will check them so you can continue seeding.",
       "recheckDescription": "Check that your downloaded files are complete. This will not change the files or download them again.",
       "directory": "Folder",
       "name": "File or folder name",
@@ -1197,8 +1197,8 @@
         "busy": "Another file operation is still running. Please wait for it to finish.",
         "destination": "Choose a different folder or file name. The location may already contain these files or be inside the current folder.",
         "conflict": "Another download is using these files. Open that task to change their location.",
-        "engine": "Motrix could not stop this task. Please try again.",
-        "failed": "Motrix could not access or move the files. Check the folder, available space, and permission to use it.",
+        "engine": "FastDownload could not stop this task. Please try again.",
+        "failed": "FastDownload could not access or move the files. Check the folder, available space, and permission to use it.",
         "cancelled": "Check cancelled."
       }
     }
@@ -1245,7 +1245,7 @@
     },
     "general": {
       "launchAtStartup": "Indítás bejelentkezéskor",
-      "launchAtStartupDesc": "A Motrix automatikus indítása bejelentkezéskor.",
+      "launchAtStartupDesc": "A FastDownload automatikus indítása bejelentkezéskor.",
       "showMainWindowAtLogin": "Ablak megjelenítése bejelentkezéskor",
       "showMainWindowAtLoginDesc": "„{{mode}}” módban rejtve marad.",
       "defaultSaveDir": "Alapértelmezett letöltési mappa",
@@ -1310,16 +1310,16 @@
       "reduceMotion": "Mozgás csökkentése",
       "reduceMotionDesc": "Kevesebb animáció használata az alkalmazásban.",
       "hardwareAcceleration": "Hardveres gyorsítás",
-      "hardwareAccelerationDesc": "A videokártyát használja a simább megjelenítéshez. Kapcsolja ki, ha az ablak villog vagy a Motrix összeomlik. A módosítás a Motrix újraindítása után lép életbe.",
+      "hardwareAccelerationDesc": "A videokártyát használja a simább megjelenítéshez. Kapcsolja ki, ha az ablak villog vagy a FastDownload összeomlik. A módosítás a FastDownload újraindítása után lép életbe.",
       "hardwareAccelerationRecoveryTitle": "A hardveres gyorsítás kikapcsolva",
-      "hardwareAccelerationRecoveryBody": "A Motrix ismétlődő megjelenítési összeomlások miatt kikapcsolta a hardveres gyorsítást. A Beállítások → Megjelenés menüben visszakapcsolhatja, majd újraindíthatja a Motrixot.",
+      "hardwareAccelerationRecoveryBody": "A FastDownload ismétlődő megjelenítési összeomlások miatt kikapcsolta a hardveres gyorsítást. A Beállítások → Megjelenés menüben visszakapcsolhatja, majd újraindíthatja a Motrixot.",
       "liquidGlassEffect": "Liquid Glass",
       "liquidGlassEffectDesc": "Áttetsző üveghatás a letöltési eszköztáron.",
       "liquidGlassEffectMacDesc": "macOS 26 vagy újabb rendszeren az ablakra is érvényes. Módosításkor az ablak újra megnyílik.",
       "runMode": "Alkalmazás megjelenítése",
       "runModeStandard": "Dock és menüsáv",
       "runModeTray": "Csak menüsáv",
-      "runModeLaunch": "A Motrix megnyitásakor",
+      "runModeLaunch": "A FastDownload megnyitásakor",
       "runModeStandardDesktop": "Főablak megnyitása",
       "runModeTrayDesktop": "Indítás a rendszertálcán",
       "runModeLinuxDesc": "A rendszertálca elérhetősége és működése az asztali környezettől függ.",
@@ -1384,14 +1384,14 @@
       }
     },
     "about": {
-      "appIconAlt": "Motrix alkalmazásikon",
+      "appIconAlt": "FastDownload alkalmazásikon",
       "version": "{{version}} verzió",
       "tagline": "Mielőtt a tartalom eltűnik, őrizd meg azt, ami igazán számít, és engedd, hogy a szépség is részévé váljon a megőrzésnek.",
       "webVersionNote": "Ezt a webes kiadást a telepítés rendszergazdája frissíti.",
       "update": {
         "title": "Alkalmazásfrissítések",
         "idleTitle": "Tartsd naprakészen a Motrixot",
-        "idle": "A(z) {{version}} verzió van telepítve. Ellenőrizd most, vagy engedd, hogy a Motrix induláskor automatikusan ellenőrizze.",
+        "idle": "A(z) {{version}} verzió van telepítve. Ellenőrizd most, vagy engedd, hogy a FastDownload induláskor automatikusan ellenőrizze.",
         "managedTitle": "Frissítések a telepítés forrásából",
         "managedDescription": "Ez a csomagolt Windows-kiadás az eredeti telepítési forráson keresztül frissül. Az alkalmazáson belüli frissítés nem érhető el.",
         "unsupportedTitle": "Az automatikus frissítés nem érhető el",
@@ -1400,27 +1400,27 @@
         "checkAction": "Ellenőrzés",
         "checking": "Ellenőrzés…",
         "checkingTitle": "Frissítések keresése…",
-        "checkingDescription": "Kapcsolódás a Motrix frissítési szolgáltatásához…",
-        "upToDateTitle": "A Motrix naprakész",
+        "checkingDescription": "Kapcsolódás a FastDownload frissítési szolgáltatásához…",
+        "upToDateTitle": "A FastDownload naprakész",
         "upToDate": "A(z) {{version}} verzió a legújabb elérhető kiadás.",
-        "available": "Elérhető a Motrix {{version}}.",
-        "availableTitle": "Elérhető a Motrix {{version}}",
+        "available": "Elérhető a FastDownload {{version}}.",
+        "availableTitle": "Elérhető a FastDownload {{version}}",
         "availableDescription": "Töltsd le most, és később kiválaszthatod, mikor induljon újra és telepítse a frissítést.",
         "download": "Frissítés letöltése",
         "downloading": "Letöltés…",
-        "downloadingTitle": "Motrix {{version}} letöltése",
+        "downloadingTitle": "FastDownload {{version}} letöltése",
         "downloadingDescription": "Ezt az ablakot bezárhatod. A letöltés a háttérben folytatódik.",
         "downloadedTitle": "A frissítés telepítésre kész",
-        "downloaded": "A Motrix {{version}} telepítésre kész.",
+        "downloaded": "A FastDownload {{version}} telepítésre kész.",
         "restart": "Újraindítás és telepítés",
         "cancelledTitle": "A letöltés megszakítva",
         "cancelled": "A frissítés letöltése megszakítva.",
         "cancelledDescription": "Ha készen állsz, próbáld újra a letöltést.",
-        "errorTitle": "A Motrix frissítése sikertelen",
+        "errorTitle": "A FastDownload frissítése sikertelen",
         "errorDescription": "Ellenőrizd a kapcsolatot, majd próbáld újra.",
         "error": "A frissítés sikertelen: {{message}}",
         "automaticChecks": "Automatikus ellenőrzés",
-        "automaticChecksDescription": "A Motrix indulásakor",
+        "automaticChecksDescription": "A FastDownload indulásakor",
         "automaticChecksError": "A beállítást nem sikerült menteni",
         "channelLabel": "Frissítési csatorna",
         "channelDescription": "Válaszd a stabil kiadásokat, vagy próbáld ki az új funkciókat a bétában.",
@@ -1429,10 +1429,10 @@
         "channelBetaWarning": "A béta kevésbé stabil lehet. Az újabb stabil kiadásokat is megkapod. A visszaváltás leállítja a béta frissítéseket, de nem állít vissza régebbi verziót.",
         "channelSaveError": "A frissítési csatornát nem sikerült menteni. Próbáld újra.",
         "installing": "Telepítés…",
-        "installingDescription": "A frissítés előkészítése folyamatban van. A Motrix újraindul, amint elkészült.",
+        "installingDescription": "A frissítés előkészítése folyamatban van. A FastDownload újraindul, amint elkészült.",
         "manualDownload": "Kézi letöltés",
-        "manualInstall": "Töltse le az új verziót, zárja be a Motrix alkalmazást, majd cserélje le a telepített alkalmazást.",
-        "manualCrossVolume": "A lemezek közötti automatikus telepítés jelenleg nem érhető el. Töltse le az új verziót, és cserélje le kézzel a Motrix alkalmazást."
+        "manualInstall": "Töltse le az új verziót, zárja be a FastDownload alkalmazást, majd cserélje le a telepített alkalmazást.",
+        "manualCrossVolume": "A lemezek közötti automatikus telepítés jelenleg nem érhető el. Töltse le az új verziót, és cserélje le kézzel a FastDownload alkalmazást."
       },
       "details": {
         "createdBy": "Készítette",
@@ -1676,7 +1676,7 @@
         "effect": {
           "profileSelection": "A kiválasztott mód korlátai érvényesek. Az üres alacsony sebességű értékek a normál korlátokat használják; az automatikus mód további adaptív korlátot alkalmazhat."
         },
-        "bandwidthUsed": "A Motrix legfeljebb {{motrix}}%-ot használhat.",
+        "bandwidthUsed": "A FastDownload legfeljebb {{motrix}}%-ot használhat.",
         "bandwidthPending": "A korlát alkalmazásához add meg mindkét kapcsolati sebességet."
       },
       "newTasks": "Új feladatok",
@@ -1780,7 +1780,7 @@
         "torrentAssociationDesc": "Kattints duplán egy .torrent fájlra a Motrixban való megnyitáshoz.",
         "torrentAssociationMacDesc": "A Finderben kattints jobb gombbal egy .torrent fájlra → Információk → Megnyitás ezzel → válaszd a Motrixot → Összes módosítása…",
         "defaultAssociationsWindows": "Alapértelmezett alkalmazás torrentekhez és magnet hivatkozásokhoz",
-        "defaultAssociationsWindowsDesc": "A Windows beállításaiban válaszd a Motrixot a .torrent fájlokhoz és a magnet hivatkozásokhoz. Ehhez telepített Motrix szükséges.",
+        "defaultAssociationsWindowsDesc": "A Windows beállításaiban válaszd a Motrixot a .torrent fájlokhoz és a magnet hivatkozásokhoz. Ehhez telepített FastDownload szükséges.",
         "torrentFiles": ".torrent fájlok",
         "magnetLinks": "Magnet hivatkozások",
         "associationStatusLabel": "Az alapértelmezett alkalmazás jelenlegi állapota a Windowsban",
@@ -1794,8 +1794,8 @@
         "defaultAssociationsLinux": "Fájl- és hivatkozástársítások Linuxon",
         "defaultAssociationsLinuxCheckingDesc": "A Linux-csomag és a jelenlegi asztali társítások ellenőrzése…",
         "defaultAssociationsLinuxUnavailableDesc": "Az asztali társítások állapota ebből az alkalmazáskörnyezetből nem érhető el.",
-        "defaultAssociationsLinuxDesc": "Telepített deb vagy rpm csomag esetén a Motrix beállíthatja magát alapértelmezett alkalmazásként a .torrent fájlokhoz. A magnet hivatkozások társításának módosításai a párbeszédablak beállításainak alkalmazásakor lépnek életbe.",
-        "defaultAssociationsLinuxAppImageDesc": "Az alábbi Asztali integrációval biztonságosan regisztrálható vagy eltávolítható ez az AppImage. A Motrix a saját asztali bejegyzésének törlése előtt visszaállítja az ellenőrzött korábbi kezelőket.",
+        "defaultAssociationsLinuxDesc": "Telepített deb vagy rpm csomag esetén a FastDownload beállíthatja magát alapértelmezett alkalmazásként a .torrent fájlokhoz. A magnet hivatkozások társításának módosításai a párbeszédablak beállításainak alkalmazásakor lépnek életbe.",
+        "defaultAssociationsLinuxAppImageDesc": "Az alábbi Asztali integrációval biztonságosan regisztrálható vagy eltávolítható ez az AppImage. A FastDownload a saját asztali bejegyzésének törlése előtt visszaállítja az ellenőrzött korábbi kezelőket.",
         "defaultAssociationsLinuxSandboxDesc": "Ez a csomag kezelőként regisztrálja a Motrixot, de az alapértelmezett alkalmazást az asztali környezet választja ki. A csomag eltávolítása nem feltétlenül állítja vissza automatikusan a korábbi alapértelmezettet.",
         "associationStatusLabelLinux": "A fájl- és hivatkozástársítások jelenlegi állapota Linuxon",
         "linuxPackageDetected": "Csomag: {{package}}",
@@ -1807,12 +1807,12 @@
           "unknown": "Ismeretlen csomag"
         },
         "protocolMagnetAppImageDesc": "Mentés után azonnal érvénybe lép, ha az Asztali integráció engedélyezve van.",
-        "protocolMagnetSandboxDesc": "A Motrix mentéskor kéri a módosítást, de az elkülönített futtatási környezet vagy az asztali környezet megkövetelheti az alapértelmezett alkalmazás kézi kiválasztását.",
+        "protocolMagnetSandboxDesc": "A FastDownload mentéskor kéri a módosítást, de az elkülönített futtatási környezet vagy az asztali környezet megkövetelheti az alapértelmezett alkalmazás kézi kiválasztását.",
         "protocolMagnetApplyFailed": "A beállítás mentve, de az asztali társítást nem sikerült módosítani. Válaszd ki az alapértelmezett alkalmazást a rendszerbeállításokban.",
         "setTorrentDefaultLinux": "Beállítás alapértelmezettként .torrent fájlokhoz",
         "repairLinuxAssociations": "Társítások javítása",
         "viewLinuxInstructions": "Beállítási lépések megtekintése",
-        "linuxActionSet": "A Motrix mostantól a .torrent fájlok alapértelmezett alkalmazása.",
+        "linuxActionSet": "A FastDownload mostantól a .torrent fájlok alapértelmezett alkalmazása.",
         "linuxActionFallback": "Ehhez a csomaghoz nem érhető el automatikus beállítás. Helyette megnyílt a beállítási útmutató.",
         "linuxActionFailed": "Nem sikerült módosítani a Linux alapértelmezett társítását. Ellenőrizd az asztali környezet beállításait."
       },
@@ -1880,17 +1880,17 @@
         },
         "degradedPort": {
           "title": "A kapcsolati híd tartalék porton fut",
-          "description": "A 16802–16806 portok nem voltak elérhetők, ezért a kapcsolati híd a(z) {{port}} portot használja. A böngészőbővítmények a szokásos porttartomány ellenőrzésével nem találják meg — párosíts natív üzenetküldéssel, vagy állíts be rögzített portot. A Motrix parancssori felületét és a natív közvetítőprogramot ez nem érinti."
+          "description": "A 16802–16806 portok nem voltak elérhetők, ezért a kapcsolati híd a(z) {{port}} portot használja. A böngészőbővítmények a szokásos porttartomány ellenőrzésével nem találják meg — párosíts natív üzenetküldéssel, vagy állíts be rögzített portot. A FastDownload parancssori felületét és a natív közvetítőprogramot ez nem érinti."
         },
         "pairingStateDegraded": {
           "title": "A bővítmények hozzáférése ideiglenesen le van tiltva",
-          "description": "A Motrix nem tudta biztonságosan frissíteni a párosított bővítmények adatait. A meglévő bővítménymunkamenetek lezárultak, és az alkalmazás újraindításáig az új hozzáférések is tiltva maradnak. Indítsd újra a Motrixot a javítás újbóli megkísérléséhez; amíg ez az üzenet látható, ne hagyatkozz az alábbi listára."
+          "description": "A FastDownload nem tudta biztonságosan frissíteni a párosított bővítmények adatait. A meglévő bővítménymunkamenetek lezárultak, és az alkalmazás újraindításáig az új hozzáférések is tiltva maradnak. Indítsd újra a Motrixot a javítás újbóli megkísérléséhez; amíg ez az üzenet látható, ne hagyatkozz az alábbi listára."
         }
       },
       "cli": {
         "title": "Parancssori eszközök",
         "tool": {
-          "title": "Motrix parancssori eszköz",
+          "title": "FastDownload parancssori eszköz",
           "description": "Az alkalmazás vezérléséhez futtasd a motrix parancsot egy terminálban.",
           "managerLabel": "Csomagkezelő",
           "commandLabel": "Telepítési parancs",
@@ -1940,9 +1940,9 @@
             "timeout": "A telepítés túl sokáig tartott, ezért leállt. Ellenőrizd a hálózatot, majd próbáld újra.",
             "pathMissing": "A csomag telepítve lett, de a motrix nem érhető el a PATH alapján. Nyiss új terminált, vagy add hozzá a jelzett telepítési mappát a PATH-hoz.",
             "pathShadowed": "Egy másik motrix futtatható állomány előbb található meg a PATH alapján. Távolítsd el a régebbi bejegyzést, vagy javítsd a PATH-ot, majd ellenőrizd újra.",
-            "verifyFailed": "A telepítő befejezte a futást, de a Motrix nem tudta ellenőrizni az aktív motrix futtatható állományt.",
+            "verifyFailed": "A telepítő befejezte a futást, de a FastDownload nem tudta ellenőrizni az aktív motrix futtatható állományt.",
             "installFailed": "A csomagkezelő nem tudta telepíteni az @motrix/cli csomagot. Tekintsd át a részleteket, majd próbáld újra, vagy futtasd kézzel a parancsot.",
-            "unknown": "A Motrix nem tudta ellenőrizni a parancssori eszközt. Próbáld újra, vagy futtasd kézzel a kimásolt parancsot."
+            "unknown": "A FastDownload nem tudta ellenőrizni a parancssori eszközt. Próbáld újra, vagy futtasd kézzel a kimásolt parancsot."
           }
         },
         "remote": {
@@ -2019,7 +2019,7 @@
           "source": "Forrás",
           "location": "Ellenőrzött hely",
           "result": "Eredmény",
-          "copyManagedPath": "A Motrix által kezelt FFmpeg elérési útjának másolása",
+          "copyManagedPath": "A FastDownload által kezelt FFmpeg elérési útjának másolása",
           "editCustomPath": "Az FFmpeg egyéni elérési útjának szerkesztése",
           "finishEditingCustomPath": "Az FFmpeg egyéni elérési útja szerkesztésének befejezése",
           "notConfigured": "Nincs beállítva",
@@ -2034,7 +2034,7 @@
         },
         "candidateKind": {
           "manual": "Egyéni elérési út",
-          "userData": "A Motrix adatmappája",
+          "userData": "A FastDownload adatmappája",
           "env": "MOTRIX_FFMPEG_BIN",
           "path": "A rendszer PATH változója"
         },
@@ -2064,7 +2064,7 @@
           "refresh": "Re-detect yt-dlp",
           "pendingPath": "Mentse a módosításokat az új elérési út ellenőrzéséhez.",
           "binaryPath": "yt-dlp path",
-          "binaryPathDesc": "Hagyja üresen, hogy a Motrix automatikusan megkeresse a yt-dlp programot.",
+          "binaryPathDesc": "Hagyja üresen, hogy a FastDownload automatikusan megkeresse a yt-dlp programot.",
           "binaryPathPlaceholder": "Automatikus felismerés",
           "format": "Letöltési formátum",
           "formatPresets": {
@@ -2091,12 +2091,12 @@
       "pairResolveFailed": "Nem sikerült elküldeni a döntést — próbáld újra.",
       "appimage": {
         "title": "Asztali integráció",
-        "desc": "A Motrix AppImage regisztrálása az asztali környezetben, hogy a böngészőkből és magnet hivatkozásokkal indított letöltéseket át lehessen adni neki.",
+        "desc": "A FastDownload AppImage regisztrálása az asztali környezetben, hogy a böngészőkből és magnet hivatkozásokkal indított letöltéseket át lehessen adni neki.",
         "enable": "Asztali integráció engedélyezése",
         "remove": "Asztali integráció eltávolítása",
         "prompt": {
           "title": "Integrálod a Motrixot az asztali környezetbe?",
-          "message": "Engedélyezed, hogy ez a Motrix AppImage regisztrálja magát az asztali környezetben?",
+          "message": "Engedélyezed, hogy ez a FastDownload AppImage regisztrálja magát az asztali környezetben?",
           "detail": "A Motrix létrehoz egy asztali bejegyzést és ikont a felhasználói adatmappában, és regisztrálja magát a motrix: hivatkozások, magnet hivatkozások és .torrent fájlok kezelőjeként. Így a böngésző és a Motrix-bővítmény elindíthatja a Motrixot, és átadhatja neki a letöltéseket. A saját mappádon kívül semmit nem ír, és az integráció a Beállításokban visszavonható.",
           "accept": "Integrálás",
           "decline": "Most nem"
@@ -2105,11 +2105,11 @@
           "healthy": "Integrálva az asztali környezetbe.",
           "notIntegrated": "Nincs integrálva az asztali környezetbe.",
           "failedTitle": "Az asztali integráció nem teljes",
-          "failedDetail": "A Motrix nem tudta regisztrálni magát a hivatkozásai kezelőjeként. A letöltések böngészőből történő átadása nem biztos, hogy működik, amíg újra nem engedélyezed az asztali integrációt.",
-          "removeBlockedDetail": "A Motrix nem tudta biztonságosan visszaállítani az ellenőrzött korábbi kezelőt, ezért megtartotta az asztali bejegyzését, hogy ne maradjon hibás alapértelmezett társítás. Válassz másik alapértelmezett alkalmazást az asztali környezet beállításaiban, majd próbáld meg újra eltávolítani az integrációt.",
-          "externalManaged": "Az asztali integrációt egy másik Motrix-telepítés biztosítja."
+          "failedDetail": "A FastDownload nem tudta regisztrálni magát a hivatkozásai kezelőjeként. A letöltések böngészőből történő átadása nem biztos, hogy működik, amíg újra nem engedélyezed az asztali integrációt.",
+          "removeBlockedDetail": "A FastDownload nem tudta biztonságosan visszaállítani az ellenőrzött korábbi kezelőt, ezért megtartotta az asztali bejegyzését, hogy ne maradjon hibás alapértelmezett társítás. Válassz másik alapértelmezett alkalmazást az asztali környezet beállításaiban, majd próbáld meg újra eltávolítani az integrációt.",
+          "externalManaged": "Az asztali integrációt egy másik FastDownload-telepítés biztosítja."
         },
-        "movedHint": "Ha a Motrix bezárt állapotában áthelyezed az AppImage fájlt, a hivatkozások nem feltétlenül tudják elindítani a Motrixot, amíg egyszer el nem indítod az új helyéről."
+        "movedHint": "Ha a FastDownload bezárt állapotában áthelyezed az AppImage fájlt, a hivatkozások nem feltétlenül tudják elindítani a Motrixot, amíg egyszer el nem indítod az új helyéről."
       },
       "appimageHost": {
         "title": "AppImage indítása böngészőből",
@@ -2176,11 +2176,11 @@
     },
     "portable": {
       "title": "Portable mode",
-      "startupError": "Motrix could not open its portable data directory. Check that the data folder beside Motrix.exe is writable and that no external profile override is set. Motrix has not switched to the system profile.",
+      "startupError": "FastDownload could not open its portable data directory. Check that the data folder beside FastDownload.exe is writable and that no external profile override is set. FastDownload has not switched to the system profile.",
       "integrationUnavailable": "Portable mode keeps system settings unchanged. Startup registration, file associations, and system tool installation are unavailable.",
-      "browserDescription": "The local bridge remains available while Motrix is running. Portable mode does not register a browser launcher or change existing browser integration.",
-      "updateDescription": "Download the Windows ZIP, exit Motrix, and move the entire data folder to the new version. Portable mode never runs the installer.",
-      "recoveryError": "Portable data could not be recovered safely. Keep the data folder and check the logs and directory permissions before retrying. Motrix has stopped without using the system profile.",
+      "browserDescription": "The local bridge remains available while FastDownload is running. Portable mode does not register a browser launcher or change existing browser integration.",
+      "updateDescription": "Download the Windows ZIP, exit FastDownload, and move the entire data folder to the new version. Portable mode never runs the installer.",
+      "recoveryError": "Portable data could not be recovered safely. Keep the data folder and check the logs and directory permissions before retrying. FastDownload has stopped without using the system profile.",
       "enginePathDescription": "Portable mode manages engine state inside the data folder for the current application location."
     },
     "nas": {
@@ -2226,12 +2226,12 @@
   },
   "menu": {
     "app": {
-      "title": "Motrix",
-      "about": "A Motrix névjegye",
+      "title": "FastDownload",
+      "about": "A FastDownload névjegye",
       "preferences": "Beállítások…",
       "checkForUpdates": "Frissítések keresése",
-      "show": "Motrix megjelenítése",
-      "hide": "Motrix elrejtése",
+      "show": "FastDownload megjelenítése",
+      "hide": "FastDownload elrejtése",
       "hideOthers": "A többi elrejtése",
       "unhide": "Összes megjelenítése",
       "quit": "Kilépés a Motrixból"
@@ -2812,7 +2812,7 @@
       "error": {
         "invalidPayload": "Érvénytelen kérés érkezett a bővítménytől",
         "invalidUrlScheme": "Az URL-nek http: vagy https: sémájúnak kell lennie",
-        "unsupportedKind": "A(z) {{kind}} típusú letöltéseket ez a Motrix-verzió nem támogatja",
+        "unsupportedKind": "A(z) {{kind}} típusú letöltéseket ez a FastDownload-verzió nem támogatja",
         "unsupportedLive": "Élő közvetítések nem tölthetők le",
         "unsupportedMaster": "A bővítmény master playlistet küldött; variant playlist volt várható",
         "unsupportedEncryption": "DRM-védett tartalom nem tölthető le",
@@ -2834,7 +2834,7 @@
       "title": "Használati tájékoztató",
       "language": "Nyelv",
       "summary": "Kérjük, a folytatás előtt olvasd el az alábbiakat.",
-      "body": "A Motrix kizárólag letöltéskezelést biztosít. Nem biztosít, nem tárol, nem hosztol és nem ajánl letölthető tartalmakat. Neked kell meggyőződnöd arról, hogy a Motrixon keresztül elért, használt vagy megosztott tartalom jogszerűen engedélyezett, és megfelel az alkalmazandó szerzői jogi és egyéb jogszabályoknak. A tartalom letöltéséből, használatából vagy megosztásából eredő következményekért te vagy felelős. Az „Elfogadom és folytatom” lehetőség kiválasztásával megerősíted, hogy elolvastad és megértetted ezt a tájékoztatót.",
+      "body": "A FastDownload kizárólag letöltéskezelést biztosít. Nem biztosít, nem tárol, nem hosztol és nem ajánl letölthető tartalmakat. Neked kell meggyőződnöd arról, hogy a Motrixon keresztül elért, használt vagy megosztott tartalom jogszerűen engedélyezett, és megfelel az alkalmazandó szerzői jogi és egyéb jogszabályoknak. A tartalom letöltéséből, használatából vagy megosztásából eredő következményekért te vagy felelős. Az „Elfogadom és folytatom” lehetőség kiválasztásával megerősíted, hogy elolvastad és megértetted ezt a tájékoztatót.",
       "highlights": {
         "downloadManagement": "kizárólag letöltéskezelést biztosít",
         "authorized": "jogszerűen engedélyezett",
@@ -2868,7 +2868,7 @@
     },
     "dnsFallback": {
       "title": "A(z) {{name}} újrapróbálva rendszer-DNS-sel",
-      "body": "A Motrix nem tudta elérni a DNS-kiszolgálót, ezért erre a munkamenetre a rendszer DNS-ére váltott."
+      "body": "A FastDownload nem tudta elérni a DNS-kiszolgálót, ezért erre a munkamenetre a rendszer DNS-ére váltott."
     },
     "center": {
       "title": "Értesítések",
@@ -2963,7 +2963,7 @@
     },
     "openFileTitle": "Select a file",
     "saveFileTitle": "Save a file",
-    "fileDescription": "Browse files on the Motrix server.",
+    "fileDescription": "Browse files on the FastDownload server.",
     "selectFile": "Select file",
     "saveFile": "Use this filename",
     "files": "Files and folders",
@@ -3043,9 +3043,9 @@
     "perSecond": "{{value}}/s"
   },
   "protocol": {
-    "title": "Motrix",
+    "title": "FastDownload",
     "deprecatedScheme": "A mo:// protokoll megszűnt. Használja a motrix:// protokollt.",
-    "deprecatedCommand": "Ez a hivatkozásművelet megszűnt. Használja a Motrix vezérlőit.",
+    "deprecatedCommand": "Ez a hivatkozásművelet megszűnt. Használja a FastDownload vezérlőit.",
     "unsupportedCommand": "Ez a hivatkozásparancs nem támogatott.",
     "unsupportedParameters": "A hivatkozás nem támogatott paramétereket tartalmaz. Semmi sem nyílt meg és nem változott.",
     "invalidLink": "Érvénytelen Motrix-hivatkozás.",
@@ -3084,13 +3084,13 @@
     "retry": "Migrate remaining",
     "viewTasks": "View downloads",
     "freshDownload": "Download again…",
-    "freshDescription": "Choose where to save the new download. Motrix will create a separate folder and open the download form for you to confirm. It will start from the beginning and leave your old files untouched.",
+    "freshDescription": "Choose where to save the new download. FastDownload will create a separate folder and open the download form for you to confirm. It will start from the beginning and leave your old files untouched.",
     "freshDestination": "Choose where to save the new download",
     "chooseDestination": "Choose another location…",
     "requestSettingsHelp": "A korábbi sütifájlok helyett adja meg a szükséges Cookie fejlécet. A HTTP-felhasználónevek és -jelszavak helyett adjon meg egy megfelelő Authorization fejlécet. A proxy hitelesítési adatait a proxy URL-jében adja meg.",
     "unsupportedOptions": "Nem támogatott beállítások: {{options}}",
     "ignoredOptions": "Kihagyott, nem támogatott beállítások: {{options}}",
-    "currentProxyDescription": "Az áthozott letöltések a Motrix jelenlegi letöltési proxybeállításait használják. A régi beállításokat nem őrizzük meg.",
+    "currentProxyDescription": "Az áthozott letöltések a FastDownload jelenlegi letöltési proxybeállításait használják. A régi beállításokat nem őrizzük meg.",
     "requestOptions": "Mentett kérésbeállítások: {{options}}",
     "requestSettingsDescription": "A régi kérésbeállítások nem lettek átmásolva. Add meg őket újra a Speciális részben, mielőtt új mappába töltenél le.",
     "reconfigureDownload": "Újrakonfigurálás és letöltés…",
@@ -3113,14 +3113,14 @@
       "commit-failed": "Import failed. You can try again."
     },
     "errors": {
-      "pageUnavailable": "Migration couldn’t open. Restart Motrix and try again. Downloads already imported are kept.",
+      "pageUnavailable": "Migration couldn’t open. Restart FastDownload and try again. Downloads already imported are kept.",
       "failed": "The operation couldn’t be completed. Please try again.",
       "consentRequired": "Accept the agreement before opening migration.",
       "invalidSource": "No Motrix v1 data was found here. Choose its original data folder.",
       "unsafeSource": "This data folder can’t be read safely. Choose the original Motrix v1 folder.",
       "unsafeBackup": "A safe backup couldn’t be created, so importing has stopped.",
       "tooLarge": "This task list is too large to import.",
-      "tooManySources": "Too many folders have been opened. Restart Motrix and try again.",
+      "tooManySources": "Too many folders have been opened. Restart FastDownload and try again.",
       "sourceNotAuthorized": "Select the old data folder using the folder picker.",
       "expiredPreview": "This task list needs refreshing. Check again before importing.",
       "changedSource": "The old task data has changed. Check again before importing.",
@@ -3134,8 +3134,8 @@
       "metadataRequired": "Choose this task’s original torrent file first.",
       "unsafePath": "Choose a folder you can access.",
       "mirrorsUnsupported": "This task uses multiple download links. Copy the link you want to use and add a new download.",
-      "stopping": "Motrix is closing. Reopen it to continue importing.",
-      "desktopOnly": "Open migration in the Motrix desktop app.",
+      "stopping": "FastDownload is closing. Reopen it to continue importing.",
+      "desktopOnly": "Open migration in the FastDownload desktop app.",
       "metadataMismatch": "This torrent does not match the old task. Choose its original torrent file.",
       "checkpointUnavailable": "This version can’t resume the old files. You can download again in a new folder.",
       "activationSourceMissing": "Some original task information is missing. Download again in a new folder.",
@@ -3144,7 +3144,7 @@
       "payloadMissing": "Some original files are missing, including files previously left unselected. All are needed to resume this task. Download again in a new folder.",
       "payloadUnsafe": "The original files can’t be updated safely because of file links or permissions. Keep them and download again in a new folder.",
       "controlRequired": "The saved download progress is missing. Download again in a new folder.",
-      "activationUncertain": "Motrix couldn’t safely resume this task. The original files are protected. You can download again in a new folder.",
+      "activationUncertain": "FastDownload couldn’t safely resume this task. The original files are protected. You can download again in a new folder.",
       "httpContentChanged": "A letöltött adatok eltérnek a szerver tartalmától.",
       "httpRangeUnsupported": "A szerver nem támogatja a szükséges bájttartományokat.",
       "httpValidatorRequired": "A szerver nem ad megbízható erőforrásverzió-azonosítót.",
@@ -3159,7 +3159,7 @@
     "chooseTorrent": "Choose torrent…",
     "torrentFile": "Torrent file",
     "verifyAndContinue": "Ellenőrzés és folytatás",
-    "verifyDescription": "Motrix will verify the original files, then continue with your previous file selection. While downloading, it may upload data and write shared pieces to unselected files. It won’t seed automatically when finished.",
+    "verifyDescription": "FastDownload will verify the original files, then continue with your previous file selection. While downloading, it may upload data and write shared pieces to unselected files. It won’t seed automatically when finished.",
     "authorizeOriginalDirectory": "Choose the original download folder",
     "verifyReady": "Verify your existing files to continue this download, or start again in a new folder.",
     "trackersReadOnly": "This download keeps its original trackers. They can’t be changed here.",
@@ -3175,7 +3175,7 @@
       },
       "pathUnavailable": "Download location unavailable",
       "footerNote": "Imported tasks will stay paused.",
-      "introduction": "Choose the downloads you’d like to add to Motrix.",
+      "introduction": "Choose the downloads you’d like to add to FastDownload.",
       "selectionTitle": "Choose what to migrate",
       "searchEmpty": "No matching downloads.",
       "resultEmptyTitle": "No new downloads",
@@ -3235,7 +3235,7 @@
       }
     },
     "importSelected": "Migrate",
-    "httpResumeDescription": "A Motrix összehasonlítja az összes letöltött tartományt a szerverrel, majd az eredeti mappában folytatja. Az ellenőrzés újra továbbítja ezeket a tartományokat; a mentett kérésbeállítások a memóriában maradnak.",
+    "httpResumeDescription": "A FastDownload összehasonlítja az összes letöltött tartományt a szerverrel, majd az eredeti mappában folytatja. Az ellenőrzés újra továbbítja ezeket a tartományokat; a mentett kérésbeállítások a memóriában maradnak.",
     "httpVerifying": "Előkészítés vagy ellenőrzés…",
     "httpOriginalFilesKept": "A meglévő fájlok megmaradtak."
   },
