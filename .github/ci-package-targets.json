@@ -6,8 +6,8 @@
     "arch": "arm64",
     "rust_target": "aarch64-apple-darwin",
     "electron_builder_args": "--mac --arm64",
-    "resources_dir": "release/mac-arm64/Motrix.app/Contents/Resources",
-    "app_path": "release/mac-arm64/Motrix.app"
+    "resources_dir": "release/mac-arm64/FastDownload.app/Contents/Resources",
+    "app_path": "release/mac-arm64/FastDownload.app"
   },
   {
     "target": "darwin-x64",
@@ -16,8 +16,8 @@
     "arch": "x64",
     "rust_target": "x86_64-apple-darwin",
     "electron_builder_args": "--mac --x64",
-    "resources_dir": "release/mac/Motrix.app/Contents/Resources",
-    "app_path": "release/mac/Motrix.app"
+    "resources_dir": "release/mac/FastDownload.app/Contents/Resources",
+    "app_path": "release/mac/FastDownload.app"
   },
   {
     "target": "linux-x64",

@@ -16,7 +16,7 @@ export function expectedPacmanName(version, arch) {
   if (!Object.hasOwn(ARCH_NAMES, arch)) {
     throw new Error(`Unsupported pacman architecture: ${arch}`)
   }
-  return `Motrix-${version}-${arch === 'arm64' ? 'aarch64' : 'x64'}.pacman`
+  return `FastDownload-${version}-${arch === 'arm64' ? 'aarch64' : 'x64'}.pacman`
 }
 
 export function assertPacmanMetadata(source, { version, arch, depends }) {
@@ -30,10 +30,10 @@ export function assertPacmanMetadata(source, { version, arch, depends }) {
     fields.set(key, [...(fields.get(key) ?? []), value])
   }
   for (const [key, expected] of Object.entries({
-    pkgname: 'motrix',
+    pkgname: 'fastdownload',
     pkgver: `${version.replaceAll('-', '_')}-1`,
     arch: ARCH_NAMES[arch],
-    url: 'https://motrix.app',
+    url: 'https://github.com/sontungtn/FastDownload',
     license: 'MIT',
   })) {
     const values = fields.get(key)
@@ -45,11 +45,6 @@ export function assertPacmanMetadata(source, { version, arch, depends }) {
   for (const dependency of depends) {
     if (!actualDepends.has(dependency)) {
       throw new Error(`.PKGINFO missing dependency: ${dependency}`)
-    }
-  }
-  for (const conflict of ['motrix-bin', 'motrix-git', 'motrix-beta-bin']) {
-    if (!fields.get('conflict')?.includes(conflict)) {
-      throw new Error(`.PKGINFO missing conflict: ${conflict}`)
     }
   }
 }
@@ -86,7 +81,7 @@ export async function verifyPacmanArtifact({
 
   // Inspect the final archive, including native binaries and ASAR contents,
   // rather than assuming the unpacked electron-builder input was preserved.
-  const temporary = await mkdtemp(path.join(tmpdir(), 'motrix-pacman-'))
+  const temporary = await mkdtemp(path.join(tmpdir(), 'fastdownload-pacman-'))
   try {
     await extractArchive(artifact, temporary)
     const config = JSON.parse(
@@ -99,7 +94,7 @@ export async function verifyPacmanArtifact({
     if (!(await lstat(path.join(temporary, '.MTREE'))).isFile()) {
       throw new Error('Pacman artifact is missing .MTREE')
     }
-    const appDir = path.join(temporary, 'opt/Motrix')
+    const appDir = path.join(temporary, 'opt/FastDownload')
     const packageType = await readFile(
       path.join(appDir, 'resources/package-type'),
       'utf8'
@@ -108,7 +103,7 @@ export async function verifyPacmanArtifact({
       throw new Error('Pacman package must select the pacman updater')
     }
     const desktop = await readFile(
-      path.join(temporary, 'usr/share/applications/motrix.desktop'),
+      path.join(temporary, 'usr/share/applications/fastdownload.desktop'),
       'utf8'
     )
     const mime = /^MimeType=(.*)$/m.exec(desktop)?.[1].split(';') ?? []
@@ -121,14 +116,14 @@ export async function verifyPacmanArtifact({
         throw new Error(`Pacman desktop entry is missing ${type}`)
       }
     }
-    if (!/^Exec="?\/opt\/Motrix\/motrix"? .*%U.*$/m.test(desktop)) {
+    if (!/^Exec="?\/opt\/FastDownload\/fastdownload"? .*%U.*$/m.test(desktop)) {
       throw new Error(
-        'Pacman desktop entry must launch Motrix with URL arguments'
+        'Pacman desktop entry must launch FastDownload with URL arguments'
       )
     }
-    const binary = await lstat(path.join(appDir, 'motrix'))
+    const binary = await lstat(path.join(appDir, 'fastdownload'))
     if (!binary.isFile() || (binary.mode & 0o111) === 0) {
-      throw new Error('Packaged Motrix must be executable')
+      throw new Error('Packaged FastDownload must be executable')
     }
     const report = await verifyPayload({
       appDir,

@@ -18,7 +18,7 @@ const execFileAsync = promisify(execFile)
 const TORRENT_MIME = 'application/x-bittorrent'
 const MAGNET_MIME = 'x-scheme-handler/magnet'
 const COMMAND_TIMEOUT_MS = 5_000
-const NATIVE_DESKTOP_IDS = ['motrix.desktop', 'motrix-turbo.desktop'] as const
+const NATIVE_DESKTOP_IDS = ['fastdownload.desktop'] as const
 
 interface LinuxDefaultAppsDeps {
   platform?: NodeJS.Platform
@@ -62,14 +62,9 @@ function desktopCandidates(
     return id ? [id] : []
   }
   if (packageKind === 'snap') {
-    const instance = env.SNAP_INSTANCE_NAME ?? env.SNAP_NAME ?? 'motrix'
-    return [
-      `${instance}_motrix.desktop`,
-      `${instance}_motrix-turbo.desktop`,
-    ].flatMap((id) => {
-      const safe = safeDesktopId(id)
-      return safe ? [safe] : []
-    })
+    const instance = env.SNAP_INSTANCE_NAME ?? env.SNAP_NAME ?? 'fastdownload'
+    const safe = safeDesktopId(`${instance}_fastdownload.desktop`)
+    return safe ? [safe] : []
   }
   if (packageKind === 'native') return [...NATIVE_DESKTOP_IDS]
   return []
@@ -181,10 +176,7 @@ async function resolveInstalledDesktopIds(
   // export. Map each source basename to only its instance-prefixed export id;
   // native deb/rpm ids must never be attributed to the Snap.
   if (packageKind === 'snap' && env.SNAP && path.isAbsolute(env.SNAP)) {
-    const sourceToExport = new Map([
-      ['motrix.desktop', candidates[0]],
-      ['motrix-turbo.desktop', candidates[1]],
-    ])
+    const sourceToExport = new Map([['fastdownload.desktop', candidates[0]]])
     for (const [sourceId, exportId] of sourceToExport) {
       if (!exportId || installed.includes(exportId)) continue
       const content = await readDesktopFile(
@@ -284,7 +276,7 @@ export async function setLinuxDefaultTorrentHandler(
     currentExecutable,
     deps.readDesktopFile ?? defaultReadDesktopFile
   )
-  if (!desktopId) throw new Error('Motrix desktop entry not found')
+  if (!desktopId) throw new Error('FastDownload desktop entry not found')
 
   const setDefault = deps.setDefault ?? defaultSetDefault
   if (!(await setDefault(desktopId, TORRENT_MIME))) {

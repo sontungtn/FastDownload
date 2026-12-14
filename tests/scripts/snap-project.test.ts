@@ -46,15 +46,21 @@ describe('prepare-snap-project', () => {
       path.join(projectDir, 'build', 'snap', 'snapcraft.yaml.in')
     )
     await copyFile(
-      path.join(REPOSITORY_ROOT, 'build', 'snap', 'gui', 'motrix.desktop'),
-      path.join(projectDir, 'build', 'snap', 'gui', 'motrix.desktop')
+      path.join(
+        REPOSITORY_ROOT,
+        'build',
+        'snap',
+        'gui',
+        'fastdownload.desktop'
+      ),
+      path.join(projectDir, 'build', 'snap', 'gui', 'fastdownload.desktop')
     )
     await copyFile(
       path.join(REPOSITORY_ROOT, 'build', '256x256.png'),
       path.join(projectDir, 'build', '256x256.png')
     )
 
-    await writeElf(path.join(appDir, 'motrix'), 'amd64')
+    await writeElf(path.join(appDir, 'fastdownload'), 'amd64')
     await writeElf(
       path.join(appDir, 'resources', 'bin', 'motrix-native-host'),
       'amd64'
@@ -94,14 +100,14 @@ describe('prepare-snap-project', () => {
       await readFile(path.join(outputDir, 'snap', 'snapcraft.yaml'), 'utf8')
     ) as Record<string, any>
     expect(yaml).toMatchObject({
-      name: 'motrix',
+      name: 'fastdownload',
       version: '2.0.0',
       base: 'core24',
       confinement: 'strict',
       grade: 'stable',
       assumes: ['snapd2.46'],
-      'source-code': 'https://github.com/agalwood/Motrix',
-      issues: 'https://github.com/agalwood/Motrix/issues',
+      website: 'https://github.com/sontungtn/FastDownload',
+      'source-code': 'https://github.com/sontungtn/FastDownload',
       platforms: {
         amd64: {
           'build-on': ['amd64'],
@@ -109,7 +115,7 @@ describe('prepare-snap-project', () => {
         },
       },
     })
-    expect(yaml.apps.motrix.command).toBe('app/motrix --no-sandbox')
+    expect(yaml.apps.fastdownload.command).toBe('app/fastdownload --no-sandbox')
     expect(yaml.apps['native-host'].command).toBe(
       'app/resources/bin/motrix-native-host'
     )
@@ -118,7 +124,7 @@ describe('prepare-snap-project', () => {
       '$CRAFT_PART_INSTALL/app'
     )
     expect(yaml.parts.motrix.organize).toBeUndefined()
-    expect(yaml.apps.motrix.plugs).toEqual([
+    expect(yaml.apps.fastdownload.plugs).toEqual([
       'audio-playback',
       'browser-native-messaging',
       'browser-support',
@@ -129,14 +135,14 @@ describe('prepare-snap-project', () => {
       'screen-inhibit-control',
       'unity7',
     ])
-    expect(yaml.apps.motrix.extensions).toEqual(['gnome'])
+    expect(yaml.apps.fastdownload.extensions).toEqual(['gnome'])
 
     // The desktop entry ships through snap/gui/, which snapcraft copies into
     // meta/gui/ when it builds the snap. The apps.<name>.desktop key is the
     // other, mutually exclusive route: its path resolves against the prime
     // directory during the prime step, where nothing puts this file. Declaring
-    // both made snapcraft look for prime/meta/gui/motrix.desktop and fail.
-    expect(yaml.apps.motrix.desktop).toBeUndefined()
+    // both made snapcraft look for prime/meta/gui/fastdownload.desktop and fail.
+    expect(yaml.apps.fastdownload.desktop).toBeUndefined()
     expect(yaml.apps['native-host'].plugs).toEqual(['desktop', 'network'])
     expect(yaml.plugs).toEqual({
       'browser-support': {
@@ -163,7 +169,7 @@ describe('prepare-snap-project', () => {
   it('maps the arm64 Snap platform to the arm64 Electron payload', async () => {
     await rm(appDir, { recursive: true, force: true })
     outputDir = path.join(projectDir, 'release', 'snap-arm64')
-    await writeElf(path.join(appDir, 'motrix'), 'arm64')
+    await writeElf(path.join(appDir, 'fastdownload'), 'arm64')
     await writeElf(
       path.join(appDir, 'resources', 'bin', 'motrix-native-host'),
       'arm64'

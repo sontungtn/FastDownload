@@ -2,11 +2,11 @@
 <component type="desktop-application">
   <id>app.motrix.native</id>
 
-  <name>Motrix</name>
+  <name>FastDownload</name>
   <summary>Full-featured download manager</summary>
 
-  <developer id="app.motrix">
-    <name>Motrix Project</name>
+  <developer id="io.github.sontungtn">
+    <name>sontungtn</name>
   </developer>
 
   <project_license>MIT</project_license>
@@ -25,7 +25,7 @@
 
   <description>
     <p>
-      Motrix is a full-featured download manager that supports HTTP, FTP,
+      FastDownload is a full-featured download manager that supports HTTP, FTP,
       BitTorrent and Magnet downloads.
     </p>
     <ul>
@@ -44,10 +44,8 @@
 
   <launchable type="desktop-id">app.motrix.native.desktop</launchable>
 
-  <url type="homepage">https://motrix.app/</url>
-  <url type="bugtracker">https://github.com/agalwood/Motrix/issues</url>
-  <url type="help">https://motrix.app/manual/</url>
-  <url type="vcs-browser">https://github.com/agalwood/Motrix</url>
+  <url type="homepage">https://github.com/sontungtn/FastDownload</url>
+  <url type="vcs-browser">https://github.com/sontungtn/FastDownload</url>
 
   <content_rating type="oars-1.1"/>
 
@@ -59,15 +57,20 @@
   <screenshots>
     <screenshot type="default">
       <caption>Active downloads view</caption>
-      <image>https://raw.githubusercontent.com/agalwood/Motrix/main/screenshots/motrix-downloads-en-light.webp</image>
+      <image>https://raw.githubusercontent.com/sontungtn/FastDownload/main/screenshots/motrix-downloads-en-light.webp</image>
     </screenshot>
     <screenshot>
       <caption>Active downloads view (dark theme)</caption>
-      <image>https://raw.githubusercontent.com/agalwood/Motrix/main/screenshots/motrix-downloads-en-dark.webp</image>
+      <image>https://raw.githubusercontent.com/sontungtn/FastDownload/main/screenshots/motrix-downloads-en-dark.webp</image>
     </screenshot>
   </screenshots>
 
   <releases>
+    <release version="2.5.3" date="2026-12-13">
+      <description>
+        <p>First FastDownload release, based on Motrix 2.5.2. Renames the app and its icons to FastDownload and credits the FastDownload developer and the original author in About.</p>
+      </description>
+    </release>
     <release version="2.5.2" date="2026-12-03">
       <description>
         <p>Improves Windows engine probe recovery and diagnostics, refreshes stale aria2 DNS entries after network changes, and checks video tools before showing previews. Makes media setup and quality/subtitle preferences easier to find.</p>

@@ -1,18 +1,19 @@
 #!/bin/sh
 set -eu
 
-# A renamed package's old %postun runs after the new %post and removes the
-# shared launcher and AppArmor profile. Restore them once all removals finish.
-test -x /opt/Motrix/motrix || exit 0
+# On upgrade, the old package's %postun runs after the new %post and removes
+# the shared launcher and AppArmor profile. Restore them once all removals
+# finish.
+test -x /opt/FastDownload/fastdownload || exit 0
 
 if command -v update-alternatives >/dev/null 2>&1; then
-  update-alternatives --install /usr/bin/motrix motrix /opt/Motrix/motrix 100
+  update-alternatives --install /usr/bin/fastdownload fastdownload /opt/FastDownload/fastdownload 100
 else
-  ln -sf /opt/Motrix/motrix /usr/bin/motrix
+  ln -sf /opt/FastDownload/fastdownload /usr/bin/fastdownload
 fi
 
-profile_source=/opt/Motrix/resources/apparmor-profile
-profile_target=/etc/apparmor.d/motrix
+profile_source=/opt/FastDownload/resources/apparmor-profile
+profile_target=/etc/apparmor.d/fastdownload
 if test -f "$profile_source" &&
   command -v apparmor_parser >/dev/null 2>&1 &&
   apparmor_status --enabled >/dev/null 2>&1 &&

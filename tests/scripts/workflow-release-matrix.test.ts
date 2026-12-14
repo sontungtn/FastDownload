@@ -179,8 +179,8 @@ const EXPECTED_RELEASE_TARGETS = EXPECTED_TARGETS.filter(
   (target) => target.platform === 'win32'
 )
 const EXPECTED_APP_PATHS = new Map([
-  ['darwin-arm64', 'release/mac-arm64/Motrix.app'],
-  ['darwin-x64', 'release/mac/Motrix.app'],
+  ['darwin-arm64', 'release/mac-arm64/FastDownload.app'],
+  ['darwin-x64', 'release/mac/FastDownload.app'],
   ['linux-arm64', 'release/linux-arm64-unpacked'],
   ['linux-x64', 'release/linux-unpacked'],
   ['win32-x64', 'release/win-unpacked'],

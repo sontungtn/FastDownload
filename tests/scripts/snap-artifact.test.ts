@@ -28,21 +28,20 @@ async function writeElf(filePath: string, arch: 'amd64' | 'arm64') {
 
 function metadata(arch: 'amd64' | 'arm64', version = '2.0.0') {
   return {
-    name: 'motrix',
+    name: 'fastdownload',
     version,
     base: 'core24',
     grade: 'stable',
     confinement: 'strict',
     assumes: ['snapd2.43', 'snapd2.46'],
     links: {
-      website: ['https://motrix.app'],
-      'source-code': ['https://github.com/agalwood/Motrix'],
-      issues: ['https://github.com/agalwood/Motrix/issues'],
+      website: ['https://github.com/sontungtn/FastDownload'],
+      'source-code': ['https://github.com/sontungtn/FastDownload'],
     },
     architectures: [arch],
     apps: {
-      motrix: {
-        command: 'app/motrix --no-sandbox',
+      fastdownload: {
+        command: 'app/fastdownload --no-sandbox',
         environment: {
           MOTRIX_BRIDGE_DATA_DIR: '$SNAP_USER_COMMON/bridge',
           TMPDIR: '$XDG_RUNTIME_DIR',
@@ -130,10 +129,10 @@ async function writeFixture(
   await mkdir(path.join(root, 'meta', 'gui'), { recursive: true })
   await writeFile(path.join(root, 'meta', 'snap.yaml'), dump(document))
   await writeFile(
-    path.join(root, 'meta', 'gui', 'motrix.desktop'),
+    path.join(root, 'meta', 'gui', 'fastdownload.desktop'),
     [
       '[Desktop Entry]',
-      'Exec=motrix %U',
+      'Exec=fastdownload %U',
       `Icon=\${SNAP}/meta/gui/icon.png`,
       'Terminal=false',
       'Type=Application',
@@ -141,7 +140,7 @@ async function writeFixture(
     ].join('\n')
   )
   await writeFile(path.join(root, 'meta', 'gui', 'icon.png'), 'png')
-  await writeElf(path.join(root, 'app', 'motrix'), arch)
+  await writeElf(path.join(root, 'app', 'fastdownload'), arch)
   await writeElf(
     path.join(root, 'app', 'resources', 'bin', 'motrix-native-host'),
     arch
@@ -214,12 +213,12 @@ describe('verify-snap-artifact', () => {
 
   it('rejects a sandboxed Electron command without --no-sandbox', async () => {
     const document = metadata('amd64')
-    document.apps.motrix.command = 'app/motrix'
+    document.apps.fastdownload.command = 'app/fastdownload'
     await writeFixture(root, 'amd64', document)
 
     await expect(
       verifyExtractedSnap({ root, arch: 'amd64', version: '2.0.0' })
-    ).rejects.toThrow(/apps\.motrix\.command/)
+    ).rejects.toThrow(/apps\.fastdownload\.command/)
   })
 
   it('requires the snapd version that provides SNAP_REAL_HOME', async () => {
@@ -244,24 +243,24 @@ describe('verify-snap-artifact', () => {
 
   it('requires the GNOME and GPU launch wrappers', async () => {
     const document = metadata('amd64')
-    document.apps.motrix['command-chain'] = [
+    document.apps.fastdownload['command-chain'] = [
       'snap/command-chain/desktop-launch',
     ]
     await writeFixture(root, 'amd64', document)
 
     await expect(
       verifyExtractedSnap({ root, arch: 'amd64', version: '2.0.0' })
-    ).rejects.toThrow(/apps\.motrix\.command-chain/)
+    ).rejects.toThrow(/apps\.fastdownload\.command-chain/)
   })
 
   it('requires the reviewed launch-wrapper order', async () => {
     const document = metadata('amd64')
-    document.apps.motrix['command-chain'].reverse()
+    document.apps.fastdownload['command-chain'].reverse()
     await writeFixture(root, 'amd64', document)
 
     await expect(
       verifyExtractedSnap({ root, arch: 'amd64', version: '2.0.0' })
-    ).rejects.toThrow(/apps\.motrix\.command-chain.*approved order/)
+    ).rejects.toThrow(/apps\.fastdownload\.command-chain.*approved order/)
   })
 
   it('requires the reviewed content provider mount targets', async () => {
@@ -331,12 +330,12 @@ describe('verify-snap-artifact', () => {
 
   it('rejects unknown GUI privileges', async () => {
     const document = metadata('amd64')
-    document.apps.motrix.plugs.push('snapd-control')
+    document.apps.fastdownload.plugs.push('snapd-control')
     await writeFixture(root, 'amd64', document)
 
     await expect(
       verifyExtractedSnap({ root, arch: 'amd64', version: '2.0.0' })
-    ).rejects.toThrow(/apps\.motrix\.plugs/)
+    ).rejects.toThrow(/apps\.fastdownload\.plugs/)
   })
 
   it('rejects unknown root-level plugs', async () => {

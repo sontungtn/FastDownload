@@ -190,10 +190,11 @@
     "perMachine": false
   },
   "linux": {
-    "executableName": "motrix",
+    "executableName": "fastdownload",
+    "maintainer": "sontungtn <17839698+sontungtn@users.noreply.github.com>",
     "category": "Network",
     "synopsis": "Full-featured download manager",
-    "description": "Motrix is a full-featured download manager that supports HTTP, FTP, BitTorrent and Magnet downloads.",
+    "description": "FastDownload is a full-featured download manager that supports HTTP, FTP, BitTorrent and Magnet downloads.",
     "fileAssociations": [
       {
         "ext": "torrent",
@@ -209,12 +210,12 @@
     ],
     "desktop": {
       "entry": {
-        "Name": "Motrix",
+        "Name": "FastDownload",
         "GenericName": "Download Manager",
         "Comment": "Full-featured download manager",
         "Keywords": "download;bittorrent;magnet;aria2;",
         "MimeType": "application/x-bittorrent;x-scheme-handler/magnet;x-scheme-handler/motrix;",
-        "StartupWMClass": "Motrix"
+        "StartupWMClass": "FastDownload"
       }
     },
     "target": [
@@ -260,33 +261,16 @@
   },
   "deb": {
     "artifactName": "${productName}_${version}_${arch}.${ext}",
-    "packageName": "motrix",
-    "fpm": [
-      "--provides",
-      "motrix-turbo",
-      "--conflicts",
-      "motrix-turbo",
-      "--replaces",
-      "motrix-turbo"
-    ]
+    "packageName": "fastdownload"
   },
   "rpm": {
     "artifactName": "${productName}-${version}.${arch}.${ext}",
-    "packageName": "motrix",
-    "fpm": [
-      "--provides",
-      "motrix-turbo",
-      "--conflicts",
-      "motrix-turbo",
-      "--replaces",
-      "motrix-turbo",
-      "--rpm-posttrans",
-      "build/rpm-post-transaction.sh"
-    ]
+    "packageName": "fastdownload",
+    "fpm": ["--rpm-posttrans", "build/rpm-post-transaction.sh"]
   },
   "pacman": {
     "artifactName": "${productName}-${version}-${arch}.${ext}",
-    "packageName": "motrix",
+    "packageName": "fastdownload",
     "compression": "zstd",
     "depends": [
       "alsa-lib",
@@ -320,14 +304,6 @@
       "Full-featured download manager",
       "--iteration",
       "1",
-      "--provides",
-      "motrix",
-      "--conflicts",
-      "motrix-bin",
-      "--conflicts",
-      "motrix-git",
-      "--conflicts",
-      "motrix-beta-bin",
       "--pacman-optional-depends",
       "libayatana-appindicator: system tray integration"
     ]

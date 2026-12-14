@@ -17,23 +17,23 @@ docker run --rm --platform linux/amd64 \
   archlinux:base bash -euo pipefail -c '
     pacman -Syu --noconfirm
     pacman -U --noconfirm "$MOTRIX_PACKAGE"
-    pacman -Qk motrix
-    test "$(readlink -f /usr/bin/motrix)" = /opt/Motrix/motrix
-    test -f /usr/share/applications/motrix.desktop
-    test -f /usr/share/icons/hicolor/256x256/apps/motrix.png
-    test "$(cat /opt/Motrix/resources/package-type)" = pacman
-    ldd /opt/Motrix/motrix > /tmp/motrix-ldd.log
-    cat /tmp/motrix-ldd.log
-    if grep -q "not found" /tmp/motrix-ldd.log; then
+    pacman -Qk fastdownload
+    test "$(readlink -f /usr/bin/fastdownload)" = /opt/FastDownload/fastdownload
+    test -f /usr/share/applications/fastdownload.desktop
+    test -f /usr/share/icons/hicolor/256x256/apps/fastdownload.png
+    test "$(cat /opt/FastDownload/resources/package-type)" = pacman
+    ldd /opt/FastDownload/fastdownload > /tmp/fastdownload-ldd.log
+    cat /tmp/fastdownload-ldd.log
+    if grep -q "not found" /tmp/fastdownload-ldd.log; then
       echo "Packaged Electron has unresolved runtime dependencies" >&2
       exit 1
     fi
-    /opt/Motrix/resources/extra/linux/x64/aria2c --version
+    /opt/FastDownload/resources/extra/linux/x64/aria2c --version
     # Reinstallation exercises post_upgrade as well as post_install.
     pacman -U --noconfirm "$MOTRIX_PACKAGE"
-    test -x /usr/bin/motrix
-    pacman -R --noconfirm motrix
-    test ! -e /opt/Motrix
-    test ! -e /usr/share/applications/motrix.desktop
-    test ! -L /usr/bin/motrix
+    test -x /usr/bin/fastdownload
+    pacman -R --noconfirm fastdownload
+    test ! -e /opt/FastDownload
+    test ! -e /usr/share/applications/fastdownload.desktop
+    test ! -L /usr/bin/fastdownload
   '

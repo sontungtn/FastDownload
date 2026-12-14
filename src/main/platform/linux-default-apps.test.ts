@@ -11,7 +11,7 @@ import {
 } from './linux-default-apps'
 
 const NATIVE_ENTRY =
-  '[Desktop Entry]\nType=Application\nExec=/opt/Motrix/motrix %U\n'
+  '[Desktop Entry]\nType=Application\nExec=/opt/FastDownload/fastdownload %U\n'
 const PACKAGE_ENTRY =
   '[Desktop Entry]\nType=Application\nExec=/app/bin/motrix %U\n'
 
@@ -19,7 +19,7 @@ describe('Linux default app integration', () => {
   it.each([
     [{ APPIMAGE: '/apps/Motrix.AppImage' }, true, 'appimage'],
     [{ FLATPAK_ID: 'app.motrix.native' }, true, 'flatpak'],
-    [{ SNAP: '/snap/motrix/current' }, true, 'snap'],
+    [{ SNAP: '/snap/fastdownload/current' }, true, 'snap'],
     [{}, true, 'native'],
     [{}, false, 'unknown'],
   ] as const)('detects package kind', (env, packaged, expected) => {
@@ -40,7 +40,7 @@ describe('Linux default app integration', () => {
       ok: true,
       id:
         mime === 'application/x-bittorrent'
-          ? 'motrix.desktop'
+          ? 'fastdownload.desktop'
           : 'org.qbittorrent.qBittorrent.desktop',
     }))
 
@@ -50,9 +50,9 @@ describe('Linux default app integration', () => {
         packaged: true,
         env: {},
         home: '/home/u',
-        currentExecutable: '/opt/Motrix/motrix',
+        currentExecutable: '/opt/FastDownload/fastdownload',
         readDesktopFile: vi.fn(async (filePath) =>
-          filePath.endsWith('/motrix.desktop') ? NATIVE_ENTRY : null
+          filePath.endsWith('/fastdownload.desktop') ? NATIVE_ENTRY : null
         ),
         queryDefault,
       })
@@ -115,16 +115,18 @@ describe('Linux default app integration', () => {
         platform: 'linux',
         packaged: true,
         env: {
-          SNAP: '/snap/motrix/current',
-          SNAP_INSTANCE_NAME: 'motrix',
+          SNAP: '/snap/fastdownload/current',
+          SNAP_INSTANCE_NAME: 'fastdownload',
         },
         home: '/home/u',
         readDesktopFile: vi.fn(async (filePath) =>
-          filePath.endsWith('/meta/gui/motrix.desktop') ? PACKAGE_ENTRY : null
+          filePath.endsWith('/meta/gui/fastdownload.desktop')
+            ? PACKAGE_ENTRY
+            : null
         ),
         queryDefault: vi.fn(async () => ({
           ok: true,
-          id: 'motrix_motrix.desktop',
+          id: 'fastdownload_fastdownload.desktop',
         })),
       })
     ).resolves.toMatchObject({
@@ -142,9 +144,9 @@ describe('Linux default app integration', () => {
         packaged: true,
         env: {},
         home: '/home/u',
-        currentExecutable: '/opt/Motrix/motrix',
+        currentExecutable: '/opt/FastDownload/fastdownload',
         readDesktopFile: vi.fn(async (filePath) =>
-          filePath.endsWith('/motrix.desktop') ? NATIVE_ENTRY : null
+          filePath.endsWith('/fastdownload.desktop') ? NATIVE_ENTRY : null
         ),
         queryDefault: vi.fn(async () => ({ ok: false, id: null })),
       })
@@ -158,9 +160,9 @@ describe('Linux default app integration', () => {
       packaged: true,
       env: {},
       home: '/home/u',
-      currentExecutable: '/opt/Motrix/motrix',
+      currentExecutable: '/opt/FastDownload/fastdownload',
       readDesktopFile: vi.fn(async (filePath: string) =>
-        filePath.endsWith('/motrix.desktop') ? NATIVE_ENTRY : null
+        filePath.endsWith('/fastdownload.desktop') ? NATIVE_ENTRY : null
       ),
       queryDefault: vi.fn(async (mime: string) => ({
         ok: true,
@@ -179,7 +181,7 @@ describe('Linux default app integration', () => {
       torrent: true,
     })
     expect(deps.setDefault).toHaveBeenCalledWith(
-      'motrix.desktop',
+      'fastdownload.desktop',
       'application/x-bittorrent'
     )
   })
@@ -199,10 +201,12 @@ describe('Linux default app integration', () => {
 
   it('rejects a stale user desktop entry that shadows the native package', async () => {
     const readDesktopFile = vi.fn(async (filePath: string) => {
-      if (filePath === '/home/u/.local/share/applications/motrix.desktop') {
+      if (
+        filePath === '/home/u/.local/share/applications/fastdownload.desktop'
+      ) {
         return '[Desktop Entry]\nType=Application\nExec=/old/Motrix.AppImage %U\n'
       }
-      if (filePath === '/usr/share/applications/motrix.desktop') {
+      if (filePath === '/usr/share/applications/fastdownload.desktop') {
         return NATIVE_ENTRY
       }
       return null
@@ -214,11 +218,11 @@ describe('Linux default app integration', () => {
         packaged: true,
         env: {},
         home: '/home/u',
-        currentExecutable: '/opt/Motrix/motrix',
+        currentExecutable: '/opt/FastDownload/fastdownload',
         readDesktopFile,
         queryDefault: vi.fn(async () => ({
           ok: true,
-          id: 'motrix.desktop',
+          id: 'fastdownload.desktop',
         })),
       })
     ).resolves.toMatchObject({
@@ -228,26 +232,28 @@ describe('Linux default app integration', () => {
       magnet: false,
     })
     expect(readDesktopFile).not.toHaveBeenCalledWith(
-      '/usr/share/applications/motrix.desktop'
+      '/usr/share/applications/fastdownload.desktop'
     )
   })
 
-  it('does not attribute a concurrent native Motrix default to Snap', async () => {
+  it('does not attribute a concurrent native FastDownload default to Snap', async () => {
     await expect(
       getLinuxDefaultAssociations({
         platform: 'linux',
         packaged: true,
         env: {
-          SNAP: '/snap/motrix/current',
-          SNAP_INSTANCE_NAME: 'motrix',
+          SNAP: '/snap/fastdownload/current',
+          SNAP_INSTANCE_NAME: 'fastdownload',
         },
         home: '/home/u',
         readDesktopFile: vi.fn(async (filePath) =>
-          filePath.endsWith('/meta/gui/motrix.desktop') ? PACKAGE_ENTRY : null
+          filePath.endsWith('/meta/gui/fastdownload.desktop')
+            ? PACKAGE_ENTRY
+            : null
         ),
         queryDefault: vi.fn(async () => ({
           ok: true,
-          id: 'motrix.desktop',
+          id: 'fastdownload.desktop',
         })),
       })
     ).resolves.toMatchObject({
