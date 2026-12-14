@@ -368,7 +368,7 @@ describe('buildDesktopEntry', () => {
     expect(entry.get(OWNERSHIP_MARKER_KEY)).toBe(OWNERSHIP_MARKER_VALUE)
     expect(entry.get(OWNERSHIP_ID_KEY)).toBe(TEST_INSTALL_ID)
     expect(entry.get('Icon')).toBe('motrix-appimage')
-    expect(entry.get('StartupWMClass')).toBe('Motrix')
+    expect(entry.get('StartupWMClass')).toBe('FastDownload')
     expect(isOwnedBySelf(entry, TEST_INSTALL_ID)).toBe(true)
   })
 

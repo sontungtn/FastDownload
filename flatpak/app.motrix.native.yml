@@ -381,7 +381,7 @@ modules:
           - export MOTRIX_BRIDGE_DATA_DIR="${XDG_CONFIG_HOME:?}/motrix/bridge"
           - export TMPDIR="${XDG_RUNTIME_DIR:?}/app/${FLATPAK_ID:?}"
           - mkdir -p "$TMPDIR"
-          - exec zypak-wrapper /app/motrix/motrix
+          - exec zypak-wrapper /app/motrix/fastdownload
             --ozone-platform-hint=auto
             "$@"
 

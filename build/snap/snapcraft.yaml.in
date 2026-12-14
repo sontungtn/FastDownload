@@ -1,13 +1,12 @@
-name: motrix
-title: Motrix
+name: fastdownload
+title: FastDownload
 summary: Full-featured download manager
 description: |
-  Motrix is a full-featured download manager that supports HTTP, FTP,
+  FastDownload is a full-featured download manager that supports HTTP, FTP,
   BitTorrent, Magnet, and Metalink downloads.
 license: MIT
-website: https://motrix.app
-source-code: https://github.com/agalwood/Motrix
-issues: https://github.com/agalwood/Motrix/issues
+website: https://github.com/sontungtn/FastDownload
+source-code: https://github.com/sontungtn/FastDownload
 version: '@MOTRIX_VERSION@'
 base: core24
 grade: stable
@@ -34,8 +33,8 @@ plugs:
       - $HOME/.mozilla/native-messaging-hosts/app.motrix.bridge.json
 
 apps:
-  motrix:
-    command: app/motrix --no-sandbox
+  fastdownload:
+    command: app/fastdownload --no-sandbox
     extensions:
       - gnome
     environment:

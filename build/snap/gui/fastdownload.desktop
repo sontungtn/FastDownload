@@ -1,13 +1,13 @@
 [Desktop Entry]
-Name=Motrix
+Name=FastDownload
 GenericName=Download Manager
 Comment=Full-featured download manager
 Keywords=download;bittorrent;magnet;aria2;
-Exec=motrix %U
+Exec=fastdownload %U
 Terminal=false
 Type=Application
 Icon=${SNAP}/meta/gui/icon.png
-StartupWMClass=Motrix
+StartupWMClass=FastDownload
 Categories=Network;FileTransfer;P2P;
 MimeType=application/x-bittorrent;x-scheme-handler/magnet;x-scheme-handler/motrix;
 X-GNOME-UsesNotifications=true

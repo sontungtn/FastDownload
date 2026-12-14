@@ -30,21 +30,23 @@ async function readJson(relativePath: string): Promise<unknown> {
 }
 
 describe('Electron package contracts', () => {
-  it('uses the motrix Linux package identity and replaces the previous deb/rpm name', async () => {
+  it('uses the fastdownload Linux package identity without upstream package relations', async () => {
     const config = (await readJson('electron-builder.json')) as Record<
       string,
-      { packageName?: string; executableName?: string; fpm?: string[] }
+      {
+        packageName?: string
+        executableName?: string
+        maintainer?: string
+        fpm?: string[]
+      }
     >
-    expect(config.linux.executableName).toBe('motrix')
+    expect(config.linux.executableName).toBe('fastdownload')
+    expect(config.linux.maintainer).toMatch(/^[^<>]+ <[^<>\s]+@[^<>\s]+>$/)
     for (const target of ['deb', 'rpm', 'pacman']) {
-      expect(config[target].packageName, target).toBe('motrix')
-    }
-    for (const target of ['deb', 'rpm']) {
+      expect(config[target].packageName, target).toBe('fastdownload')
       const args = config[target].fpm ?? []
       for (const flag of ['--provides', '--conflicts', '--replaces']) {
-        expect(args[args.indexOf(flag) + 1], `${target} ${flag}`).toBe(
-          'motrix-turbo'
-        )
+        expect(args, `${target} ${flag}`).not.toContain(flag)
       }
     }
     const rpmArgs = config.rpm.fpm ?? []
@@ -52,7 +54,7 @@ describe('Electron package contracts', () => {
     expect(postTransaction).toBe('build/rpm-post-transaction.sh')
     await expect(
       readFile(path.join(REPOSITORY_ROOT, postTransaction), 'utf8')
-    ).resolves.toContain('/opt/Motrix/motrix')
+    ).resolves.toContain('/opt/FastDownload/fastdownload')
   })
 
   it('hydrates Electron before local commands consume its runtime files', async () => {
@@ -358,7 +360,7 @@ describe('Electron package contracts', () => {
       parseSmokeArguments([
         '--',
         '--app-dir',
-        'release/mac-arm64/Motrix.app',
+        'release/mac-arm64/FastDownload.app',
         '--platform',
         'darwin',
         '--arch',
@@ -367,13 +369,13 @@ describe('Electron package contracts', () => {
       ])
     ).toMatchObject({
       adHocSign: true,
-      appDir: 'release/mac-arm64/Motrix.app',
+      appDir: 'release/mac-arm64/FastDownload.app',
       key: 'darwin-arm64',
     })
     expect(() =>
       parseSmokeArguments([
         '--app-dir',
-        'release/mac-arm64/Motrix.app',
+        'release/mac-arm64/FastDownload.app',
         '--platform',
         'darwin',
       ])
@@ -393,7 +395,7 @@ describe('Electron package contracts', () => {
     })
     expect(resolvePackagedLayout('/tmp/motrix-unpacked', 'linux')).toEqual({
       appDir: '/tmp/motrix-unpacked',
-      executable: '/tmp/motrix-unpacked/motrix',
+      executable: '/tmp/motrix-unpacked/fastdownload',
       resources: '/tmp/motrix-unpacked/resources',
     })
     expect(scanRuntimeLog('ready')).toEqual({

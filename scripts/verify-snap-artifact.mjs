@@ -160,7 +160,7 @@ async function findFileNamed(root, name) {
 
 function verifyMetadata(metadata, { arch, version }) {
   const root = requireRecord(metadata, 'meta/snap.yaml')
-  requireString(root.name, 'motrix', 'snap name')
+  requireString(root.name, 'fastdownload', 'snap name')
   requireString(root.version, version, 'snap version')
   requireString(root.base, 'core24', 'snap base')
   requireString(root.grade, 'stable', 'snap grade')
@@ -172,16 +172,15 @@ function verifyMetadata(metadata, { arch, version }) {
     )
   }
   const links = requireRecord(root.links, 'snap links')
-  requireExactSet(links.website, ['https://motrix.app'], 'snap links.website')
   requireExactSet(
-    links['source-code'],
-    ['https://github.com/agalwood/Motrix'],
-    'snap links.source-code'
+    links.website,
+    ['https://github.com/sontungtn/FastDownload'],
+    'snap links.website'
   )
   requireExactSet(
-    links.issues,
-    ['https://github.com/agalwood/Motrix/issues'],
-    'snap links.issues'
+    links['source-code'],
+    ['https://github.com/sontungtn/FastDownload'],
+    'snap links.source-code'
   )
   requireExactSet(root.architectures, [arch], 'snap architectures')
 
@@ -189,40 +188,42 @@ function verifyMetadata(metadata, { arch, version }) {
   const appNames = Object.keys(apps).sort()
   if (
     appNames.length !== 2 ||
-    appNames[0] !== 'motrix' ||
+    appNames[0] !== 'fastdownload' ||
     appNames[1] !== 'native-host'
   ) {
-    throw new Error('Snap must expose exactly motrix and native-host apps')
+    throw new Error(
+      'Snap must expose exactly fastdownload and native-host apps'
+    )
   }
 
-  const motrix = requireRecord(apps.motrix, 'apps.motrix')
+  const desktopApp = requireRecord(apps.fastdownload, 'apps.fastdownload')
   requireString(
-    motrix.command,
-    'app/motrix --no-sandbox',
-    'apps.motrix.command'
+    desktopApp.command,
+    'app/fastdownload --no-sandbox',
+    'apps.fastdownload.command'
   )
-  requireExactSet(motrix.plugs, MOTRIX_PLUGS, 'apps.motrix.plugs')
-  const motrixEnvironment = requireRecord(
-    motrix.environment,
-    'apps.motrix.environment'
+  requireExactSet(desktopApp.plugs, MOTRIX_PLUGS, 'apps.fastdownload.plugs')
+  const desktopEnvironment = requireRecord(
+    desktopApp.environment,
+    'apps.fastdownload.environment'
   )
   requireString(
-    motrixEnvironment.MOTRIX_BRIDGE_DATA_DIR,
+    desktopEnvironment.MOTRIX_BRIDGE_DATA_DIR,
     '$SNAP_USER_COMMON/bridge',
-    'apps.motrix.environment.MOTRIX_BRIDGE_DATA_DIR'
+    'apps.fastdownload.environment.MOTRIX_BRIDGE_DATA_DIR'
   )
   requireString(
-    motrixEnvironment.TMPDIR,
+    desktopEnvironment.TMPDIR,
     '$XDG_RUNTIME_DIR',
-    'apps.motrix.environment.TMPDIR'
+    'apps.fastdownload.environment.TMPDIR'
   )
   requireExactArray(
-    motrix['command-chain'],
+    desktopApp['command-chain'],
     [
       'snap/command-chain/gpu-2404-wrapper',
       'snap/command-chain/desktop-launch',
     ],
-    'apps.motrix.command-chain'
+    'apps.fastdownload.command-chain'
   )
 
   const nativeHost = requireRecord(apps['native-host'], 'apps.native-host')
@@ -338,7 +339,7 @@ function verifyMetadata(metadata, { arch, version }) {
 
 function verifyDesktopFile(contents) {
   const requiredLines = [
-    'Exec=motrix %U',
+    'Exec=fastdownload %U',
     `Icon=\${SNAP}/meta/gui/icon.png`,
     'Terminal=false',
     'Type=Application',
@@ -366,7 +367,7 @@ export async function verifyExtractedSnap({ root, arch, version }) {
   const metadata = load(await readFile(metadataPath, 'utf8'))
   verifyMetadata(metadata, { arch, version })
 
-  const desktopPath = path.join(root, 'meta', 'gui', 'motrix.desktop')
+  const desktopPath = path.join(root, 'meta', 'gui', 'fastdownload.desktop')
   verifyDesktopFile(await readFile(desktopPath, 'utf8'))
   const icon = await lstat(path.join(root, 'meta', 'gui', 'icon.png')).catch(
     () => null
@@ -385,8 +386,8 @@ export async function verifyExtractedSnap({ root, arch, version }) {
   }
 
   await verifyExecutable(
-    path.join(root, 'app', 'motrix'),
-    'Motrix executable',
+    path.join(root, 'app', 'fastdownload'),
+    'FastDownload executable',
     architecture.elfMachine
   )
   await verifyExecutable(
@@ -504,7 +505,7 @@ async function main() {
     arch: args.get('--arch'),
     version: args.get('--version'),
   })
-  console.log(`Verified Motrix ${result.version} Snap for ${result.arch}`)
+  console.log(`Verified FastDownload ${result.version} Snap for ${result.arch}`)
 }
 
 if (

@@ -46,7 +46,7 @@ describe('finalizeAppImageArtifact', () => {
     })
 
     const update =
-      'gh-releases-zsync|agalwood|Motrix|latest-pre|Motrix-*-x86_64.AppImage.zsync'
+      'gh-releases-zsync|sontungtn|FastDownload|latest-pre|FastDownload-*-x86_64.AppImage.zsync'
     expect(calls).toEqual([
       'metadata:empty',
       'strip:12',
@@ -54,7 +54,7 @@ describe('finalizeAppImageArtifact', () => {
       'append',
       'inspect-blockmap',
       `metadata:${update}`,
-      'zsync:Motrix-2.0.0-beta.23-x86_64.AppImage.zsync',
+      'zsync:FastDownload-2.0.0-beta.23-x86_64.AppImage.zsync',
       'verify-zsync',
     ])
     expect(event.updateInfo).toEqual({
@@ -84,7 +84,7 @@ describe('finalizeAppImageArtifact', () => {
     })
 
     expect(updates).toEqual([
-      'arm64:gh-releases-zsync|agalwood|Motrix|latest|Motrix-*-arm64.AppImage.zsync',
+      'arm64:gh-releases-zsync|sontungtn|FastDownload|latest|FastDownload-*-arm64.AppImage.zsync',
     ])
   })
 
@@ -116,7 +116,7 @@ function makeEvent(
 ) {
   return {
     arch,
-    file: `/tmp/Motrix-${version}-${artifactArch}.AppImage`,
+    file: `/tmp/FastDownload-${version}-${artifactArch}.AppImage`,
     packager: {
       appInfo: { version },
       config: { toolsets: { appimage: '1.0.3' } },

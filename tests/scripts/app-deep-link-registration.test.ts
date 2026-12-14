@@ -20,7 +20,7 @@ describe('app deeplink registration contract', () => {
 
   it.each([
     'flatpak/app.motrix.native.desktop',
-    'build/snap/gui/motrix.desktop',
+    'build/snap/gui/fastdownload.desktop',
   ])('%s exposes the supported schemes only', (file) => {
     const types = /^MimeType=(.*)$/m.exec(read(file))?.[1].split(';')
     expect(types).toContain('x-scheme-handler/motrix')

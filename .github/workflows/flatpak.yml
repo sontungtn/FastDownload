@@ -450,7 +450,7 @@ jobs:
         run: |
           mkdir -p flatpak-release
           cp "app.motrix.native-${FLATPAK_ARCH}.flatpak" \
-            "flatpak-release/Motrix-${RELEASE_VERSION}-${FLATPAK_ARCH}.flatpak"
+            "flatpak-release/FastDownload-${RELEASE_VERSION}-${FLATPAK_ARCH}.flatpak"
 
       - name: Upload verified Flatpak release bundle
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

@@ -100,7 +100,7 @@ export function resolvePackagedLayout(appDir, platform) {
   }
   return {
     appDir: absoluteAppDir,
-    executable: path.join(absoluteAppDir, 'motrix'),
+    executable: path.join(absoluteAppDir, 'fastdownload'),
     resources: path.join(absoluteAppDir, 'resources'),
   }
 }

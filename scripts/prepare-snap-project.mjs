@@ -179,8 +179,8 @@ export async function prepareSnapProject({
 
   const binaries = [
     {
-      path: path.join(canonicalAppDir, 'motrix'),
-      label: 'Motrix executable',
+      path: path.join(canonicalAppDir, 'fastdownload'),
+      label: 'FastDownload executable',
     },
     {
       path: path.join(
@@ -222,7 +222,7 @@ export async function prepareSnapProject({
     'build',
     'snap',
     'gui',
-    'motrix.desktop'
+    'fastdownload.desktop'
   )
   const iconPath = path.join(canonicalProject, 'build', '256x256.png')
   await Promise.all([
@@ -254,7 +254,7 @@ export async function prepareSnapProject({
         renderTemplate(template, { arch, version }),
         { encoding: 'utf8', mode: 0o644 }
       ),
-      copyFile(desktopPath, path.join(stagedGui, 'motrix.desktop')),
+      copyFile(desktopPath, path.join(stagedGui, 'fastdownload.desktop')),
       copyFile(iconPath, path.join(stagedGui, 'icon.png')),
     ])
 

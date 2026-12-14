@@ -318,7 +318,7 @@ export function buildDesktopEntry(opts: BuildDesktopEntryOptions): string {
   const lines = [
     '[Desktop Entry]',
     'Type=Application',
-    'Name=Motrix',
+    'Name=FastDownload',
     'GenericName=Download Manager',
     'Comment=Full-featured download manager',
     `Exec=${exec}`,
@@ -327,7 +327,7 @@ export function buildDesktopEntry(opts: BuildDesktopEntryOptions): string {
     'Categories=Network;FileTransfer;',
     'Keywords=download;bittorrent;magnet;aria2;',
     `MimeType=${MIME_TYPES}`,
-    'StartupWMClass=Motrix',
+    'StartupWMClass=FastDownload',
     'StartupNotify=true',
     `${OWNERSHIP_MARKER_KEY}=${OWNERSHIP_MARKER_VALUE}`,
     `${OWNERSHIP_ID_KEY}=${opts.installId}`,

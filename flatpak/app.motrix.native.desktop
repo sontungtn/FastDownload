@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=Motrix
+Name=FastDownload
 GenericName=Download Manager
 Comment=Full-featured download manager
 Categories=Network;FileTransfer;
@@ -9,5 +9,5 @@ Exec=start-motrix %U
 Icon=app.motrix.native
 Terminal=false
 StartupNotify=true
-StartupWMClass=Motrix
+StartupWMClass=FastDownload
 MimeType=application/x-bittorrent;x-scheme-handler/magnet;x-scheme-handler/motrix;
