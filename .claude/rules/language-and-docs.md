@@ -14,6 +14,8 @@ description: Language, bilingual public docs, and private-context boundaries
 
 - New end-user guides and documents with an existing translated counterpart
   ship as English `<name>.md` and Chinese `<name>.zh-CN.md` pairs.
+- The repository README is the exception: English `README.md` pairs with
+  Vietnamese `README.vi.md`.
 - Governance files, generated artifacts, and subtree/developer READMEs may stay
   single-language unless maintainers establish a pair.
 - When editing one file in a pair, update the other in the same change. Keep
